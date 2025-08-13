@@ -61,6 +61,42 @@ export interface CardsSocialMediaCard extends Struct.ComponentSchema {
   };
 }
 
+export interface ClientClient extends Struct.ComponentSchema {
+  collectionName: 'components_client_clients';
+  info: {
+    displayName: 'review';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    name: Schema.Attribute.String;
+  };
+}
+
+export interface ClientClineReviews extends Struct.ComponentSchema {
+  collectionName: 'components_client_cline_reviews';
+  info: {
+    displayName: 'clineReviews';
+  };
+  attributes: {
+    review: Schema.Attribute.Component<'client.client', true>;
+    title: Schema.Attribute.String;
+  };
+}
+
+export interface ContactContactForm extends Struct.ComponentSchema {
+  collectionName: 'components_contact_contact_forms';
+  info: {
+    displayName: 'contact form';
+  };
+  attributes: {
+    email: Schema.Attribute.String;
+    message: Schema.Attribute.Text;
+    name: Schema.Attribute.String;
+    phone: Schema.Attribute.String;
+    subject: Schema.Attribute.String;
+  };
+}
+
 export interface DynamicZoneBrands extends Struct.ComponentSchema {
   collectionName: 'components_dynamic_zone_brands';
   info: {
@@ -100,6 +136,14 @@ export interface DynamicZoneFaq extends Struct.ComponentSchema {
     heading: Schema.Attribute.String;
     sub_heading: Schema.Attribute.String;
   };
+}
+
+export interface DynamicZoneFeatureCard extends Struct.ComponentSchema {
+  collectionName: 'components_dynamic_zone_feature_cards';
+  info: {
+    displayName: 'feature_card';
+  };
+  attributes: {};
 }
 
 export interface DynamicZoneFeatures extends Struct.ComponentSchema {
@@ -152,6 +196,26 @@ export interface DynamicZoneHero extends Struct.ComponentSchema {
     CTAs: Schema.Attribute.Component<'shared.button', true>;
     heading: Schema.Attribute.String;
     sub_heading: Schema.Attribute.String;
+  };
+}
+
+export interface DynamicZoneHomeHeroSection extends Struct.ComponentSchema {
+  collectionName: 'components_dynamic_zone_home_hero_sections';
+  info: {
+    displayName: 'home_hero_section';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    profileUrl: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios'
+    >;
+    role: Schema.Attribute.String;
+    skills: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios',
+      true
+    >;
+    social: Schema.Attribute.Component<'shared.social-media-icon-links', true>;
+    topHeading: Schema.Attribute.String;
   };
 }
 
@@ -241,6 +305,18 @@ export interface DynamicZoneTestimonials extends Struct.ComponentSchema {
   };
 }
 
+export interface GlobalFeatureCard extends Struct.ComponentSchema {
+  collectionName: 'components_global_feature_cards';
+  info: {
+    displayName: 'feature_card';
+  };
+  attributes: {
+    content: Schema.Attribute.Text;
+    icon: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    title: Schema.Attribute.String;
+  };
+}
+
 export interface GlobalFooter extends Struct.ComponentSchema {
   collectionName: 'components_global_footers';
   info: {
@@ -270,6 +346,38 @@ export interface GlobalNavbar extends Struct.ComponentSchema {
     left_navbar_items: Schema.Attribute.Component<'shared.link', true>;
     logo: Schema.Attribute.Relation<'oneToOne', 'api::logo.logo'>;
     right_navbar_items: Schema.Attribute.Component<'shared.link', true>;
+  };
+}
+
+export interface HomeFeatureCard extends Struct.ComponentSchema {
+  collectionName: 'components_home_feature_cards';
+  info: {
+    displayName: 'feature card';
+  };
+  attributes: {
+    content: Schema.Attribute.Text;
+    icon: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    title: Schema.Attribute.String;
+  };
+}
+
+export interface HomeHero extends Struct.ComponentSchema {
+  collectionName: 'components_home_heroes';
+  info: {
+    displayName: 'hero';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    profileUrl: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios'
+    >;
+    role: Schema.Attribute.String;
+    skills: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios',
+      true
+    >;
+    social: Schema.Attribute.Component<'shared.social-media-icon-links', true>;
+    topHeading: Schema.Attribute.String;
   };
 }
 
@@ -352,6 +460,76 @@ export interface ItemsRayItems extends Struct.ComponentSchema {
   };
 }
 
+export interface PortfolioFeature extends Struct.ComponentSchema {
+  collectionName: 'components_portfolio_features';
+  info: {
+    displayName: 'feature';
+  };
+  attributes: {
+    content: Schema.Attribute.Blocks;
+    image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    title: Schema.Attribute.String;
+  };
+}
+
+export interface PortfolioKeywordValue extends Struct.ComponentSchema {
+  collectionName: 'components_portfolio_keyword_values';
+  info: {
+    displayName: 'keyword value';
+  };
+  attributes: {
+    value: Schema.Attribute.String;
+  };
+}
+
+export interface PortfolioKeywords extends Struct.ComponentSchema {
+  collectionName: 'components_portfolio_keywords';
+  info: {
+    displayName: 'keywords';
+  };
+  attributes: {
+    title: Schema.Attribute.String;
+    values: Schema.Attribute.Component<'portfolio.keyword-value', true>;
+  };
+}
+
+export interface ResumeEducation extends Struct.ComponentSchema {
+  collectionName: 'components_resume_educations';
+  info: {
+    displayName: 'education';
+  };
+  attributes: {
+    college: Schema.Attribute.String;
+    description: Schema.Attribute.String;
+    rating: Schema.Attribute.String;
+    title: Schema.Attribute.String;
+  };
+}
+
+export interface ResumeExperience extends Struct.ComponentSchema {
+  collectionName: 'components_resume_experiences';
+  info: {
+    displayName: 'experience';
+  };
+  attributes: {
+    college: Schema.Attribute.String;
+    description: Schema.Attribute.String;
+    rating: Schema.Attribute.String;
+    title: Schema.Attribute.String;
+  };
+}
+
+export interface ResumeSkills extends Struct.ComponentSchema {
+  collectionName: 'components_resume_skills';
+  info: {
+    displayName: 'skills';
+  };
+  attributes: {
+    name: Schema.Attribute.String;
+    percent: Schema.Attribute.Integer;
+  };
+}
+
 export interface SharedButton extends Struct.ComponentSchema {
   collectionName: 'components_shared_buttons';
   info: {
@@ -369,6 +547,18 @@ export interface SharedButton extends Struct.ComponentSchema {
       ['simple', 'outline', 'primary', 'muted']
     > &
       Schema.Attribute.DefaultTo<'primary'>;
+  };
+}
+
+export interface SharedFeatureCard extends Struct.ComponentSchema {
+  collectionName: 'components_shared_feature_cards';
+  info: {
+    displayName: 'feature_card';
+  };
+  attributes: {
+    content: Schema.Attribute.Text;
+    icon: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    title: Schema.Attribute.String;
   };
 }
 
@@ -464,6 +654,18 @@ export interface SharedSeo extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedSocialLink extends Struct.ComponentSchema {
+  collectionName: 'components_shared_social_links';
+  info: {
+    displayName: 'social-link';
+  };
+  attributes: {
+    icon: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    social: Schema.Attribute.Component<'shared.social-media-icon-links', true>;
+    Url: Schema.Attribute.String;
+  };
+}
+
 export interface SharedSocialMediaIconLinks extends Struct.ComponentSchema {
   collectionName: 'components_shared_social_media_icon_links';
   info: {
@@ -512,31 +714,47 @@ declare module '@strapi/strapi' {
       'cards.graph-card': CardsGraphCard;
       'cards.ray-card': CardsRayCard;
       'cards.social-media-card': CardsSocialMediaCard;
+      'client.client': ClientClient;
+      'client.cline-reviews': ClientClineReviews;
+      'contact.contact-form': ContactContactForm;
       'dynamic-zone.brands': DynamicZoneBrands;
       'dynamic-zone.cta': DynamicZoneCta;
       'dynamic-zone.faq': DynamicZoneFaq;
+      'dynamic-zone.feature-card': DynamicZoneFeatureCard;
       'dynamic-zone.features': DynamicZoneFeatures;
       'dynamic-zone.form-next-to-section': DynamicZoneFormNextToSection;
       'dynamic-zone.hero': DynamicZoneHero;
+      'dynamic-zone.home-hero-section': DynamicZoneHomeHeroSection;
       'dynamic-zone.how-it-works': DynamicZoneHowItWorks;
       'dynamic-zone.launches': DynamicZoneLaunches;
       'dynamic-zone.pricing': DynamicZonePricing;
       'dynamic-zone.related-articles': DynamicZoneRelatedArticles;
       'dynamic-zone.related-products': DynamicZoneRelatedProducts;
       'dynamic-zone.testimonials': DynamicZoneTestimonials;
+      'global.feature-card': GlobalFeatureCard;
       'global.footer': GlobalFooter;
       'global.navbar': GlobalNavbar;
+      'home.feature-card': HomeFeatureCard;
+      'home.hero': HomeHero;
       'items.graph-card-top-items': ItemsGraphCardTopItems;
       'items.input': ItemsInput;
       'items.left-navbar-items': ItemsLeftNavbarItems;
       'items.ray-items': ItemsRayItems;
+      'portfolio.feature': PortfolioFeature;
+      'portfolio.keyword-value': PortfolioKeywordValue;
+      'portfolio.keywords': PortfolioKeywords;
+      'resume.education': ResumeEducation;
+      'resume.experience': ResumeExperience;
+      'resume.skills': ResumeSkills;
       'shared.button': SharedButton;
+      'shared.feature-card': SharedFeatureCard;
       'shared.form': SharedForm;
       'shared.launches': SharedLaunches;
       'shared.link': SharedLink;
       'shared.perks': SharedPerks;
       'shared.section': SharedSection;
       'shared.seo': SharedSeo;
+      'shared.social-link': SharedSocialLink;
       'shared.social-media-icon-links': SharedSocialMediaIconLinks;
       'shared.steps': SharedSteps;
       'shared.user': SharedUser;

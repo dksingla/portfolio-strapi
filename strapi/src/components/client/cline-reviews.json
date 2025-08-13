@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_client_cline_reviews",
+  "info": {
+    "displayName": "clineReviews"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "review": {
+      "type": "component",
+      "component": "client.client",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

@@ -6,22 +6,22 @@ import { BlurImage } from "./blur-image";
 import { strapiImage } from "@/lib/strapi/strapiImage";
 import { Image } from "@/types/types";
 
-export const Logo = ({ image, locale }: { image?: Image, locale?: string }) => {
+export const Logo = ({ image }: { image?: Image }) => {
   if (image) {
     return (
       <Link
-        href={`/${locale || 'en'}`}
+        href="/"
         className="font-normal flex space-x-2 items-center text-sm mr-4  text-black   relative z-20"
       >
         <BlurImage
           src={strapiImage(image?.url)}
           alt={image.alternativeText}
-          width={200}
-          height={200}
-          className="h-10 w-10 rounded-xl mr-2"
+          width={400}
+          height={400}
+          className="h-16 w-16 rounded-full mr-2 object-cover border-4 border-gray-600"
         />
 
-        <span className="text-white font-bold">LaunchPad</span>
+        <span className="text-white font-bold">Dev</span>
       </Link>
     );
   }

@@ -49,6 +49,9 @@ export default async function fetchContentType(
     const response = await fetch(`${url.href}?${qs.stringify(queryParams)}`, {
       method: 'GET',
       cache: 'no-store',
+      headers: {
+        'Authorization': `Bearer ${process.env.STRAPI_API_TOKEN}`,
+      },
     });
 
     if (!response.ok) {

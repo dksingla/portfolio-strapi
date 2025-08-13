@@ -1,5 +1,6 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
+import FeatureCardsGrid from '../shared/feature-cards-grid';
 
 interface DynamicZoneComponent {
   __component: string;
@@ -13,6 +14,8 @@ interface Props {
 }
 
 const componentMapping: { [key: string]: any } = {
+  'dynamic-zone.home-hero-section': dynamic(() => import('./home-hero-section').then(mod => mod.HomeHeroSection), { ssr: false }),
+  'shared.feature-card': dynamic(() => import('../shared/feature-card'), { ssr: false }),
   'dynamic-zone.hero': dynamic(() => import('./hero').then(mod => mod.Hero), { ssr: false }),
   'dynamic-zone.features': dynamic(() => import('./features').then(mod => mod.Features), { ssr: false }),
   'dynamic-zone.testimonials': dynamic(() => import('./testimonials').then(mod => mod.Testimonials), { ssr: false }),
@@ -28,17 +31,51 @@ const componentMapping: { [key: string]: any } = {
 }
 
 const DynamicZoneManager: React.FC<Props> = ({ dynamicZone, locale }) => {
+  // Group consecutive feature cards together
+  const groupedComponents: (DynamicZoneComponent | DynamicZoneComponent[])[] = [];
+  let currentFeatureGroup: DynamicZoneComponent[] = [];
+
+  dynamicZone.forEach((component) => {
+    if (component.__component === 'shared.feature-card') {
+      currentFeatureGroup.push(component);
+    } else {
+      // If we have accumulated feature cards, add them as a group
+      if (currentFeatureGroup.length > 0) {
+        groupedComponents.push([...currentFeatureGroup]);
+        currentFeatureGroup = [];
+      }
+      // Add the non-feature-card component
+      groupedComponents.push(component);
+    }
+  });
+
+  // Don't forget the last group if it ends with feature cards
+  if (currentFeatureGroup.length > 0) {
+    groupedComponents.push([...currentFeatureGroup]);
+  }
+
   return (
     <div>
-      {
-        dynamicZone.map((componentData) => {
-          const Component = componentMapping[componentData.__component];
-          if (!Component) {
-            console.warn(`No component found for: ${componentData.__component}`);
-            return null;
-          }
-          return <Component key={componentData.id} {...componentData} locale={locale} />;
-        })}
+      {groupedComponents.map((item, index) => {
+        // Handle feature card groups
+        if (Array.isArray(item)) {
+          return (
+            <FeatureCardsGrid 
+              key={`feature-group-${index}`} 
+              cards={item as any[]} 
+              locale={locale} 
+            />
+          );
+        }
+        
+        // Handle individual components
+        const Component = componentMapping[item.__component];
+        if (!Component) {
+          console.warn(`No component found for: ${item.__component}`);
+          return null;
+        }
+        return <Component key={item.id} {...item} locale={locale} />;
+      })}
     </div>
   );
 };

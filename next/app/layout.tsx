@@ -1,9 +1,8 @@
 import type { Viewport } from "next";
-import { Locale, i18n } from '@/i18n.config'
-
+import { Navbar } from "@/components/navbar";
+import { Footer } from "@/components/footer";
+import fetchContentType from "@/lib/strapi/fetchContentType";
 import "./globals.css";
-
-import { SlugProvider } from "./context/SlugContext";
 
 export const viewport: Viewport = {
   themeColor: [
@@ -12,23 +11,21 @@ export const viewport: Viewport = {
   ],
 };
 
-export async function generateStaticParams() {
-  return i18n.locales.map(locale => ({ lang: locale }))
-}
-
-export default function RootLayout({
+export default async function RootLayout({
   children,
-  params
 }: {
   children: React.ReactNode
-  params: { lang: Locale }
 }) {
+  // Fetch global data for navbar using the working API endpoint
+  const globalData = await fetchContentType('global', {}, true);
+  
+
   return (
-    <html lang={params.lang} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body suppressHydrationWarning>
-        <SlugProvider>
-          {children}
-        </SlugProvider>
+        <Navbar data={globalData?.navbar} />
+        {children}
+        <Footer data={globalData?.footer} />
       </body>
     </html>
   );
