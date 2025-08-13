@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_resume_experiences",
+  "info": {
+    "displayName": "experience"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "college": {
+      "type": "string"
+    },
+    "rating": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

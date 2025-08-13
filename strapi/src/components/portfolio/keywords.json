@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_portfolio_keywords",
+  "info": {
+    "displayName": "keywords"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "values": {
+      "type": "component",
+      "component": "portfolio.keyword-value",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

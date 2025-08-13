@@ -1,0 +1,44 @@
+{
+  "collectionName": "components_dynamic_zone_home_hero_sections",
+  "info": {
+    "displayName": "home_hero_section"
+  },
+  "options": {},
+  "attributes": {
+    "topHeading": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "social": {
+      "type": "component",
+      "component": "shared.social-media-icon-links",
+      "repeatable": true
+    },
+    "role": {
+      "type": "string"
+    },
+    "skills": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "profileUrl": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    }
+  },
+  "config": {}
+}

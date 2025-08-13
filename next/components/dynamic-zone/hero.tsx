@@ -1,8 +1,6 @@
 "use client";
 import React from "react";
 import Link from "next/link";
-import ShootingStars from "../decorations/shooting-star";
-import StarBackground from "../decorations/star-background";
 
 import { Heading } from "../elements/heading";
 import { Subheading } from "../elements/subheading";
@@ -18,8 +16,8 @@ export const Hero = ({ heading, sub_heading, CTAs, locale }: { heading: string; 
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5, delay: 0.5 }}
       >
-        <StarBackground />
-        <ShootingStars />
+        {/* <StarBackground />
+        <ShootingStars /> */}
       </motion.div>
       <Heading
         as="h1"

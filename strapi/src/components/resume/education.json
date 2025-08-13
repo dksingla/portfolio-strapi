@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_resume_educations",
+  "info": {
+    "displayName": "education"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "college": {
+      "type": "string"
+    },
+    "rating": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

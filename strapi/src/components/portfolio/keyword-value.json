@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_portfolio_keyword_values",
+  "info": {
+    "displayName": "keyword value"
+  },
+  "options": {},
+  "attributes": {
+    "value": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

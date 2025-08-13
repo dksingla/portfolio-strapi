@@ -1,7 +1,5 @@
 "use client";
 
-import StarBackground from "@/components/decorations/star-background";
-import ShootingStars from "@/components/decorations/shooting-star";
 import { AnimatedTooltip } from "@/components/ui/animated-tooltip";
 
 import Link from "next/link";
@@ -104,8 +102,6 @@ export function FormNextToSection({ heading, sub_heading, form, section, social_
         </div>
       </div>
       <div className="relative w-full z-20 hidden md:flex border-l border-charcoal overflow-hidden bg-neutral-900 items-center justify-center">
-        <StarBackground />
-        <ShootingStars />
         <div className="max-w-sm mx-auto">
           <div className="flex flex-row items-center justify-center mb-10 w-full">
             <AnimatedTooltip items={section.users} />

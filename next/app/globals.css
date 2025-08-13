@@ -13,12 +13,39 @@
   }
 }
 
-body {
-  color: rgb(var(--foreground-rgb));
+html, body {
+  @apply bg-customBg text-customText;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: sans-serif; /* Optional: Set a global font */
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
+}
+
+/* Portfolio card hover effects */
+.icon-arrow-right {
+  font-family: "feather";
+  font-size: 0px; /* initially hidden */
+  opacity: 0; /* initially hidden */
+  position: relative;
+  transition: opacity 1s ease, font-size 1s ease;
+  pointer-events: none;
+  line-height: 0;
+}
+
+.group:hover .icon-arrow-right {
+  font-size: 16px; /* reveal the icon */
+  opacity: 1; /* make it visible */
+  pointer-events: auto;
+}
+
+.group {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
 }

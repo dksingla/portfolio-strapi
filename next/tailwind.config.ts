@@ -18,6 +18,10 @@ const config: Config = {
         lightblack: "#1C1C1C",
         secondary: "#E6E6E6",
         muted: "var(--neutral-200)",
+        customBg: 'rgb(33, 36, 40)',
+        customText: 'rgb(224, 231, 255)', 
+        boxBg: 'rgb(135, 142, 153)',
+        customRed: 'rgb(249, 0, 77)'
       },
       boxShadow: {
         derek: `0px 0px 0px 1px rgb(0 0 0 / 0.06),
