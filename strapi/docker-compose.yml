@@ -1,9 +1,10 @@
 version: "3"
 services:
   strapi:
+    # Pull the latest application image from GitHub Container Registry (built via GitHub Actions).
+    # The workflow will build and push ghcr.io/dksingla/portfolio-strapi:latest, so reference that here.
     container_name: strapi
-    build: .
-    image: strapi:latest
+    image: ghcr.io/dksingla/portfolio-strapi-strapi:latest
     restart: unless-stopped
     env_file: .env
     environment:

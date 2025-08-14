@@ -1,0 +1,72 @@
+name: Deploy Strapi to VPS (Docker)
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - ".github/**"
+      - "strapi/**"
+
+jobs:
+  build-and-deploy-strapi:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      packages: write
+
+    env:
+      IMAGE_NAME: ghcr.io/${{ github.repository }}-strapi
+      DEPLOY_PATH: /home/${{ secrets.VPS_USER }}/apps/portfolio/strapi
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Log in to GHCR
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Build Strapi image
+        run: |
+          docker build \
+            -t $IMAGE_NAME:sha-${{ github.sha }} \
+            -t $IMAGE_NAME:latest \
+            -f strapi/Dockerfile ./strapi
+
+      - name: Push Strapi image
+        run: |
+          docker push $IMAGE_NAME:sha-${{ github.sha }}
+          docker push $IMAGE_NAME:latest
+
+      - name: Create deploy dir on VPS (if missing)
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            mkdir -p $DEPLOY_PATH
+
+      - name: Copy docker-compose.yml (strapi) to VPS
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          source: "strapi/docker-compose.yml"
+          target: ${{ env.DEPLOY_PATH }}
+          overwrite: true
+
+      - name: Deploy Strapi on VPS
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            set -e
+            cd $DEPLOY_PATH
+            echo "${{ secrets.GHCR_TOKEN }}" | docker login ghcr.io -u "${{ secrets.GHCR_USERNAME }}" --password-stdin
+            docker compose pull
+            docker compose up -d --remove-orphans
+            docker image prune -f
