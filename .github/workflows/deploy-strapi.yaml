@@ -45,7 +45,7 @@ jobs:
           username: ${{ vars.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           source: "strapi/docker-compose.yml"
-          target: ${{ env.DEPLOY_PATH }}
+          target: "${{ env.DEPLOY_PATH }}/docker-compose.yml"
           overwrite: true
 
       - name: Deploy Strapi on VPS
