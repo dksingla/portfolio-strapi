@@ -19,7 +19,7 @@ const ContactCard = ({ contact }: ContactCardProps) => {
         <img
           src={strapiImage(contact.imageUrl)}
           alt="Profile"
-          className="h-48 rounded-md"
+          className="w-full rounded-md"
         />
       </div>
       <h3 className="text-2xl font-bold text-white mb-2">{contact.title}</h3>

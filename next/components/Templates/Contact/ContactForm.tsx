@@ -70,7 +70,7 @@ const ContactForm = () => {
   
 
   return (
-    <div className="rounded-lg p-6 shadow-lg shadow-neutral-700 md:w-3/5 w-full">
+    <div className="rounded-lg p-6 shadow-lg shadow-neutral-700 md:w-3/5 w-full py-20">
       <form onSubmit={handleSubmit}>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
           <div>

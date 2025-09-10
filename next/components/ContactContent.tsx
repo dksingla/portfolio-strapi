@@ -22,7 +22,7 @@ const ContactContent = ({ contact }: ContactContentProps) => {
           <p className="text-customRed uppercase text-sm font-light text-center">contact</p>
           <h1 className="text-5xl font-extrabold text-customText">Contact With Me</h1>
         </div>
-        <div className="flex flex-col md:flex-row items-center justify-center gap-6 pb-6 lg:px-20 mb:px-4">
+        <div className="flex flex-col md:flex-row items-center justify-center align-middle gap-6 pb-6 lg:px-20 mb:px-4">
           <ContactCard contact={contact} />
           <ContactForm />
         </div>
