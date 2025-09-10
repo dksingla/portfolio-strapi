@@ -32,7 +32,7 @@ const ContactForm = () => {
     setStatus('Sending message...');
   
     try {
-      const response = await fetch('http://localhost:1337/api/contact-forms', {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/contact-forms`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
