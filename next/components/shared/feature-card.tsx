@@ -17,7 +17,7 @@ const FeatureCard = ({ title, content, icon }: FeatureCardProps) => {
   return (
     <div className="py-12 px-8 border-neutral-800 border-y-4 rounded-2xl shadow-2xl bg-customBg hover:bg-neutral-900 transition duration-300 group">
       <div className="flex flex-col space-y-4">
-        <Image 
+        <img 
           src={strapiImage(icon.url)} 
           alt={icon.alternativeText || 'Feature icon'} 
           width={100} 
