@@ -11,6 +11,7 @@ interface HomeProps {
       skills?: any[];
       social?: any[];
       profileUrl?: any;
+      name?: string;
     };
     features?: any[];
   };
@@ -28,6 +29,7 @@ const Home: React.FC<HomeProps> = ({ pageData }) => {
           skills={pageData.hero.skills}
           social={pageData.hero.social}
           profileUrl={pageData.hero.profileUrl}
+          name={pageData.hero.name}
         />
       )}
 

@@ -38,6 +38,9 @@
         "videos",
         "audios"
       ]
+    },
+    "name": {
+      "type": "string"
     }
   },
   "config": {}

@@ -368,6 +368,7 @@ export interface HomeHero extends Struct.ComponentSchema {
   };
   attributes: {
     description: Schema.Attribute.Text;
+    name: Schema.Attribute.String;
     profileUrl: Schema.Attribute.Media<
       'images' | 'files' | 'videos' | 'audios'
     >;

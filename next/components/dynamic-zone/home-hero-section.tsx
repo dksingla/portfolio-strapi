@@ -36,6 +36,7 @@ interface HomeHeroSectionProps {
   role?: string;
   skills?: SkillItem[];
   social?: SocialItem[];
+  name?: string;
   profileUrl?: {
     url: string;
     alternativeText?: string;
@@ -50,7 +51,8 @@ export const HomeHeroSection: React.FC<HomeHeroSectionProps> = ({
   role = "Developer", 
   skills = [], 
   social = [],
-  profileUrl 
+  profileUrl,
+  name
 }) => {
   return (
     <div className="h-screen overflow-hidden relative flex flex-col items-center justify-center">
@@ -58,7 +60,7 @@ export const HomeHeroSection: React.FC<HomeHeroSectionProps> = ({
         <div className="lg:w-1/2 space-y-6">
           <h3 className="uppercase tracking-wide text-lg font-semibold font-mono">{topHeading}</h3>
           <h1 className="text-3xl md:text-4xl lg:text-6xl font-bold text-white">
-            Hi, I&apos;m <span className="text-red-600">John Doe</span>
+            Hi, I&apos;m <span className="text-red-600">{name}</span>
           </h1>
           <h1 className="text-3xl font-bold md:text-5xl text-white">a {role}.</h1>
           <p className="text-base" dangerouslySetInnerHTML={{ __html: description }} />
