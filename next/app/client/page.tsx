@@ -4,6 +4,9 @@ import { generateMetadataObject } from "@/lib/shared/metadata";
 import fetchContentTypeDeep from "@/lib/strapi/fetchContentTypeDeep";
 import { Metadata } from "next";
 
+// Enable ISR - revalidate every 60 seconds
+export const revalidate = 60;
+
 
 interface Review {
   id: number;
@@ -30,7 +33,7 @@ interface ClientsData {
 const fetchData = async () => {
   const clientData = await fetch (process.env.NEXT_PUBLIC_API_URL + "/api/client-review", {
     method: 'GET',
-    cache: 'no-store',
+    next: { revalidate: 60 }, // Cache for 60 seconds, then revalidate
     headers: {
       'Authorization': `Bearer ${process.env.STRAPI_API_TOKEN}`,
     },

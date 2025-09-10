@@ -4,9 +4,8 @@ import { generateMetadataObject } from "@/lib/shared/metadata";
 import fetchContentTypeDeep from "@/lib/strapi/fetchContentTypeDeep";
 import { Metadata } from "next";
 
-// Force dynamic rendering to prevent build-time API call issues
-// export const dynamic = 'force-dynamic';
-// export const revalidate = 0;
+// Enable ISR - revalidate every 60 seconds
+export const revalidate = 60;
 
 // Dummy portfolio data - will be replaced with API data later
 const dummyPortfolios = [
@@ -43,7 +42,7 @@ const getPortfoliosData = async () => {
     
     const response = await fetch(apiUrl, {
       method: 'GET',
-      cache: 'no-store',
+      next: { revalidate: 60 }, // Cache for 60 seconds, then revalidate
       headers: {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${process.env.STRAPI_API_TOKEN}`,

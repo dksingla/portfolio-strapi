@@ -4,6 +4,9 @@ import { generateMetadataObject } from "@/lib/shared/metadata";
 import fetchContentTypeDeep from "@/lib/strapi/fetchContentTypeDeep";
 import { Metadata } from "next";
 
+// Enable ISR - revalidate every 60 seconds
+export const revalidate = 60;
+
 interface ContactData {
   id: number;
   documentId: string;

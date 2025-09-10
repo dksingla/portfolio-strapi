@@ -16,7 +16,7 @@ export const Footer = async ({ data }: { data: any }) => {
             <div className="max-w-xs">{data?.description}</div>
             <div className="mt-4">{data?.copyright}</div>
             <div className="mt-10">
-              Designed and Developed by{" "}
+              Designedd and Developed by{" "}
               <a className="text-white underline" href="https://aceternity.com">
                 Aceternity
               </a>

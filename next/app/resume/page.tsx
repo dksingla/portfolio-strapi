@@ -5,9 +5,8 @@ import fetchContentType from "@/lib/strapi/fetchContentType";
 import fetchContentTypeDeep from "@/lib/strapi/fetchContentTypeDeep";
 import { Metadata } from "next";
 
-// Force dynamic rendering to prevent build-time API call issues
-// export const dynamic = 'force-dynamic';
-// export const revalidate = 0;
+// Enable ISR - revalidate every 60 seconds
+export const revalidate = 60;
 
 interface Education {
   id: number;
@@ -41,7 +40,7 @@ interface ResumeData {
 const fetchData = async () => {
   const resumeData = await fetch (process.env.NEXT_PUBLIC_API_URL + "/api/resume", {
     method: 'GET',
-    cache: 'no-store',
+    next: { revalidate: 60 }, // Cache for 60 seconds, then revalidate
     headers: {
       'Authorization': `Bearer ${process.env.STRAPI_API_TOKEN}`,
     },
