@@ -21,7 +21,7 @@ export const Logo = ({ image }: { image?: Image }) => {
           className="h-16 w-16 rounded-full mr-2 object-cover border-4 border-gray-600"
         />
 
-        <span className="text-white font-bold">Dev</span>
+        <span className="text-white font-bold text-xl">Dev</span>
       </Link>
     );
   }
