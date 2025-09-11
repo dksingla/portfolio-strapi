@@ -1,5 +1,5 @@
 "use client";
-import { Logo } from "@/components/logo";
+import { Logo1 } from "@/components/Logo1";
 import { Button } from "@/components/elements/button";
 import { NavbarItem } from "./navbar-item";
 import {
@@ -67,7 +67,7 @@ export const DesktopNavbar = ({ leftNavbarItems, rightNavbarItems, logo }: Props
         )}
       </AnimatePresence>
       <div className="flex flex-row gap-2 items-center">
-        <Logo image={logo?.image} />
+        <Logo1 image={logo?.image} name={logo?.company} />
         
       </div>
       <div className="flex space-x-2 items-center">

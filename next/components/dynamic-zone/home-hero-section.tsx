@@ -103,7 +103,7 @@ export const HomeHeroSection: React.FC<HomeHeroSectionProps> = ({
           </div>
         </div>
 
-        <div className="lg:w-1/2 md:pb-4 pb-6">
+        <div className="lg:w-1/2 md:pb-4 pb-6 pt-80 md:pt-0">
           <div className="flex justify-center lg:justify-end">
             <img src={strapiImage(profileUrl?.url || '/placeholder-profile.jpg')} alt="profile image" width={380} className="rounded-lg" />
           </div>
