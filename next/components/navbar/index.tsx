@@ -1,7 +1,6 @@
 "use client";
 import { DesktopNavbar } from "./desktop-navbar";
 import { MobileNavbar } from "./mobile-navbar";
-import { motion } from "framer-motion";
 
 
 export function Navbar({ data }: { data: any }) {
@@ -11,8 +10,8 @@ export function Navbar({ data }: { data: any }) {
   const navbarData = data 
 
   return (
-    <motion.nav
-      className="max-w-7xl fixed top-4 mx-auto inset-x-0 z-50 w-[95%] lg:w-full"
+    <nav
+      className="w-full fixed top-0 left-0 z-50 bg-customBg px-2 lg:px-40"
     >
       <div className="hidden lg:block w-full">
         {navbarData?.left_navbar_items && (
@@ -24,6 +23,6 @@ export function Navbar({ data }: { data: any }) {
           <MobileNavbar leftNavbarItems={navbarData.left_navbar_items} rightNavbarItems={navbarData.right_navbar_items} logo={navbarData.logo} />
         )}
       </div>
-    </motion.nav>
+    </nav>
   );
 }

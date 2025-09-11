@@ -2,14 +2,7 @@
 import { Logo1 } from "@/components/Logo1";
 import { Button } from "@/components/elements/button";
 import { NavbarItem } from "./navbar-item";
-import {
-  useMotionValueEvent,
-  useScroll,
-  motion,
-  AnimatePresence,
-} from "framer-motion";
 import { cn } from "@/lib/utils";
-import { useState } from "react";
 import { Link } from "next-view-transitions";
 
 
@@ -29,43 +22,12 @@ type Props = {
 };
 
 export const DesktopNavbar = ({ leftNavbarItems, rightNavbarItems, logo }: Props) => {
-  const { scrollY } = useScroll();
-
-  const [showBackground, setShowBackground] = useState(false);
-
-  useMotionValueEvent(scrollY, "change", (value) => {
-    if (value > 100) {
-      setShowBackground(true);
-    } else {
-      setShowBackground(false);
-    }
-  });
   return (
-    <motion.div
+    <div
       className={cn(
-        "w-full flex relative justify-between px-4 py-3 rounded-md  transition duration-200 bg-transparent mx-auto"
+        "w-full flex relative justify-between px-4 py-3 mx-auto"
       )}
-      animate={{
-        width: showBackground ? "80%" : "100%",
-        background: showBackground ? "var(--neutral-900)" : "transparent",
-      }}
-      transition={{
-        duration: 0.4,
-      }}
     >
-      <AnimatePresence>
-        {showBackground && (
-          <motion.div
-            key={String(showBackground)}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{
-              duration: 1,
-            }}
-            className="absolute inset-0 h-full w-full bg-neutral-900 pointer-events-none [mask-image:linear-gradient(to_bottom,white,transparent,white)] rounded-full"
-          />
-        )}
-      </AnimatePresence>
       <div className="flex flex-row gap-2 items-center">
         <Logo1 image={logo?.image} name={logo?.company} />
         
@@ -80,6 +42,6 @@ export const DesktopNavbar = ({ leftNavbarItems, rightNavbarItems, logo }: Props
           ))}
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 };

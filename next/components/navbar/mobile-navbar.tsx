@@ -6,7 +6,6 @@ import { IoIosMenu } from "react-icons/io";
 import { IoIosClose } from "react-icons/io";
 import { Button } from "@/components/elements/button";
 import { Logo1 } from "@/components/Logo1";
-import { useMotionValueEvent, useScroll } from "framer-motion";
 
 
 type Props = {
@@ -27,24 +26,10 @@ type Props = {
 export const MobileNavbar = ({ leftNavbarItems, rightNavbarItems, logo }: Props) => {
   const [open, setOpen] = useState(false);
 
-  const { scrollY } = useScroll();
-
-  const [showBackground, setShowBackground] = useState(false);
-
-  useMotionValueEvent(scrollY, "change", (value) => {
-    if (value > 100) {
-      setShowBackground(true);
-    } else {
-      setShowBackground(false);
-    }
-  });
-
   return (
     <div
       className={cn(
-        "flex justify-between bg-transparent items-center w-full rounded-md px-2.5 py-1.5 transition duration-200",
-        showBackground &&
-        " bg-neutral-900  shadow-[0px_-2px_0px_0px_var(--neutral-800),0px_2px_0px_0px_var(--neutral-800)]"
+        "flex justify-between items-center w-full px-2.5 py-1.5"
       )}
     >
       <Logo1 image={logo?.image} name={logo?.company} />
