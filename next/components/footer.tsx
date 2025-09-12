@@ -1,5 +1,5 @@
 import React from "react";
-import { Logo } from "@/components/logo";
+import { Logo1 } from "@/components/Logo1";
 import { Link } from "next-view-transitions";
 
 export const Footer = async ({ data }: { data: any }) => {
@@ -11,7 +11,7 @@ export const Footer = async ({ data }: { data: any }) => {
           <div>
             <div className="mr-4  md:flex mb-4">
               {data?.logo?.image && (
-                <Logo image={data?.logo?.image} />
+                <Logo1 image={data?.logo?.image} name={data?.logo?.company} />
               )}
             </div>
             <div className="max-w-xs">{data?.description}</div>
