@@ -18,12 +18,6 @@
     "copyright": {
       "type": "string"
     },
-    "designed_developed_by": {
-      "type": "string"
-    },
-    "built_with": {
-      "type": "string"
-    },
     "internal_links": {
       "type": "component",
       "component": "shared.link",
