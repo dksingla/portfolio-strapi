@@ -66,7 +66,7 @@ export const HomeHeroSection: React.FC<HomeHeroSectionProps> = ({
           <p className="text-base" dangerouslySetInnerHTML={{ __html: description }} />
           <div className="lg:flex justify-between">
             <div className="flex flex-col pt-6">
-              <h5 className="mb-5">FIND WITH ME</h5>
+              <h5 className="mb-5">Find Me On</h5>
               <div className="flex space-x-3">
                 {social.map((socialItem, index) => (
                   <div key={socialItem.id || index} className="w-16 h-16 rounded-md bg-customBg shadow-md shadow-slate-700 flex justify-center items-center">
@@ -87,7 +87,7 @@ export const HomeHeroSection: React.FC<HomeHeroSectionProps> = ({
               </div>
             </div>
             <div className="flex flex-col pt-6">
-              <h5 className="mb-5">BEST SKILL ON</h5>
+              <h5 className="mb-5">Best Skills On</h5>
               <div className="flex space-x-3">
                 {skills.map((skillItem, index) => (
                   <div key={skillItem.id || index} className="w-16 h-16 rounded-md bg-customBg text-customText shadow-md shadow-slate-700 flex justify-center items-center">

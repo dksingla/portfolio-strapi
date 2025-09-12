@@ -3,6 +3,7 @@ import { Logo } from "@/components/logo";
 import { Link } from "next-view-transitions";
 
 export const Footer = async ({ data }: { data: any }) => {
+  const currentYear = new Date().getFullYear();
   return (
     <div className="relative">
       <div className="border-t border-neutral-900 px-8 pt-20 pb-32 relative bg-primary">
@@ -14,52 +15,10 @@ export const Footer = async ({ data }: { data: any }) => {
               )}
             </div>
             <div className="max-w-xs">{data?.description}</div>
-            <div className="mt-4">{data?.copyright}</div>
-            <div className="mt-10">
-              Designedd and Developed by{" "}
-              <a className="text-white underline" href="https://aceternity.com">
-                Aceternity
-              </a>
-              {" "}&{" "}
-              <a className="text-white underline" href="https://strapi.io">
-                Strapi
-              </a>
-            </div>
-            <div className="mt-2">
-              built with{" "}
-              <a className="text-white underline" href="https://strapi.io">
-                Strapi
-              </a>
-              ,{" "}
-              <a className="text-white underline" href="https://nextjs.org">
-                Next.js
-              </a>
-              ,{" "}
-              <a
-                className="text-white underline"
-                href="https://tailwindcss.com"
-              >
-                Tailwind CSS
-              </a>
-              ,{" "}
-              <a
-                className="text-white underline"
-                href="https://framer.com/motion"
-              >
-                Motion Animation Lib
-              </a>
-              , and{" "}
-              <a
-                className="text-white underline"
-                href="https://ui.aceternity.com"
-              >
-                Aceternity UI
-              </a>
-            </div>
+            <div className="mt-4">{`Copyright © ${currentYear} ${data?.copyright}`}</div>
           </div>
-          <div className="grid grid-cols-3 gap-10 items-start mt-10 md:mt-0">
+          <div className="grid grid-cols-3 gap-20 items-start mt-10 md:mt-0">
             <LinkSection links={data?.internal_links} />
-            <LinkSection links={data?.policy_links} />
             <LinkSection links={data?.social_media_links} />
           </div>
         </div>
