@@ -561,7 +561,7 @@ export interface ApiCategoryCategory extends Struct.CollectionTypeSchema {
 export interface ApiClientReviewClientReview extends Struct.SingleTypeSchema {
   collectionName: 'client_reviews';
   info: {
-    displayName: 'clientReview';
+    displayName: '/client';
     pluralName: 'client-reviews';
     singularName: 'client-review';
   };
@@ -621,7 +621,7 @@ export interface ApiContactFormContactForm extends Struct.CollectionTypeSchema {
 export interface ApiContactContact extends Struct.SingleTypeSchema {
   collectionName: 'contacts';
   info: {
-    displayName: 'contact';
+    displayName: '/contact';
     pluralName: 'contacts';
     singularName: 'contact';
   };
@@ -744,7 +744,7 @@ export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
 export interface ApiHomeHome extends Struct.SingleTypeSchema {
   collectionName: 'homes';
   info: {
-    displayName: 'home';
+    displayName: '/home';
     pluralName: 'homes';
     singularName: 'home';
   };
@@ -863,7 +863,7 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
 export interface ApiPortPort extends Struct.SingleTypeSchema {
   collectionName: 'ports';
   info: {
-    displayName: 'port';
+    displayName: '/portfolios';
     pluralName: 'ports';
     singularName: 'port';
   };
@@ -959,7 +959,7 @@ export interface ApiRedirectionRedirection extends Struct.CollectionTypeSchema {
 export interface ApiResumeResume extends Struct.SingleTypeSchema {
   collectionName: 'resumes';
   info: {
-    displayName: 'resume';
+    displayName: '/resume';
     pluralName: 'resumes';
     singularName: 'resume';
   };

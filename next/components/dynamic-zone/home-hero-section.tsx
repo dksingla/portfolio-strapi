@@ -60,9 +60,9 @@ export const HomeHeroSection: React.FC<HomeHeroSectionProps> = ({
         <div className="lg:w-1/2 space-y-6">
           <h3 className="uppercase tracking-wide text-lg font-semibold font-mono">{topHeading}</h3>
           <h1 className="text-3xl md:text-4xl lg:text-6xl font-bold text-white">
-            Hi, I&apos;m <span className="text-red-600">{name}</span>
+            Hi, I&apos;m <span className="text-red-600">{name} </span> <span className="text-white">- {role}.</span>
           </h1>
-          <h1 className="text-3xl font-bold md:text-5xl text-white">a {role}.</h1>
+          {/* <h1 className="text-3xl font-bold md:text-5xl text-white"></h1> */}
           <p className="text-base" dangerouslySetInnerHTML={{ __html: description }} />
           <div className="lg:flex justify-between">
             <div className="flex flex-col pt-6">
