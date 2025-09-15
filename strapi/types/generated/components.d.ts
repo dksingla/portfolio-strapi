@@ -368,10 +368,7 @@ export interface HomeHero extends Struct.ComponentSchema {
       'images' | 'files' | 'videos' | 'audios'
     >;
     role: Schema.Attribute.String;
-    skills: Schema.Attribute.Media<
-      'images' | 'files' | 'videos' | 'audios',
-      true
-    >;
+    skill: Schema.Attribute.Component<'shared.skill', true>;
     social: Schema.Attribute.Component<'shared.social-media-icon-links', true>;
     topHeading: Schema.Attribute.String;
   };
@@ -650,6 +647,16 @@ export interface SharedSeo extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedSkill extends Struct.ComponentSchema {
+  collectionName: 'components_shared_skills';
+  info: {
+    displayName: 'skill';
+  };
+  attributes: {
+    icon: Schema.Attribute.String;
+  };
+}
+
 export interface SharedSocialLink extends Struct.ComponentSchema {
   collectionName: 'components_shared_social_links';
   info: {
@@ -670,7 +677,7 @@ export interface SharedSocialMediaIconLinks extends Struct.ComponentSchema {
     icon: 'expand';
   };
   attributes: {
-    image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    icon: Schema.Attribute.String;
     link: Schema.Attribute.Component<'shared.link', true>;
   };
 }
@@ -750,6 +757,7 @@ declare module '@strapi/strapi' {
       'shared.perks': SharedPerks;
       'shared.section': SharedSection;
       'shared.seo': SharedSeo;
+      'shared.skill': SharedSkill;
       'shared.social-link': SharedSocialLink;
       'shared.social-media-icon-links': SharedSocialMediaIconLinks;
       'shared.steps': SharedSteps;

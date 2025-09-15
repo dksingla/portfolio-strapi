@@ -1,13 +1,11 @@
 import Link from 'next/link';
 import React from 'react';
 import { strapiImage } from '@/lib/strapi/strapiImage';
+import { Icon } from '@iconify/react';
 
 interface SocialItem {
   id: number;
-  image: {
-    url: string;
-    alternativeText?: string;
-  };
+  icon: string;
   link: Array<{
     id: number;
     text: string;
@@ -18,15 +16,7 @@ interface SocialItem {
 
 interface SkillItem {
   id: number;
-  documentId: string;
-  name: string;
-  alternativeText?: string;
-  url: string;
-  width: number;
-  height: number;
-  hash: string;
-  ext: string;
-  mime: string;
+  icon: string;
 }
 
 interface HomeHeroSectionProps {
@@ -34,7 +24,7 @@ interface HomeHeroSectionProps {
   topHeading?: string;
   description?: string;
   role?: string;
-  skills?: SkillItem[];
+  skill?: SkillItem[];
   social?: SocialItem[];
   name?: string;
   profileUrl?: {
@@ -49,7 +39,7 @@ export const HomeHeroSection: React.FC<HomeHeroSectionProps> = ({
   topHeading = "Welcome to my world",
   description = "",
   role = "Developer", 
-  skills = [], 
+  skill = [], 
   social = [],
   profileUrl,
   name
@@ -76,11 +66,7 @@ export const HomeHeroSection: React.FC<HomeHeroSectionProps> = ({
                       rel="noopener noreferrer"
                       className="flex justify-center items-center w-full h-full"
                     >
-                      <img 
-                        src={strapiImage(socialItem.image.url)} 
-                        alt={socialItem.image.alternativeText || socialItem.link[0]?.text || 'Social icon'}
-                        className="w-16 h-16"
-                      />
+                      <Icon icon={socialItem.icon} className="w-16 h-16" />
                     </Link>
                   </div>
                 ))}
@@ -89,12 +75,11 @@ export const HomeHeroSection: React.FC<HomeHeroSectionProps> = ({
             <div className="flex flex-col pt-6">
               <h5 className="mb-5">Best Skills On</h5>
               <div className="flex space-x-3">
-                {skills.map((skillItem, index) => (
+                {skill.map((skillItem, index) => (
                   <div key={skillItem.id || index} className="w-16 h-16 rounded-md bg-customBg text-customText shadow-md shadow-slate-700 flex justify-center items-center">
-                    <img 
-                      src={strapiImage(skillItem.url)} 
-                      alt={skillItem.alternativeText || skillItem.name || 'Skill icon'}
+                    <Icon 
                       className="w-14 h-14"
+                      icon={skillItem.icon}
                     />
                   </div>
                 ))}

@@ -8,7 +8,7 @@ interface HomeProps {
       topHeading?: string;
       description?: string;
       role?: string;
-      skills?: any[];
+      skill?: any[];
       social?: any[];
       profileUrl?: any;
       name?: string;
@@ -26,7 +26,7 @@ const Home: React.FC<HomeProps> = ({ pageData }) => {
           topHeading={pageData.hero.topHeading}
           description={pageData.hero.description}
           role={pageData.hero.role}
-          skills={pageData.hero.skills}
+          skill={pageData.hero.skill}
           social={pageData.hero.social}
           profileUrl={pageData.hero.profileUrl}
           name={pageData.hero.name}

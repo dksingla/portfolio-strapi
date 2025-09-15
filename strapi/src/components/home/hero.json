@@ -19,16 +19,6 @@
     "role": {
       "type": "string"
     },
-    "skills": {
-      "type": "media",
-      "multiple": true,
-      "allowedTypes": [
-        "images",
-        "files",
-        "videos",
-        "audios"
-      ]
-    },
     "profileUrl": {
       "type": "media",
       "multiple": false,
@@ -41,6 +31,11 @@
     },
     "name": {
       "type": "string"
+    },
+    "skill": {
+      "type": "component",
+      "component": "shared.skill",
+      "repeatable": true
     }
   },
   "config": {}

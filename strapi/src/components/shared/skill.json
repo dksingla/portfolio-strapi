@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_shared_skills",
+  "info": {
+    "displayName": "skill"
+  },
+  "options": {},
+  "attributes": {
+    "icon": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}
