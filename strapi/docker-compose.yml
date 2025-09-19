@@ -1,9 +1,10 @@
 version: "3"
+name: portfolio-strapi
 services:
   strapi:
     # Pull the latest application image from GitHub Container Registry (built via GitHub Actions).
     # The workflow will build and push ghcr.io/dksingla/portfolio-strapi:latest, so reference that here.
-    container_name: strapi
+    container_name: portfolio-strapi
     image: ghcr.io/dksingla/portfolio-strapi-strapi:latest
     restart: unless-stopped
     env_file: .env
@@ -29,7 +30,7 @@ services:
       - strapiDB
 
   strapiDB:
-    container_name: strapiDB
+    container_name: portfolio-strapiDB
     restart: unless-stopped
     env_file: .env
     image: postgres
@@ -40,9 +41,6 @@ services:
     volumes:
       #- strapi-data:/var/lib/postgresql/data/ #using a volume
       - ./data:/var/lib/postgresql/data/ # if you want to use a bind folder
-
-    ports:
-      - "5432:5432"
     networks:
       - strapi
 
@@ -51,5 +49,5 @@ volumes:
 
 networks:
   strapi:
-    name: strapi
+    name: portfolio-strapi
     driver: bridge
