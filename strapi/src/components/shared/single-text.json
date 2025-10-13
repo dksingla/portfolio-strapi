@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_shared_single_texts",
+  "info": {
+    "displayName": "Single_Text"
+  },
+  "options": {},
+  "attributes": {
+    "icon": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

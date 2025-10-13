@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_items_experiences",
+  "info": {
+    "displayName": "Experience"
+  },
+  "options": {},
+  "attributes": {
+    "education": {
+      "type": "component",
+      "component": "items.eductaion",
+      "repeatable": false
+    },
+    "experience": {
+      "type": "component",
+      "component": "items.eductaion",
+      "repeatable": false
+    },
+    "skills": {
+      "type": "component",
+      "component": "items.skills",
+      "repeatable": false
+    }
+  },
+  "config": {}
+}

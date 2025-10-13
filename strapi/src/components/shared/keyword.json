@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_shared_keywords",
+  "info": {
+    "displayName": "Keyword"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "values": {
+      "type": "component",
+      "component": "shared.keyword-value",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

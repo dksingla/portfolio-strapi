@@ -1,10 +1,10 @@
 {
-  "kind": "collectionType",
+  "kind": "singleType",
   "collectionName": "portfolios",
   "info": {
     "singularName": "portfolio",
     "pluralName": "portfolios",
-    "displayName": "Portfolio Pages"
+    "displayName": "/portfolios"
   },
   "options": {
     "draftAndPublish": true
@@ -19,41 +19,6 @@
     "slug": {
       "type": "uid",
       "required": true
-    },
-    "title": {
-      "type": "string"
-    },
-    "projectcategory": {
-      "type": "string"
-    },
-    "content": {
-      "type": "blocks"
-    },
-    "image": {
-      "type": "media",
-      "multiple": false,
-      "allowedTypes": [
-        "images",
-        "files",
-        "videos",
-        "audios"
-      ]
-    },
-    "features": {
-      "type": "component",
-      "component": "portfolio.feature",
-      "repeatable": true
-    },
-    "keywords": {
-      "type": "component",
-      "component": "portfolio.keywords",
-      "repeatable": true
-    },
-    "projectUrl": {
-      "type": "string"
-    },
-    "likes": {
-      "type": "biginteger"
     }
   }
 }

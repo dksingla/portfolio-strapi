@@ -45,7 +45,6 @@
       },
       "components": [
         "dynamic-zone.hero",
-        "dynamic-zone.features",
         "dynamic-zone.testimonials",
         "dynamic-zone.how-it-works",
         "dynamic-zone.brands",
@@ -54,8 +53,10 @@
         "dynamic-zone.cta",
         "dynamic-zone.form-next-to-section",
         "dynamic-zone.faq",
-        "dynamic-zone.home-hero-section",
-        "shared.feature-card"
+        "dynamic-zone.features",
+        "dynamic-zone.resume",
+        "dynamic-zone.clients",
+        "dynamic-zone.contact"
       ]
     }
   }

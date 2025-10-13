@@ -7,15 +7,14 @@
   "options": {},
   "attributes": {
     "metaTitle": {
-      "required": true,
       "type": "string",
-      "maxLength": 60
+      "maxLength": 60,
+      "required": true
     },
     "metaDescription": {
-      "type": "string",
-      "required": true,
+      "type": "text",
       "minLength": 50,
-      "maxLength": 255
+      "required": true
     },
     "metaImage": {
       "type": "media",

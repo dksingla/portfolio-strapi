@@ -19,18 +19,16 @@
     "typescript": "^5"
   },
   "dependencies": {
-    "@strapi/plugin-cloud": "5.19.0",
+    "@strapi/plugin-cloud": "5.23.4",
     "@strapi/plugin-seo": "^2.0.4",
-    "@strapi/plugin-users-permissions": "5.19.0",
-    "@strapi/strapi": "5.19.0",
+    "@strapi/plugin-users-permissions": "5.23.4",
+    "@strapi/strapi": "5.23.4",
     "better-sqlite3": "11.7.0",
     "patch-package": "^8.0.0",
-    "pg": "^8.16.3",
     "pluralize": "^8.0.0",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
     "react-router-dom": "^6.0.0",
-    "strapi-5-sitemap-plugin": "^1.0.7",
     "styled-components": "^6.0.0",
     "uuid": "^10.0.0"
   },
@@ -38,7 +36,7 @@
     "name": "A Strapi developer"
   },
   "strapi": {
-    "uuid": "LAUNCHPAD-LOCAL-d9a3c5b9-6666-413d-88fd-9d7c8bbfcf9a"
+    "uuid": "LAUNCHPAD-LOCAL"
   },
   "engines": {
     "node": ">=18.0.0 <=22.x.x",

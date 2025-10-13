@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_items_skill_data",
+  "info": {
+    "displayName": "skillData"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "skillInfo": {
+      "type": "component",
+      "component": "cards.skill-card",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

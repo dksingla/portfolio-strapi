@@ -1,36 +1,20 @@
-"use client";
-import { truncate } from "@/lib/utils";
-import { format } from "date-fns";
-import { Link } from "next-view-transitions";
-import React, { useEffect, useState } from "react";
-import FuzzySearch from "fuzzy-search";
-import { Article } from "@/types/types";
+'use client';
+
+import { format } from 'date-fns';
+import FuzzySearch from 'fuzzy-search';
+import { Link } from 'next-view-transitions';
+import React, { useEffect, useState } from 'react';
+
+import { truncate } from '@/lib/utils';
+import { Article } from '@/types/types';
 
 export const BlogPostRows = ({ articles }: { articles: Article[] }) => {
-  const [search, setSearch] = useState("");
-
-  const searcher = new FuzzySearch(articles, ["title"], {
-    caseSensitive: false,
-  });
-
   const [results, setResults] = useState(articles);
-  useEffect(() => {
-    const results = searcher.search(search);
-    setResults(results);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [search]);
 
   return (
     <div className="w-full py-20">
       <div className="flex sm:flex-row flex-col justify-between gap-4 items-center mb-10">
         <p className="text-2xl font-bold text-white">More Posts</p>
-        <input
-          type="text"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search articles"
-          className="text-sm min-w-full sm:min-w-96  p-2 rounded-md bg-neutral-800 border-none  focus:ring-0 focus:outline-none outline-none text-neutral-200 placeholder-neutral-400"
-        />
       </div>
 
       <div className="divide-y divide-neutral-800">
@@ -63,7 +47,7 @@ export const BlogPostRow = ({ article }: { article: Article }) => {
 
         <div className="flex gap-2 items-center my-4">
           <p className="text-neutral-300 text-sm  max-w-xl group-hover:text-white transition duration-200">
-            {format(new Date(article.publishedAt), "MMMM dd, yyyy")}
+            {format(new Date(article.publishedAt), 'MMMM dd, yyyy')}
           </p>
           <div className="h-1 w-1 rounded-full bg-neutral-800"></div>
           <div className="flex gap-4 flex-wrap ">

@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_cards_skill_cards",
+  "info": {
+    "displayName": "Skill_Card"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "percentage": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

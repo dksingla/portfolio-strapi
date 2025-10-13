@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_shared_keyword_values",
+  "info": {
+    "displayName": "Keyword Value"
+  },
+  "options": {},
+  "attributes": {
+    "value": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

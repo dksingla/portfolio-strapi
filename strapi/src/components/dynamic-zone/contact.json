@@ -1,0 +1,40 @@
+{
+  "collectionName": "components_dynamic_zone_contact_s",
+  "info": {
+    "displayName": "Contact "
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "position": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "content": {
+      "type": "text"
+    },
+    "contactImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "social": {
+      "type": "component",
+      "component": "shared.link-icon",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

@@ -1,17 +1,18 @@
-import React from "react";
-import { Logo1 } from "@/components/Logo1";
-import { Link } from "next-view-transitions";
+import { Link } from 'next-view-transitions';
+import React from 'react';
+
+import { Logo } from '@/components/logo';
 
 export const Footer = async ({ data }: { data: any }) => {
   const currentYear = new Date().getFullYear();
   return (
-    <div className="relative">
+    <div className="relative mt-40">
       <div className="border-t border-neutral-900 px-8 pt-20 pb-32 relative bg-primary">
         <div className="max-w-7xl mx-auto text-sm text-neutral-500 flex sm:flex-row flex-col justify-between items-start ">
           <div>
             <div className="mr-4  md:flex mb-4">
               {data?.logo?.image && (
-                <Logo1 image={data?.logo?.image} name={data?.logo?.company} />
+                <Logo image={data?.logo?.image} name={data?.logo?.company} />
               )}
             </div>
             <div className="max-w-xs">{data?.description}</div>
@@ -27,11 +28,17 @@ export const Footer = async ({ data }: { data: any }) => {
   );
 };
 
-const LinkSection = ({ links }: { links: { text: string; URL: never | string }[] | undefined }) => {
+const LinkSection = ({
+  links,
+}: {
+  links: { text: string; URL: never | string }[] | undefined;
+}) => {
   if (!links || links.length === 0) {
     return (
       <div className="flex justify-center space-y-4 flex-col mt-4">
-        <span className="text-muted text-xs sm:text-sm opacity-50">No links available</span>
+        <span className="text-muted text-xs sm:text-sm opacity-50">
+          No links available
+        </span>
       </div>
     );
   }

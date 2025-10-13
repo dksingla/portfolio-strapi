@@ -4,7 +4,7 @@
   "info": {
     "singularName": "contact-form",
     "pluralName": "contact-forms",
-    "displayName": "contact form "
+    "displayName": "Contact Form"
   },
   "options": {
     "draftAndPublish": true
@@ -24,7 +24,7 @@
       "type": "string"
     },
     "message": {
-      "type": "string"
+      "type": "text"
     }
   }
 }

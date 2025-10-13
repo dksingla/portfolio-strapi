@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_cards_resume_cards",
+  "info": {
+    "displayName": "Resume_Card"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "text"
+    },
+    "subTitle": {
+      "type": "string"
+    },
+    "content": {
+      "type": "text"
+    },
+    "rating": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

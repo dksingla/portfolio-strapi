@@ -7,17 +7,37 @@
   },
   "options": {},
   "attributes": {
+    "name": {
+      "type": "string"
+    },
     "heading": {
       "type": "string"
     },
-    "sub_heading": {
+    "description": {
+      "type": "text"
+    },
+    "role": {
       "type": "string"
     },
-    "CTAs": {
-      "displayName": "Button",
+    "profileImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "skills": {
       "type": "component",
-      "repeatable": true,
-      "component": "shared.button"
+      "component": "shared.single-text",
+      "repeatable": true
+    },
+    "social": {
+      "type": "component",
+      "component": "shared.link-icon",
+      "repeatable": true
     }
   }
 }

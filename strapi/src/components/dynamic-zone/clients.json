@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_dynamic_zone_clients",
+  "info": {
+    "displayName": "Clients"
+  },
+  "options": {},
+  "attributes": {
+    "reviews": {
+      "type": "component",
+      "component": "items.reviews",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

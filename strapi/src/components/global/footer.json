@@ -18,15 +18,26 @@
     "copyright": {
       "type": "string"
     },
+    "designed_developed_by": {
+      "type": "string"
+    },
+    "built_with": {
+      "type": "string"
+    },
     "internal_links": {
       "type": "component",
-      "component": "shared.link",
-      "repeatable": true
+      "repeatable": true,
+      "component": "shared.link"
+    },
+    "policy_links": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.link"
     },
     "social_media_links": {
       "type": "component",
-      "component": "shared.link",
-      "repeatable": true
+      "repeatable": true,
+      "component": "shared.link"
     }
   }
 }

@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_shared_link_icons",
+  "info": {
+    "displayName": "Link_Icon"
+  },
+  "options": {},
+  "attributes": {
+    "link": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

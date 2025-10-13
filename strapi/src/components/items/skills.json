@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_items_skills",
+  "info": {
+    "displayName": "skills"
+  },
+  "options": {},
+  "attributes": {
+    "skill": {
+      "type": "component",
+      "component": "items.skill-data",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

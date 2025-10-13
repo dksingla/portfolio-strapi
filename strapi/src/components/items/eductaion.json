@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_items_eductaions",
+  "info": {
+    "displayName": "resumeContent"
+  },
+  "options": {},
+  "attributes": {
+    "time": {
+      "type": "string"
+    },
+    "heading": {
+      "type": "string"
+    },
+    "card": {
+      "type": "component",
+      "component": "cards.resume-card",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

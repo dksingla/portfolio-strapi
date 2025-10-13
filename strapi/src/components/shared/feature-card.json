@@ -1,25 +1,18 @@
 {
   "collectionName": "components_shared_feature_cards",
   "info": {
-    "displayName": "feature_card"
+    "displayName": "Feature_card"
   },
   "options": {},
   "attributes": {
-    "title": {
+    "titile": {
       "type": "string"
     },
     "content": {
       "type": "text"
     },
     "icon": {
-      "type": "media",
-      "multiple": false,
-      "allowedTypes": [
-        "images",
-        "files",
-        "videos",
-        "audios"
-      ]
+      "type": "text"
     }
   },
   "config": {}

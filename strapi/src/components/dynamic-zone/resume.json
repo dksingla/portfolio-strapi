@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_dynamic_zone_resumes",
+  "info": {
+    "displayName": "Resume"
+  },
+  "options": {},
+  "attributes": {
+    "top_heading": {
+      "type": "string"
+    },
+    "main_heading": {
+      "type": "string"
+    },
+    "experience": {
+      "type": "component",
+      "component": "items.experience",
+      "repeatable": false
+    }
+  },
+  "config": {}
+}

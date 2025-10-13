@@ -7,13 +7,21 @@
   },
   "options": {},
   "attributes": {
-    "icon": {
-      "type": "string"
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
     },
     "link": {
       "type": "component",
-      "component": "shared.link",
-      "repeatable": true
+      "repeatable": true,
+      "component": "shared.link"
     }
   }
 }
