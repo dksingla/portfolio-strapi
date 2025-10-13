@@ -39,7 +39,7 @@ services:
       POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
       POSTGRES_DB: ${DATABASE_NAME}
     volumes:
-      - ./data:/var/lib/postgresql/data/ # if you want to use a bind folder
+      - ./data:/var/lib/postgresql/ # if you want to use a bind folder
     networks:
       - strapi
 
