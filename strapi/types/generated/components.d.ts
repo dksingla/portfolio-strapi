@@ -70,21 +70,6 @@ export interface CardsSkillCard extends Struct.ComponentSchema {
   };
 }
 
-export interface CardsSocialMediaCard extends Struct.ComponentSchema {
-  collectionName: 'components_cards_social_media_cards';
-  info: {
-    description: '';
-    displayName: 'Social_Media_Card';
-    icon: 'dashboard';
-  };
-  attributes: {
-    Description: Schema.Attribute.String;
-    logos: Schema.Attribute.Relation<'oneToMany', 'api::logo.logo'>;
-    span: Schema.Attribute.Enumeration<['one', 'two', 'three']>;
-    Title: Schema.Attribute.String;
-  };
-}
-
 export interface DynamicZoneBrands extends Struct.ComponentSchema {
   collectionName: 'components_dynamic_zone_brands';
   info: {
@@ -706,7 +691,6 @@ declare module '@strapi/strapi' {
       'cards.ray-card': CardsRayCard;
       'cards.resume-card': CardsResumeCard;
       'cards.skill-card': CardsSkillCard;
-      'cards.social-media-card': CardsSocialMediaCard;
       'dynamic-zone.brands': DynamicZoneBrands;
       'dynamic-zone.clients': DynamicZoneClients;
       'dynamic-zone.contact': DynamicZoneContact;
