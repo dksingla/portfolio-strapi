@@ -1,5 +1,5 @@
 import { format } from 'date-fns';
-import { Link } from 'next-view-transitions';
+import Link from 'next/link';
 import Image from 'next/image';
 import React from 'react';
 import Balancer from 'react-wrap-balancer';

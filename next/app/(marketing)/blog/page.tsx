@@ -30,8 +30,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Blog() {
-  const blogPage = await fetchContentType('blog-page', {}, true);
-  const articles = await fetchContentType('articles', {}, false);
+  // Combine both API calls to reduce loading time
+  const [blogPage, articles] = await Promise.all([
+    fetchContentType('blog-page', {}, true),
+    fetchContentType('articles', {}, false)
+  ]);
 
   return (
     <div className="relative overflow-hidden py-20 md:py-0">

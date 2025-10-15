@@ -1,16 +1,13 @@
 'use client';
 
 import { format } from 'date-fns';
-import FuzzySearch from 'fuzzy-search';
-import { Link } from 'next-view-transitions';
-import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
+import React from 'react';
 
 import { truncate } from '@/lib/utils';
 import { Article } from '@/types/types';
 
 export const BlogPostRows = ({ articles }: { articles: Article[] }) => {
-  const [results, setResults] = useState(articles);
-
   return (
     <div className="w-full py-20">
       <div className="flex sm:flex-row flex-col justify-between gap-4 items-center mb-10">
@@ -18,10 +15,10 @@ export const BlogPostRows = ({ articles }: { articles: Article[] }) => {
       </div>
 
       <div className="divide-y divide-neutral-800">
-        {results.length === 0 ? (
+        {articles.length === 0 ? (
           <p className="text-neutral-400 text-center p-4">No results found</p>
         ) : (
-          results.map((article, index) => (
+          articles.map((article, index) => (
             <BlogPostRow article={article} key={article.slug + index} />
           ))
         )}
