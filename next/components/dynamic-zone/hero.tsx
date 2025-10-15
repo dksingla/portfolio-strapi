@@ -50,9 +50,9 @@ export const Hero: React.FC<Hero> = ({
             Hi, I&apos;m <span className="text-customRed">{name} </span> -{' '}
             {role}.
           </h1>
-          <p
+          <div
             className="text-base"
-            dangerouslySetInnerHTML={{ __html: description }}
+            dangerouslySetInnerHTML={{ __html: "Hi, I'm [name] - [role]."}}
           />
             <div className="flex flex-col pt-6">
               <h5 className="mb-5">Find Me On</h5>
