@@ -19,7 +19,6 @@ body {
   margin: 0;
   padding: 0;
   height: 100%;
-  font-family: sans-serif; /* Optional: Set a global font */
   background-color: rgb(33, 36, 40);
 }
 

@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { ViewTransitions } from 'next-view-transitions';
 import { Inter } from 'next/font/google';
-
 import './globals.css';
 
 import { SlugProvider } from './context/SlugContext';
@@ -11,6 +10,7 @@ import { CartProvider } from '@/context/cart-context';
 import { generateMetadataObject } from '@/lib/shared/metadata';
 import fetchContentType from '@/lib/strapi/fetchContentType';
 import { cn } from '@/lib/utils';
+import { GoogleCaptchaWrapper } from './GoogleCaptchaWrapper';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -53,11 +53,13 @@ export default async function RootLayout({
         <SlugProvider>
           <ViewTransitions>
             <CartProvider>
-              <div className={cn(inter.className, 'antialiased h-full w-full')}>
-                <Navbar data={pageData.navbar} />
-                {children}
-                <Footer data={pageData.footer} />
-              </div>
+                <GoogleCaptchaWrapper>
+                <div className={cn(inter.className, 'antialiased h-full w-full')}>
+                  <Navbar data={pageData.navbar} />
+                  {children}
+                  <Footer data={pageData.footer} />
+                </div>
+                </GoogleCaptchaWrapper>
             </CartProvider>
           </ViewTransitions>
         </SlugProvider>

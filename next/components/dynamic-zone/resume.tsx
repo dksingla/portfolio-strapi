@@ -242,7 +242,7 @@ const Resume: React.FC<ResumeProps> = ({
   });
 
   return (
-    <div className="h-screen bg-customBg overflow-hidden relative flex flex-col">
+    <div className="bg-customBg flex flex-col">
       <div className="container mx-auto py-40">
         <div className="text-center mb-12">
           <p className="text-customRed uppercase text-sm font-light text-center">

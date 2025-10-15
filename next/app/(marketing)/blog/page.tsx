@@ -12,6 +12,9 @@ import { generateMetadataObject } from '@/lib/shared/metadata';
 import fetchContentType from '@/lib/strapi/fetchContentType';
 import { Article } from '@/types/types';
 
+// Enable ISR - revalidate every hour (3600 seconds)
+export const revalidate = 3600;
+
 export async function generateMetadata(): Promise<Metadata> {
   const pageData = await fetchContentType(
     'blog-page',

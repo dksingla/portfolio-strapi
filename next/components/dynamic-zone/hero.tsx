@@ -45,12 +45,9 @@ export const Hero: React.FC<Hero> = ({
   name,
 }) => {
   return (
-    <div className="h-screen overflow-hidden relative flex flex-col items-center justify-center bg-customBg text-customText">
+    <div className="h-screen flex flex-col items-center justify-center bg-customBg text-customText">
       <div className="container mx-auto px-4 flex flex-col-reverse lg:flex-row item-center justify-between space-y-8 md:space-y-0">
         <div className="lg:w-1/2 space-y-6">
-          <h3 className="uppercase tracking-wide text-lg font-semibold font-mono">
-            {heading}
-          </h3>
           <h1 className="text-3xl md:text-4xl lg:text-6xl font-bold">
             Hi, I&apos;m <span className="text-customRed">{name} </span> -{' '}
             {role}.
@@ -59,7 +56,6 @@ export const Hero: React.FC<Hero> = ({
             className="text-base"
             dangerouslySetInnerHTML={{ __html: description }}
           />
-          <div className="lg:flex justify-between">
             <div className="flex flex-col pt-6">
               <h5 className="mb-5">Find Me On</h5>
               <div className="flex space-x-3">
@@ -78,25 +74,12 @@ export const Hero: React.FC<Hero> = ({
                     </Link>
                   </div>
                 ))}
+                
               </div>
             </div>
-            <div className="flex flex-col pt-6">
-              <h5 className="mb-5">Best Skills On</h5>
-              <div className="flex space-x-3">
-                {skills.map((skillItem, index) => (
-                  <div
-                    key={skillItem.id || index}
-                    className="w-16 h-16 rounded-md bg-customBg text-customText shadow-md shadow-slate-700 flex justify-center items-center"
-                  >
-                    <Icon className="w-14 h-14" icon={skillItem.icon} />
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
         </div>
 
-        <div className="lg:w-1/2 md:pb-4 pb-6 pt-80 md:pt-0">
+        <div className="lg:w-1/2 md:pb-4 pb-6 pt-40 md:pt-0">
           <div className="flex justify-center lg:justify-end">
             <Image
               src={strapiImage(profileImage?.url || '/placeholder-profile.jpg')}

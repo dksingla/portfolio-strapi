@@ -8,8 +8,41 @@ import PageWrapper from '@/components/page-wrapper';
 import { generateMetadataObject } from '@/lib/shared/metadata';
 import fetchContentType from '@/lib/strapi/fetchContentType';
 
-// Enable ISR - revalidate every 60 seconds
-export const revalidate = 60;
+// Enable ISR - revalidate every hour (3600 seconds)
+export const revalidate = 3600;
+
+// Allow dynamic slugs not in the static list
+export const dynamicParams = true;
+
+// Generate static params at build time
+export async function generateStaticParams() {
+  try {
+    const response = await fetchContentType('portfolio-pages', {
+      fields: ['slug'],
+    });
+
+    // Handle API response structure
+    let portfoliosArray: any[] = [];
+    
+    if (Array.isArray(response)) {
+      portfoliosArray = response;
+    } else if (response?.data) {
+      portfoliosArray = Array.isArray(response.data) ? response.data : [response.data];
+    } else if (response) {
+      portfoliosArray = [response];
+    }
+
+    // Filter out portfolios without slugs
+    return portfoliosArray
+      .filter((portfolio: any) => portfolio?.slug)
+      .map((portfolio: any) => ({
+        slug: portfolio.slug,
+      }));
+  } catch (error) {
+    console.error('Error generating static params:', error);
+    return [];
+  }
+}
 
 // Function to fetch portfolio data using fetchContentType
 const getPortfolioData = async (slug: string) => {
