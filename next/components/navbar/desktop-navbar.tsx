@@ -39,7 +39,7 @@ export const DesktopNavbar = ({
         <div className="flex items-center gap-1.5">
           {leftNavbarItems.map((item) => (
             <NavbarItem
-              href={item.URL as never}
+              href={item.URL}
               key={item.text}
               target={item.target}
             >

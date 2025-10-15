@@ -818,7 +818,6 @@ export interface ApiPortfolioPagePortfolioPage
     features: Schema.Attribute.Component<'global.feature', true>;
     image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
     keywords: Schema.Attribute.Component<'shared.keyword', true>;
-    likes: Schema.Attribute.BigInteger;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',

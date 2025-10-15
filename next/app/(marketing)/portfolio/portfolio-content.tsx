@@ -11,7 +11,6 @@ interface PortfolioCardProps {
   category: string;
   title: string;
   imgSrc: string;
-  likes: number;
   slug: string;
 }
 
@@ -24,7 +23,6 @@ interface PortfolioItem {
     url: string;
     alternativeText?: string;
   };
-  likes: number;
 }
 
 interface PortfolioContentProps {
@@ -35,7 +33,6 @@ const PortfolioCard = ({
   category,
   title,
   imgSrc,
-  likes,
   slug,
 }: PortfolioCardProps) => {
   return (
@@ -51,15 +48,6 @@ const PortfolioCard = ({
       </div>
       <div className="flex justify-between items-center my-4">
         <h3 className="text-customRed text-xs font-normal">{category}</h3>
-        <div className="flex gap-1">
-          <span className="cursor-pointer">
-            <Icon
-              icon="weui:like-outlined"
-              className="hover:text-customRed text-xl font-bold pt-1"
-            />
-          </span>
-          <span>{likes}</span>
-        </div>
       </div>
       <h2 className="text-xl font-bold mb-4 hover:text-customRed cursor-pointer group flex items-center">
         {title}
@@ -92,7 +80,6 @@ const PortfolioGrid: React.FC<PortfolioContentProps> = ({ portfolios }) => {
                   category={item.projectcategory}
                   title={item.title}
                   imgSrc={strapiImage(item.image?.url)}
-                  likes={item.likes}
                   slug={item.slug}
                 />
               </Link>

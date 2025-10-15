@@ -10,7 +10,6 @@ import { CartProvider } from '@/context/cart-context';
 import { generateMetadataObject } from '@/lib/shared/metadata';
 import fetchContentType from '@/lib/strapi/fetchContentType';
 import { cn } from '@/lib/utils';
-import { GoogleCaptchaWrapper } from './GoogleCaptchaWrapper';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -53,13 +52,11 @@ export default async function RootLayout({
         <SlugProvider>
           <ViewTransitions>
             <CartProvider>
-                <GoogleCaptchaWrapper>
                 <div className={cn(inter.className, 'antialiased h-full w-full')}>
                   <Navbar data={pageData.navbar} />
                   {children}
                   <Footer data={pageData.footer} />
                 </div>
-                </GoogleCaptchaWrapper>
             </CartProvider>
           </ViewTransitions>
         </SlugProvider>

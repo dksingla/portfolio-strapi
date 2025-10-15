@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { useGoogleReCaptcha } from 'react-google-recaptcha-v3';
 
 import { strapiImage } from '@/lib/strapi/strapiImage';
+import { GoogleCaptchaWrapper } from '@/app/GoogleCaptchaWrapper';
 
 interface ContactProps {
   title?: string;
@@ -325,7 +326,10 @@ const Contact: React.FC<ContactProps> = (props) => {
         </div>
         <div className="flex flex-col md:flex-row items-center justify-center align-middle gap-6 pb-6 lg:px-20 mb:px-4">
           <ContactCard contact={props} />
-      <ContactForm />
+          <GoogleCaptchaWrapper>
+          <ContactForm />
+
+          </GoogleCaptchaWrapper>
         </div>
       </div>
     </div>

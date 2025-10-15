@@ -10,9 +10,6 @@
     "name": {
       "type": "string"
     },
-    "heading": {
-      "type": "string"
-    },
     "description": {
       "type": "text"
     },
@@ -28,11 +25,6 @@
         "videos",
         "audios"
       ]
-    },
-    "skills": {
-      "type": "component",
-      "component": "shared.single-text",
-      "repeatable": true
     },
     "social": {
       "type": "component",

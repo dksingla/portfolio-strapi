@@ -51,9 +51,6 @@
     },
     "projectUrl": {
       "type": "string"
-    },
-    "likes": {
-      "type": "biginteger"
     }
   }
 }

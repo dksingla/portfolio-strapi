@@ -26,7 +26,6 @@ interface Hero {
   heading?: string;
   description?: string;
   role?: string;
-  skills?: SkillItem[];
   social?: SocialItem[];
   name?: string;
   profileImage?: {
@@ -39,7 +38,6 @@ export const Hero: React.FC<Hero> = ({
   heading = '',
   description = '',
   role = '',
-  skills = [],
   social = [],
   profileImage,
   name,

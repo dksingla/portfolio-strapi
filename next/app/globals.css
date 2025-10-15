@@ -27,3 +27,13 @@ body {
     text-wrap: balance;
   }
 }
+
+/* Optimize navbar links for instant navigation */
+[data-no-transition="true"] {
+  transition: none !important;
+}
+
+/* Disable view transitions for navbar links */
+[data-no-transition="true"] * {
+  transition: none !important;
+}

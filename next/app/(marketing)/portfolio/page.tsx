@@ -25,7 +25,7 @@ export default async function PortfolioPage() {
   const portfolios = await fetchContentType(
     'portfolio-pages',
     {
-      fields: ['title', 'slug', 'likes', 'projectcategory'],
+      fields: ['title', 'slug', 'projectcategory'],
       populate: {
         image: {
           fields: ['url', 'alternativeText'],

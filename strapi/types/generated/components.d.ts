@@ -177,13 +177,11 @@ export interface DynamicZoneHero extends Struct.ComponentSchema {
   };
   attributes: {
     description: Schema.Attribute.Text;
-    heading: Schema.Attribute.String;
     name: Schema.Attribute.String;
     profileImage: Schema.Attribute.Media<
       'images' | 'files' | 'videos' | 'audios'
     >;
     role: Schema.Attribute.String;
-    skills: Schema.Attribute.Component<'shared.single-text', true>;
     social: Schema.Attribute.Component<'shared.link-icon', true>;
   };
 }
