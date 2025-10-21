@@ -1,0 +1,171 @@
+---
+import { Icon } from '@iconify/react';
+import { strapiImage } from '@/lib/strapiImage';
+import { ContactFormWithRecaptcha } from '../ContactFormWithRecaptcha';
+
+interface Props {
+  title?: string;
+  position?: string;
+  phone?: string;
+  email?: string;
+  content?: string;
+  contactImage?: {
+    url: string;
+    alternativeText?: string;
+  };
+  social?: {
+    id: number;
+    icon: string;
+    link: string;
+  }[];
+  [key: string]: any; // Allow any props from Strapi
+}
+
+const {
+  title,
+  position,
+  phone,
+  email,
+  content,
+  contactImage,
+  social,
+} = Astro.props;
+
+const siteKey = import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY;
+const apiUrl = import.meta.env.PUBLIC_STRAPI_URL;
+---
+
+<div class="min-h-screen flex items-center justify-center md:mt-0 mt-6 py-40">
+  <div class="container mx-auto">
+    <div class="text-center mb-12">
+      <p class="text-customRed uppercase text-sm font-light text-center">
+        contact
+      </p>
+      <h1 class="text-5xl font-extrabold text-customText">
+        Contact With Me
+      </h1>
+    </div>
+    <div class="flex flex-col md:flex-row items-center justify-center align-middle gap-6 pb-6 lg:px-20 mb:px-4">
+      <!-- Contact Card -->
+      <div class="rounded-lg p-6 shadow-lg shadow-neutral-700 md:w-2/5 w-full contact-card">
+        <div class="mb-6 items-center flex justify-center">
+          <img
+            src={strapiImage(contactImage?.url || '/placeholder-contact.jpg')}
+            alt={contactImage?.alternativeText || 'Contact Profile'}
+            class="w-full rounded-md"
+            height="400"
+            width="400"
+          />
+        </div>
+        <h3 class="text-2xl font-bold text-white mb-2">
+          {title || 'Contact Person'}
+        </h3>
+        <p class="text-gray-400">{position || 'Position'}</p>
+        <div
+          class="text-gray-400 my-4"
+          set:html={content || ''}
+        />
+        <div class="text-gray-400">
+          <p class="mb-2">
+            Phone:{' '}
+            <span class="text-customText">+</span>
+            <span
+              id="phone-text"
+              class="text-customText cursor-pointer hover:bg-gray-700 px-1 rounded transition-colors"
+              style="font-family: sans-serif; unicode-bidi: bidi-override; direction: rtl;"
+              data-phone={phone || ''}
+              title="Click to copy"
+            >
+              {phone ? phone.split('').reverse().join('') : 'N/A'}
+            </span>
+            <span id="phone-copied" class="text-green-400 text-sm ml-2 hidden">✓ Copied!</span>
+          </p>
+          <p>
+            Email:{' '}
+            <span
+              id="email-text"
+              class="text-customText cursor-pointer hover:bg-gray-700 px-1 rounded transition-colors"
+              style="font-family: sans-serif; unicode-bidi: bidi-override; direction: rtl;"
+              data-email={email || ''}
+              title="Click to copy"
+            >
+              {email ? email.split('').reverse().join('') : 'N/A'}
+            </span>
+            <span id="email-copied" class="text-green-400 text-sm ml-2 hidden">✓ Copied!</span>
+          </p>
+        </div>
+        <div class="flex items-center justify-start space-x-4 mt-6">
+          {social?.map((socialItem) => (
+            <div
+              class="w-16 h-16 rounded-md flex justify-center items-center shadow-lg shadow-zinc-900 cursor-pointer social-icon"
+              data-link={socialItem.link}
+            >
+              <Icon
+                icon={socialItem.icon}
+                className="text-3xl text-indigo-100"
+                client:load
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+      
+      <!-- Contact Form with reCAPTCHA -->
+      <ContactFormWithRecaptcha client:load siteKey={siteKey} apiUrl={apiUrl} />
+    </div>
+  </div>
+</div>
+
+<script>
+  const phoneText = document.getElementById('phone-text');
+  const emailText = document.getElementById('email-text');
+  const phoneCopied = document.getElementById('phone-copied');
+  const emailCopied = document.getElementById('email-copied');
+  
+  async function copyToClipboard(text: string, type: 'phone' | 'email') {
+    try {
+      await navigator.clipboard.writeText(text);
+      
+      // Show copied message
+      const copiedElement = type === 'phone' ? phoneCopied : emailCopied;
+      if (copiedElement) {
+        copiedElement.classList.remove('hidden');
+        
+        // Hide after 2 seconds
+        setTimeout(() => {
+          copiedElement.classList.add('hidden');
+        }, 2000);
+      }
+    } catch (err) {
+      console.error('Failed to copy: ', err);
+    }
+  }
+  
+  // Add click event for phone
+  phoneText?.addEventListener('click', () => {
+    const phone = phoneText.getAttribute('data-phone');
+    if (phone) {
+      copyToClipboard(`+${phone}`, 'phone');
+    }
+  });
+  
+  // Add click event for email
+  emailText?.addEventListener('click', () => {
+    const email = emailText.getAttribute('data-email');
+    if (email) {
+      copyToClipboard(email, 'email');
+    }
+  });
+  
+  // Add click events for social icons
+  const socialIcons = document.querySelectorAll('.social-icon');
+  socialIcons.forEach(icon => {
+    icon.addEventListener('click', () => {
+      const link = icon.getAttribute('data-link');
+      if (link) {
+        window.open(link, '_blank');
+      }
+    });
+  });
+</script>
+

@@ -4,13 +4,14 @@
   "version": "0.1.0",
   "description": "A Strapi application",
   "scripts": {
-    "develop": "strapi develop",
+    "develop": "npm run clean:cache && strapi develop",
     "start": "strapi start",
     "build": "strapi build",
     "strapi": "strapi",
     "deploy": "strapi deploy",
     "seed": "strapi import -f ./data/export_20250116105447.tar.gz",
-    "postinstall": "node ./scripts/updateUuid.js"
+    "postinstall": "node ./scripts/updateUuid.js",
+    "clean:cache": "rm -rf node_modules/.strapi node_modules/.vite node_modules/.cache .cache 2>/dev/null || true"
   },
   "devDependencies": {
     "@types/node": "^20",

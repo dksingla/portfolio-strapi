@@ -1,0 +1,36 @@
+---
+import { strapiImage } from '@/lib/strapiImage';
+
+interface Image {
+  url: string;
+  alternativeText?: string;
+}
+
+interface Props {
+  image?: Image;
+  name?: string;
+}
+
+const { image, name } = Astro.props;
+
+if (!image) {
+  return null;
+}
+
+const imageUrl = strapiImage(image?.url);
+---
+
+<a
+  href="/"
+  class="font-normal flex space-x-2 items-center text-sm mr-4 text-black relative z-20"
+>
+  <img
+    src={imageUrl}
+    alt={image.alternativeText || 'Logo'}
+    width="200"
+    height="200"
+    class="h-16 w-16 rounded-full mr-2 object-cover border-4 border-gray-600"
+  />
+  <span class="text-white font-bold text-xl">{name || 'Logo'}</span>
+</a>
+

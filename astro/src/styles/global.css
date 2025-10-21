@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  /* Custom Colors */
+  --color-customBg: rgb(33 36 40);
+  --color-customText: rgb(224 231 255);
+  --color-customRed: rgb(249 0 77);
+  --color-charcoal: #08090A;
+  --color-lightblack: #1C1C1C;
+  --color-secondary: #E6E6E6;
+  --color-boxBg: rgb(135 142 153);
+  
+  /* Custom Animations */
+  --animate-move: move 5s linear infinite;
+  --animate-spin-circle: spin-circle 3s linear infinite;
+}
+
+@keyframes move {
+  0% {
+    transform: translateX(-200px);
+  }
+  100% {
+    transform: translateX(200px);
+  }
+}
+
+@keyframes spin-circle {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+html,
+body {
+  background-color: rgb(33, 36, 40);
+  color: rgb(224, 231, 255);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}

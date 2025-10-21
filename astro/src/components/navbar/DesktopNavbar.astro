@@ -1,0 +1,42 @@
+---
+import Logo from '@/components/Logo.astro';
+import NavbarItem from '@/components/NavbarItem.astro';
+import AppointletButton from '@/components/AppointletButton.astro';
+
+interface Props {
+  leftNavbarItems: {
+    URL: string;
+    text: string;
+    target?: string;
+  }[];
+  rightNavbarItems: {
+    URL: string;
+    text: string;
+    target?: string;
+  }[];
+  logo: any;
+}
+
+const { leftNavbarItems, rightNavbarItems, logo } = Astro.props;
+---
+
+<div class="w-full flex relative justify-between px-4 py-3 mx-auto">
+  <div class="flex flex-row gap-2 items-center">
+    <Logo image={logo?.image} name={logo?.company} />
+  </div>
+  <div class="flex space-x-6 items-center">
+    <div class="flex items-center gap-1.5">
+      {leftNavbarItems.map((item) => (
+        <NavbarItem href={item.URL} target={item.target}>
+          {item.text}
+        </NavbarItem>
+      ))}
+    </div>
+    <AppointletButton
+      name="Schedule a Meeting"
+      schedulingUrl="https://appt.link/deepak/30-minute-meeting"
+      class="bg-white text-customBg p-3 rounded-lg font-serif font-semibold text-base hover:bg-gray-100 transition-colors duration-200 flex items-center gap-3"
+    />
+  </div>
+</div>
+

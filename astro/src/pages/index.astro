@@ -1,0 +1,89 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DynamicZoneManager from '@/components/dynamic-zone/DynamicZoneManager.astro';
+import { fetchContentType } from '@/lib/strapi';
+import { generateMetadataObject } from '@/lib/metadata';
+
+// Prerender this page at build time
+export const prerender = true;
+
+// Fetch page data at build time
+// Note: Don't pass populate param - let Strapi's deepPopulate middleware handle it
+let pageData;
+try {
+  pageData = await fetchContentType(
+    'pages',
+    {
+      filters: { slug: 'homepage' },
+      // No populate param - the deepPopulate middleware will handle nested relations automatically
+    },
+    true
+  );
+} catch (error) {
+  console.error('Failed to fetch page data:', error);
+}
+
+if (!pageData) {
+  // Show helpful error message in development
+  if (import.meta.env.DEV) {
+    return new Response(
+      `
+      <html>
+        <head><title>Strapi Connection Error</title></head>
+        <body style="font-family: system-ui; padding: 2rem; background: #1a1a1a; color: #fff;">
+          <h1 style="color: #f90; margin-bottom: 1rem;">⚠️ Cannot Connect to Strapi</h1>
+          <p style="font-size: 1.1rem; margin-bottom: 2rem;">Please make sure:</p>
+          <ol style="font-size: 1rem; line-height: 1.8;">
+            <li>Your Strapi backend is running at <strong>${import.meta.env.STRAPI_URL || 'http://localhost:1337'}</strong></li>
+            <li>You have set <strong>STRAPI_API_TOKEN</strong> in your .env file</li>
+            <li>The API token has proper permissions</li>
+          </ol>
+          <hr style="margin: 2rem 0; border-color: #333;" />
+          <h2 style="color: #f90; margin-bottom: 1rem;">Quick Fix:</h2>
+          <pre style="background: #000; padding: 1rem; border-radius: 8px; overflow-x: auto;">
+# Start Strapi backend (in another terminal):
+cd ../strapi
+npm run develop
+
+# Update .env file in astro directory:
+STRAPI_URL=http://localhost:1337
+STRAPI_API_TOKEN=your_api_token_here
+          </pre>
+          <p style="margin-top: 2rem;">
+            <a href="/" style="color: #f90;">↻ Retry</a>
+          </p>
+        </body>
+      </html>
+      `,
+      {
+        status: 500,
+        headers: { 'Content-Type': 'text/html' }
+      }
+    );
+  }
+  return Astro.redirect('/404');
+}
+
+// Generate metadata from SEO data
+const seo = pageData?.seo;
+const metadata = generateMetadataObject(seo);
+
+const dynamicZone = pageData?.dynamic_zone;
+---
+
+<BaseLayout
+  title={metadata.title}
+  description={metadata.description}
+  ogTitle={metadata.ogTitle}
+  ogDescription={metadata.ogDescription}
+  ogImage={metadata.ogImage}
+  twitterCard={metadata.twitterCard}
+  twitterTitle={metadata.twitterTitle}
+  twitterDescription={metadata.twitterDescription}
+  twitterImage={metadata.twitterImage}
+>
+  <!-- Add padding top to account for fixed navbar -->
+  <div class="relative overflow-hidden w-full bg-customBg pt-20">
+    {dynamicZone && <DynamicZoneManager dynamicZone={dynamicZone} />}
+  </div>
+</BaseLayout>

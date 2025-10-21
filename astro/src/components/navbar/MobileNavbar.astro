@@ -1,0 +1,31 @@
+---
+import Logo from '@/components/Logo.astro';
+import { MobileNavbarClient } from './MobileNavbarClient';
+
+interface Props {
+  leftNavbarItems: {
+    URL: string;
+    text: string;
+    target?: string;
+  }[];
+  rightNavbarItems: {
+    URL: string;
+    text: string;
+    target?: string;
+  }[];
+  logo: any;
+}
+
+const { leftNavbarItems, rightNavbarItems, logo } = Astro.props;
+---
+
+<div class="flex justify-between bg-transparent items-center w-full rounded-md px-2.5 py-4">
+  <Logo image={logo?.image} name={logo?.company} />
+  
+  <MobileNavbarClient
+    leftNavbarItems={leftNavbarItems}
+    rightNavbarItems={rightNavbarItems}
+    client:load
+  />
+</div>
+

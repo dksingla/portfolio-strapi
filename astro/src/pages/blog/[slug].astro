@@ -1,0 +1,201 @@
+---
+import { format } from 'date-fns';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DynamicZoneManager from '@/components/dynamic-zone/DynamicZoneManager.astro';
+import { fetchContentType } from '@/lib/strapi';
+import { generateMetadataObject } from '@/lib/metadata';
+import { strapiImage } from '@/lib/strapiImage';
+
+// Generate static paths at build time
+export async function getStaticPaths() {
+  try {
+    const response = await fetchContentType('articles', {
+      populate: '*',
+    });
+
+    let articlesArray: any[] = [];
+    
+    if (Array.isArray(response)) {
+      articlesArray = response;
+    } else if (response?.data) {
+      articlesArray = Array.isArray(response.data) ? response.data : [response.data];
+    } else if (response) {
+      articlesArray = [response];
+    }
+
+    console.log(`✅ Generated ${articlesArray.length} blog pages`);
+
+    const paths = articlesArray
+      .filter((article: any) => article?.slug)
+      .map((article: any) => ({
+        params: { slug: article.slug },
+        props: { articleSlug: article.slug },
+      }));
+
+    console.log('📝 Blog pages:', paths.map(p => p.params.slug).join(', '));
+    
+    return paths;
+  } catch (error) {
+    console.error('❌ Error generating static params for blog:', error);
+    return [];
+  }
+}
+
+const { slug } = Astro.params;
+const { articleSlug } = Astro.props;
+
+// Fetch article data
+let article;
+try {
+  article = await fetchContentType(
+    'articles',
+    {
+      filters: {
+        slug: slug || articleSlug,
+      },
+      populate: {
+        image: {
+          fields: ['url', 'alternativeText'],
+        },
+        categories: {
+          fields: ['name'],
+        },
+        dynamic_zone: {
+          populate: '*',
+        },
+      },
+    },
+    true
+  );
+} catch (error) {
+  console.error('❌ Error fetching article:', error);
+}
+
+if (!article) {
+  return Astro.redirect('/404');
+}
+
+// Generate metadata
+const metadata = generateMetadataObject({
+  metaTitle: `${article.title} - Blog`,
+  metaDescription: article.description || `Read ${article.title}`,
+});
+
+// Helper function to render content
+const renderContentAsHTML = (content: any): string => {
+  if (typeof content === 'string') {
+    return content;
+  }
+  
+  if (Array.isArray(content)) {
+    return content.map((block: any) => {
+      if (block.type === 'paragraph') {
+        const text = block.children?.map((child: any) => {
+          if (child.bold) return `<strong>${child.text}</strong>`;
+          if (child.italic) return `<em>${child.text}</em>`;
+          return child.text;
+        }).join('') || '';
+        return `<p>${text}</p>`;
+      }
+      if (block.type === 'heading') {
+        const text = block.children?.map((child: any) => child.text).join('') || '';
+        return `<h${block.level}>${text}</h${block.level}>`;
+      }
+      if (block.type === 'list') {
+        const listTag = block.format === 'ordered' ? 'ol' : 'ul';
+        const items = block.children?.map((item: any) => {
+          const itemText = item.children?.map((child: any) => child.text).join('') || '';
+          return `<li>${itemText}</li>`;
+        }).join('') || '';
+        return `<${listTag}>${items}</${listTag}>`;
+      }
+      return '';
+    }).join('');
+  }
+  
+  return '';
+};
+---
+
+<BaseLayout
+  title={metadata.title}
+  description={metadata.description}
+  ogTitle={metadata.ogTitle}
+  ogDescription={metadata.ogDescription}
+  ogImage={metadata.ogImage}
+  twitterCard={metadata.twitterCard}
+  twitterTitle={metadata.twitterTitle}
+  twitterDescription={metadata.twitterDescription}
+  twitterImage={metadata.twitterImage}
+>
+  <!-- Blog Article Layout -->
+  <div style="margin-top: 4rem; max-width: 80rem; margin-left: auto; margin-right: auto; padding-left: 1rem; padding-right: 1rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 2rem 0.5rem;">
+      <a href="/blog" style="display: flex; gap: 0.5rem; align-items: center; color: #a3a3a3; text-decoration: none;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m12 19-7-7 7-7"/>
+          <path d="M19 12H5"/>
+        </svg>
+        <span style="font-size: 0.875rem;">Back</span>
+      </a>
+    </div>
+    
+    <div style="width: 100%; margin-left: auto; margin-right: auto;">
+      {article?.image ? (
+        <img
+          src={strapiImage(article.image.url)}
+          height="800"
+          width="800"
+          style="height: 24rem; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 1.5rem;"
+          alt={article.title}
+        />
+      ) : (
+        <div style="height: 24rem; width: 100%; border-radius: 1.5rem; background-color: #171717; display: flex; align-items: center; justify-content: center;"></div>
+      )}
+    </div>
+    
+    <div style="position: relative;">
+      <div style="margin-left: auto; margin-right: auto; max-width: 42rem;">
+        <article style="padding-bottom: 2rem; padding-top: 2rem;">
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            {article.categories?.map((category: any, idx: number) => (
+              <p
+                key={`category-${idx}`}
+                style="font-size: 0.75rem; font-weight: 700; color: #a3a3a3; padding: 0.25rem 0.5rem; border-radius: 9999px; background-color: #262626; text-transform: capitalize;"
+              >
+                {category.name}
+              </p>
+            ))}
+          </div>
+          
+          <header style="display: flex; flex-direction: column;">
+            <h1 style="margin-top: 2rem; font-size: 2.25rem; font-weight: 700; color: #e5e5e5;">
+              {article.title}
+            </h1>
+          </header>
+          
+          <div style="margin-top: 2rem; font-size: 0.875rem; line-height: 1.75; color: #e5e5e5;" set:html={renderContentAsHTML(article.content)} />
+          
+          <div style="display: flex; gap: 0.5rem; align-items: center; padding-top: 3rem; border-top: 1px solid #262626; margin-top: 3rem;">
+            <div style="height: 1.25rem; border-radius: 0.5rem; width: 2px; background-color: #404040;"></div>
+            <time
+              datetime={article.publishedAt}
+              style="display: flex; align-items: center; font-size: 1rem;"
+            >
+              <span style="color: #a3a3a3; font-size: 0.875rem;">
+                {format(new Date(article.publishedAt), 'MMMM dd, yyyy')}
+              </span>
+            </time>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+  
+  {article?.dynamic_zone && article.dynamic_zone.length > 0 && (
+    <div style="max-width: 80rem; margin-left: auto; margin-right: auto; padding-left: 1rem; padding-right: 1rem;">
+      <DynamicZoneManager dynamicZone={article.dynamic_zone} />
+    </div>
+  )}
+</BaseLayout>
+

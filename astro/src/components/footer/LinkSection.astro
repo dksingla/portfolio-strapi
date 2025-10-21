@@ -1,0 +1,33 @@
+---
+interface Link {
+  text: string;
+  URL: string;
+}
+
+interface Props {
+  links?: Link[];
+}
+
+const { links } = Astro.props;
+---
+
+{!links || links.length === 0 ? (
+  <div class="flex justify-center space-y-4 flex-col mt-4">
+    <span class="text-muted text-xs sm:text-sm opacity-50">
+      No links available
+    </span>
+  </div>
+) : (
+  <div class="flex justify-center space-y-4 flex-col mt-4">
+    {links.map((link) => (
+      <a
+        key={link.text}
+        class="transition-colors hover:text-neutral-400 text-white text-muted text-xs sm:text-sm"
+        href={link.URL}
+      >
+        {link.text}
+      </a>
+    ))}
+  </div>
+)}
+

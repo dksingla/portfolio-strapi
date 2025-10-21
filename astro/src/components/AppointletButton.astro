@@ -1,0 +1,38 @@
+---
+interface Props {
+  name: string;
+  schedulingUrl: string;
+  class?: string;
+}
+
+const {
+  name,
+  schedulingUrl,
+  class: className = 'bg-white text-customBg p-3 rounded-lg font-serif font-semibold text-base hover:bg-gray-100 transition-colors duration-200 flex items-center gap-3',
+} = Astro.props;
+---
+
+<a
+  href={schedulingUrl}
+  target="_blank"
+  rel="noopener noreferrer"
+  class={className}
+>
+  <slot>
+    {name}
+  </slot>
+  <svg
+    class="w-5 h-5"
+    fill="none"
+    stroke="currentColor"
+    viewBox="0 0 24 24"
+  >
+    <path
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      d="M9 5l7 7-7 7"
+    />
+  </svg>
+</a>
+

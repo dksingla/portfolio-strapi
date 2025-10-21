@@ -1,0 +1,43 @@
+---
+// Import all dynamic zone components directly (server-side)
+import Hero from './Hero.astro';
+import Features from './Features.astro';
+import Resume from './Resume.astro';
+import Clients from './Clients.astro';
+import Contact from './Contact.astro';
+import RelatedArticles from './RelatedArticles.astro';
+
+interface DynamicZoneComponent {
+  __component: string;
+  id: number;
+  [key: string]: unknown;
+}
+
+interface Props {
+  dynamicZone: DynamicZoneComponent[];
+}
+
+const { dynamicZone } = Astro.props;
+
+// Map string keys to actual components
+const componentMapping: { [key: string]: any } = {
+  'dynamic-zone.hero': Hero,
+  'dynamic-zone.features': Features,
+  'dynamic-zone.resume': Resume,
+  'dynamic-zone.clients': Clients,
+  'dynamic-zone.contact': Contact,
+  'dynamic-zone.related-articles': RelatedArticles,
+};
+---
+
+<div>
+  {dynamicZone.map((componentData, index) => {
+    const Component = componentMapping[componentData.__component];
+    if (!Component) {
+      console.warn(`No component found for: ${componentData.__component}`);
+      return null;
+    }
+    return <Component key={`${componentData.__component}-${componentData.id}-${index}`} {...componentData} />;
+  })}
+</div>
+

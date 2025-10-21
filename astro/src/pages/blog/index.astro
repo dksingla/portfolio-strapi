@@ -1,0 +1,200 @@
+---
+import { format } from 'date-fns';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { fetchContentType } from '@/lib/strapi';
+import { generateMetadataObject } from '@/lib/metadata';
+import { strapiImage } from '@/lib/strapiImage';
+
+// Prerender this page at build time
+export const prerender = true;
+
+// Fetch blog page metadata and articles
+let blogPage;
+let articles = [];
+
+try {
+  [blogPage, articles] = await Promise.all([
+    fetchContentType('blog-page', {
+      populate: 'seo.metaImage',
+    }, true),
+    fetchContentType('articles', {}, false)
+  ]);
+} catch (error) {
+  console.error('Failed to fetch blog data:', error);
+}
+
+const seo = blogPage?.seo;
+const metadata = generateMetadataObject(seo);
+const articlesData = articles?.data || [];
+
+// Helper function
+const truncate = (str: string, length: number) => {
+  return str.length > length ? str.substring(0, length) + '...' : str;
+};
+---
+
+<style>
+  .feature-icon-container {
+    perspective: 400px;
+    transform-style: preserve-3d;
+  }
+  
+  .feature-icon-inner {
+    height: 3.5rem;
+    width: 3.5rem;
+    padding: 4px;
+    border-radius: 0.375rem;
+    background: linear-gradient(to bottom, #262626, #0a0a0a);
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    transform: rotateX(25deg);
+    transform-origin: center;
+  }
+  
+  .feature-icon-content {
+    background-color: #08090A;
+    border-radius: 5px;
+    height: 100%;
+    width: 100%;
+    position: relative;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+</style>
+
+<BaseLayout
+  title={metadata.title}
+  description={metadata.description}
+  ogTitle={metadata.ogTitle}
+  ogDescription={metadata.ogDescription}
+  ogImage={metadata.ogImage}
+  twitterCard={metadata.twitterCard}
+  twitterTitle={metadata.twitterTitle}
+  twitterDescription={metadata.twitterDescription}
+  twitterImage={metadata.twitterImage}
+>
+  <div style="position: relative; overflow: hidden; padding-top: 5rem; padding-bottom: 5rem;">
+    <div style="max-width: 80rem; margin-left: auto; margin-right: auto; padding-left: 1rem; padding-right: 1rem; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-bottom: 5rem;">
+      <div style="position: relative; z-index: 20; padding-top: 2.5rem; padding-bottom: 2.5rem; text-align: center;">
+        <div class="feature-icon-container">
+          <div class="feature-icon-inner">
+            <div class="feature-icon-content">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+                <rect width="8" height="4" x="8" y="3" rx="1"/>
+                <path d="M8 11h4"/>
+                <path d="M8 15h6"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <h1 style="font-size: 3rem; font-weight: 500; margin-top: 1rem; background: linear-gradient(to bottom, #262626, #ffffff, #ffffff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+          {blogPage?.heading || 'Blog'}
+        </h1>
+        <p style="font-size: 1rem; max-width: 48rem; margin-left: auto; margin-right: auto; margin-top: 1rem; color: #a3a3a3; text-align: center;">
+          {blogPage?.sub_heading || 'Read our latest articles'}
+        </p>
+      </div>
+
+      <!-- Featured Blog Card -->
+      {articlesData.slice(0, 1).map((article: any) => (
+        <a
+          href={`/blog/${article.slug}`}
+          class="shadow-derek grid grid-cols-1 md:grid-cols-2 rounded-3xl group border border-transparent hover:border-neutral-800 w-full hover:bg-neutral-900 overflow-hidden hover:scale-[1.02] transition duration-200"
+        >
+          <div>
+            {article.image ? (
+              <img
+                src={strapiImage(article.image.url)}
+                alt={article.title}
+                height="1200"
+                width="1200"
+                class="h-full object-cover object-top w-full rounded-3xl"
+              />
+            ) : (
+              <div class="h-full flex items-center justify-center group-hover:bg-neutral-900"></div>
+            )}
+          </div>
+          <div class="p-4 md:p-8 group-hover:bg-neutral-900 flex flex-col justify-between">
+            <div>
+              <div class="flex gap-4 flex-wrap mb-4">
+                {article.categories?.map((category: any, idx: number) => (
+                  <p
+                    key={`category-${idx}`}
+                    class="text-xs font-bold text-muted px-4 py-2 rounded-full bg-neutral-800 capitalize"
+                  >
+                    {category.name}
+                  </p>
+                ))}
+              </div>
+              <p class="text-lg md:text-4xl font-bold mb-4">
+                {article.title}
+              </p>
+              <p class="text-left text-base md:text-xl mt-2 text-muted">
+                {truncate(article.description, 500)}
+              </p>
+            </div>
+            <div class="flex space-x-2 items-center mt-6">
+              <div class="h-1 w-1 bg-neutral-300 rounded-full"></div>
+              <p class="text-neutral-300 text-sm max-w-xl group-hover:text-white transition duration-200">
+                {format(new Date(article.publishedAt), 'MMMM dd, yyyy')}
+              </p>
+            </div>
+          </div>
+        </a>
+      ))}
+
+      <!-- Blog Post Rows -->
+      <div class="w-full py-20">
+        <div class="flex sm:flex-row flex-col justify-between gap-4 items-center mb-10">
+          <p class="text-2xl font-bold text-white">More Posts</p>
+        </div>
+
+        <div class="divide-y divide-neutral-800">
+          {articlesData.length === 0 ? (
+            <p class="text-neutral-400 text-center p-4">No results found</p>
+          ) : (
+            articlesData.map((article: any, index: number) => (
+              <a
+                href={`/blog/${article.slug}`}
+                key={`${article.slug}-${index}`}
+                class="flex md:flex-row flex-col items-start justify-between md:items-center group py-4"
+              >
+                <div>
+                  <p class="text-neutral-300 text-lg font-medium group-hover:text-white transition duration-200">
+                    {article.title}
+                  </p>
+                  <p class="text-neutral-300 text-sm mt-2 max-w-xl group-hover:text-white transition duration-200">
+                    {truncate(article.description, 80)}
+                  </p>
+
+                  <div class="flex gap-2 items-center my-4">
+                    <p class="text-neutral-300 text-sm max-w-xl group-hover:text-white transition duration-200">
+                      {format(new Date(article.publishedAt), 'MMMM dd, yyyy')}
+                    </p>
+                    <div class="h-1 w-1 rounded-full bg-neutral-800"></div>
+                    <div class="flex gap-4 flex-wrap">
+                      {article.categories?.map((category: any, idx: number) => (
+                        <p
+                          key={`category-${idx}`}
+                          class="text-xs font-bold text-muted px-2 py-1 rounded-full bg-neutral-800 capitalize"
+                        >
+                          {category.name}
+                        </p>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </a>
+            ))
+          )}
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+

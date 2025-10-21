@@ -1,0 +1,267 @@
+---
+interface Education {
+  id: number;
+  title: string;
+  college: string;
+  rating: string;
+  description: string;
+}
+
+interface ExperienceItem {
+  id: number;
+  title: string;
+  college: string;
+  rating: string;
+  description: string;
+}
+
+interface Skill {
+  id: number;
+  name: string;
+  percent: number;
+}
+
+interface Props {
+  top_heading?: string;
+  main_heading?: string;
+  experience?: {
+    education: {
+      time: string;
+      heading: string;
+      card: Array<{
+        id: number;
+        title: string;
+        subTitle: string;
+        content: string;
+        rating: string;
+      }>;
+    };
+    experience: {
+      time: string;
+      heading: string;
+      card: Array<{
+        id: number;
+        title: string;
+        subTitle: string;
+        content: string;
+        rating: string;
+      }>;
+    };
+    skills: {
+      skill: Array<{
+        id: number;
+        title: string;
+        skillInfo: Array<{
+          id: number;
+          name: string;
+          percentage: string;
+        }>;
+      }>;
+    };
+  };
+}
+
+const {
+  top_heading,
+  main_heading,
+  experience,
+} = Astro.props;
+
+// Transform data to match component interfaces
+const educationData: Education[] =
+  experience?.education?.card?.map((item) => ({
+    id: item.id,
+    title: item.title,
+    college: item.subTitle,
+    rating: item.rating,
+    description: item.content,
+  })) || [];
+
+const experienceTop: { time: string; heading: string } = {
+  time: experience?.experience?.time || '',
+  heading: experience?.experience?.heading || '',
+};
+
+const educationTop: { time: string; heading: string } = {
+  time: experience?.education?.time || '',
+  heading: experience?.education?.heading || '',
+};
+
+const experienceData: ExperienceItem[] =
+  experience?.experience?.card?.map((item) => ({
+    id: item.id,
+    title: item.title,
+    college: item.subTitle,
+    rating: item.rating,
+    description: item.content,
+  })) || [];
+
+const skillsData: { [key: string]: Skill[] } = {};
+experience?.skills?.skill?.forEach((skillGroup) => {
+  const categoryName = skillGroup.title.toLowerCase().replace(' skills', '');
+  skillsData[categoryName] = skillGroup.skillInfo.map((skill) => ({
+    id: skill.id,
+    name: skill.name,
+    percent: parseInt(skill.percentage),
+  }));
+});
+
+const formatCategoryTitle = (key: string): string => {
+  return key.charAt(0).toUpperCase() + key.slice(1) + ' Skills';
+};
+---
+
+<div class="bg-customBg flex flex-col">
+  <div class="container mx-auto py-40">
+    <div class="text-center mb-12">
+      <p class="text-customRed uppercase text-sm font-light text-center">
+        {top_heading}
+      </p>
+      <h1 class="text-5xl font-extrabold text-customText my-5">
+        {main_heading}
+      </h1>
+    </div>
+
+    <!-- Tab Buttons -->
+    <div class="md:flex md:justify-center mb-16 md:gap-2">
+      <button
+        id="experience-tab"
+        class="w-80 py-5 mx-2 bg-customBg text-lg font-semibold shadow-lg rounded-xl shadow-zinc-600 text-customRed"
+      >
+        Experience
+      </button>
+      <button
+        id="skills-tab"
+        class="w-80 py-5 mx-2 bg-customBg text-lg font-semibold shadow-lg rounded-xl text-customText"
+      >
+        Professional Skills
+      </button>
+    </div>
+
+    <!-- Experience Content -->
+    <div id="experience-content" class="tab-content">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 relative">
+        <!-- Education Column -->
+        <div class="mb:px-0 px-2">
+          <p class="text-customRed text-sm font-light mb-3">
+            {educationTop.time}
+          </p>
+          <h3 class="text-4xl font-bold text-customText mb-10">
+            {educationTop.heading}
+          </h3>
+          <div class="space-y-8 md:ml-6 mx-3">
+            {educationData.map((edu) => (
+              <div class="bg-customBg p-6 rounded-lg shadow-lg border border-gray-800">
+                <div class="flex justify-between items-start mb-4">
+                  <div class="flex-1">
+                    <h4 class="text-xl font-semibold text-white mb-2">{edu.title}</h4>
+                    <p class="text-customRed text-sm font-medium">{edu.college}</p>
+                  </div>
+                  <div class="text-right">
+                    <span class="text-2xl font-bold text-customRed">{edu.rating}</span>
+                    <span class="text-2xl font-bold text-customRed">/5</span>
+                  </div>
+                </div>
+                <p class="text-gray-300 text-sm leading-relaxed">{edu.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Experience Column -->
+        <div class="mb:px-0 px-2">
+          <p class="text-customRed text-sm font-light mb-3">
+            {experienceTop.time}
+          </p>
+          <h3 class="text-4xl font-bold text-customText mb-10">
+            {experienceTop.heading}
+          </h3>
+          <div class="space-y-8 md:ml-6 mx-3">
+            {experienceData.map((exp) => (
+              <div class="bg-customBg p-6 rounded-lg shadow-lg border border-gray-800">
+                <div class="flex justify-between items-start mb-4">
+                  <div class="flex-1">
+                    <h4 class="text-xl font-semibold text-white mb-2">{exp.title}</h4>
+                    <p class="text-customRed text-sm font-medium">{exp.college}</p>
+                  </div>
+                  <div class="text-right">
+                    <span class="text-2xl font-bold text-customRed">{exp.rating}</span>
+                    <span class="text-2xl font-bold text-customRed">/5</span>
+                  </div>
+                </div>
+                <p class="text-gray-300 text-sm leading-relaxed">{exp.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills Content -->
+    <div id="skills-content" class="tab-content hidden">
+      <div class="py-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {Object.keys(skillsData).map((category) => (
+            <div class="w-full px-4">
+              <h3 class="text-red-500 text-base mb-2 tracking-wide">
+                Features
+              </h3>
+              <h2 class="text-white text-3xl mb-6">
+                {formatCategoryTitle(category)}
+              </h2>
+              {skillsData[category].map((skill) => (
+                <div class="mb-6">
+                  <div class="flex justify-between mb-2">
+                    <p class="text-gray-400 mb-1 capitalize">{skill.name}</p>
+                    <span class="text-white text-sm">{skill.percent}%</span>
+                  </div>
+                  <div class="bg-gray-800 h-2 rounded-xl ml-1">
+                    <div
+                      class="bg-gradient-to-r from-pink-500 to-red-600 h-2 rounded-xl"
+                      style={`width: ${skill.percent}%`}
+                    ></div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const experienceTab = document.getElementById('experience-tab');
+  const skillsTab = document.getElementById('skills-tab');
+  const experienceContent = document.getElementById('experience-content');
+  const skillsContent = document.getElementById('skills-content');
+
+  function switchTab(tab: 'experience' | 'skills') {
+    if (tab === 'experience') {
+      // Show experience tab
+      experienceContent?.classList.remove('hidden');
+      skillsContent?.classList.add('hidden');
+      
+      // Update button styles
+      experienceTab?.classList.add('shadow-zinc-600', 'text-customRed');
+      experienceTab?.classList.remove('text-customText');
+      skillsTab?.classList.remove('shadow-zinc-600', 'text-customRed');
+      skillsTab?.classList.add('text-customText');
+    } else {
+      // Show skills tab
+      experienceContent?.classList.add('hidden');
+      skillsContent?.classList.remove('hidden');
+      
+      // Update button styles
+      skillsTab?.classList.add('shadow-zinc-600', 'text-customRed');
+      skillsTab?.classList.remove('text-customText');
+      experienceTab?.classList.remove('shadow-zinc-600', 'text-customRed');
+      experienceTab?.classList.add('text-customText');
+    }
+  }
+
+  experienceTab?.addEventListener('click', () => switchTab('experience'));
+  skillsTab?.addEventListener('click', () => switchTab('skills'));
+</script>
+

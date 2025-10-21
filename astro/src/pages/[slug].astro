@@ -1,0 +1,95 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DynamicZoneManager from '@/components/dynamic-zone/DynamicZoneManager.astro';
+import { fetchContentType } from '@/lib/strapi';
+import { generateMetadataObject } from '@/lib/metadata';
+
+// Generate static paths at build time (equivalent to generateStaticParams)
+export async function getStaticPaths() {
+  try {
+    const response = await fetchContentType('pages', {
+      populate: '*',
+    });
+
+    // Handle API response structure - could be array, object with data property, or single object
+    let pagesArray: any[] = [];
+    
+    if (Array.isArray(response)) {
+      pagesArray = response;
+    } else if (response?.data) {
+      pagesArray = Array.isArray(response.data) ? response.data : [response.data];
+    } else if (response) {
+      pagesArray = [response];
+    }
+
+    console.log(`✅ Generated ${pagesArray.length} static pages`);
+
+    // Filter out pages without slugs and exclude 'homepage' (handled by index.astro)
+    const paths = pagesArray
+      .filter((page: any) => page?.slug && page.slug !== 'homepage')
+      .map((page: any) => {
+        return {
+          params: { slug: page.slug },
+          props: { pageSlug: page.slug }, // Pass slug as prop to avoid re-fetching
+        };
+      });
+
+    console.log('📄 Generated pages:', paths.map(p => p.params.slug).join(', '));
+    
+    return paths;
+  } catch (error) {
+    console.error('❌ Error generating static paths for pages:', error);
+    return [];
+  }
+}
+
+// Get the slug from Astro params
+const { slug } = Astro.params;
+const { pageSlug } = Astro.props;
+
+// Fetch page data based on slug
+let pageData;
+try {
+  pageData = await fetchContentType(
+    'pages',
+    {
+      filters: {
+        slug: slug || pageSlug,
+      },
+      // No populate param - let deepPopulate middleware handle it
+    },
+    true
+  );
+} catch (error) {
+  console.error(`Failed to fetch page data for slug: ${slug}`, error);
+}
+
+// If page not found, return 404
+if (!pageData) {
+  return Astro.redirect('/404');
+}
+
+// Generate metadata from SEO data
+const seo = pageData?.seo;
+const metadata = generateMetadataObject(seo);
+
+const dynamicZone = pageData?.dynamic_zone;
+---
+
+<BaseLayout
+  title={metadata.title}
+  description={metadata.description}
+  ogTitle={metadata.ogTitle}
+  ogDescription={metadata.ogDescription}
+  ogImage={metadata.ogImage}
+  twitterCard={metadata.twitterCard}
+  twitterTitle={metadata.twitterTitle}
+  twitterDescription={metadata.twitterDescription}
+  twitterImage={metadata.twitterImage}
+>
+  <!-- Page Content with padding for fixed navbar -->
+  <div class="relative overflow-hidden w-full bg-customBg pt-20">
+    {dynamicZone && <DynamicZoneManager dynamicZone={dynamicZone} />}
+  </div>
+</BaseLayout>
+

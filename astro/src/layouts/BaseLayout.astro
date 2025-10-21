@@ -1,0 +1,93 @@
+---
+import '../styles/global.css';
+import Navbar from '@/components/Navbar.astro';
+import Footer from '@/components/Footer.astro';
+import { fetchContentType } from '@/lib/strapi';
+import { generateMetadataObject } from '@/lib/metadata';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
+  twitterCard?: string;
+  twitterTitle?: string;
+  twitterDescription?: string;
+  twitterImage?: string;
+}
+
+// Fetch global data for navbar and footer
+let globalData;
+try {
+  globalData = await fetchContentType('global', {}, true);
+} catch (error) {
+  console.error('Failed to fetch global data:', error);
+}
+
+// If no metadata is passed, use global SEO
+let finalMetadata = Astro.props;
+if (!Astro.props.title && globalData?.seo) {
+  const globalMeta = generateMetadataObject(globalData.seo);
+  finalMetadata = { ...globalMeta, ...Astro.props };
+}
+
+const {
+  title = 'Default Title',
+  description = 'Default Description',
+  ogTitle,
+  ogDescription,
+  ogImage,
+  twitterCard = 'summary_large_image',
+  twitterTitle,
+  twitterDescription,
+  twitterImage,
+} = finalMetadata;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#06b6d4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#06b6d4" media="(prefers-color-scheme: dark)" />
+    
+    <!-- Primary Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.url} />
+    <meta property="og:title" content={ogTitle || title} />
+    <meta property="og:description" content={ogDescription || description} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content={twitterCard} />
+    <meta property="twitter:url" content={Astro.url} />
+    <meta property="twitter:title" content={twitterTitle || title} />
+    <meta property="twitter:description" content={twitterDescription || description} />
+    {twitterImage && <meta property="twitter:image" content={twitterImage} />}
+    
+    <!-- Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="antialiased h-full w-full" style="font-family: 'Inter', sans-serif;">
+    {globalData?.navbar && <Navbar data={globalData.navbar} />}
+    <slot />
+    {globalData?.footer && <Footer data={globalData.footer} />}
+  </body>
+</html>
+
