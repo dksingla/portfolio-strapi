@@ -4,6 +4,8 @@ import DynamicZoneManager from '@/components/dynamic-zone/DynamicZoneManager.ast
 import { fetchContentType } from '@/lib/strapi';
 import { generateMetadataObject } from '@/lib/metadata';
 
+export const prerender = true
+
 // Generate static paths at build time (equivalent to generateStaticParams)
 export async function getStaticPaths() {
   try {

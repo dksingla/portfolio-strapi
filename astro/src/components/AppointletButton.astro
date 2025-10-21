@@ -8,8 +8,15 @@ interface Props {
 const {
   name,
   schedulingUrl,
-  class: className = 'bg-white text-customBg p-3 rounded-lg font-serif font-semibold text-base hover:bg-gray-100 transition-colors duration-200 flex items-center gap-3',
+  class: className = 'text-customRed p-3 rounded-lg font-serif font-semibold text-base hover:opacity-90 transition-all duration-200 flex items-center gap-3',
 } = Astro.props;
+
+const buttonStyle = `
+  background: linear-gradient(145deg, #1e2024, #23272b);
+  box-shadow: 10px 10px 19px #1c1e22, -10px -10px 19px #262a2e;
+  color: rgb(249 0 77);
+  border-radius: 6px
+`;
 ---
 
 <a
@@ -17,6 +24,7 @@ const {
   target="_blank"
   rel="noopener noreferrer"
   class={className}
+  style={buttonStyle}
 >
   <slot>
     {name}

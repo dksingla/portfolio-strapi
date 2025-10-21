@@ -6,6 +6,8 @@ import { fetchContentType } from '@/lib/strapi';
 import { generateMetadataObject } from '@/lib/metadata';
 import { strapiImage } from '@/lib/strapiImage';
 
+export const prerender = true
+
 // Generate static paths at build time
 export async function getStaticPaths() {
   try {
