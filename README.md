@@ -6,7 +6,7 @@ Welcome aboard **LaunchPad**, the official Strapi demo application, where we lau
 This repository contains the following:
 
 - A Strapi project with content-types and data already onboard
-- A Next.js client that's primed and ready to fetch the content from Strapi faster than you can say "blast off!"
+- A Next.js client that's primed and ready to fetch the content from Strapi faster than you can say "blast off! "
 
 ## 🌌 Get started
 
