@@ -577,9 +577,7 @@ export interface ApiContactFormContactForm extends Struct.CollectionTypeSchema {
       Schema.Attribute.Private;
     message: Schema.Attribute.Text;
     name: Schema.Attribute.String;
-    phone: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
-    subject: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;

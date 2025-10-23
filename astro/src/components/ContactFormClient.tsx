@@ -6,9 +6,7 @@ import { useGoogleReCaptcha } from 'react-google-recaptcha-v3';
 
 interface FormData {
   name: string;
-  phone: string;
   email: string;
-  subject: string;
   message: string;
 }
 
@@ -20,9 +18,7 @@ interface ContactFormClientProps {
 export const ContactFormClient = ({ apiUrl }: ContactFormClientProps) => {
   const [formData, setFormData] = useState<FormData>({
     name: '',
-    phone: '',
     email: '',
-    subject: '',
     message: '',
   });
   const [status, setStatus] = useState<string>('');
@@ -83,9 +79,7 @@ export const ContactFormClient = ({ apiUrl }: ContactFormClientProps) => {
         body: JSON.stringify({
           data: {
             name: formData.name,
-            phone: formData.phone,
             email: formData.email,
-            subject: formData.subject,
             message: formData.message,
           },
         }),
@@ -95,9 +89,7 @@ export const ContactFormClient = ({ apiUrl }: ContactFormClientProps) => {
         setStatus('Message sent successfully!');
         setFormData({
           name: '',
-          phone: '',
           email: '',
-          subject: '',
           message: '',
         });
       } else {
@@ -116,32 +108,16 @@ export const ContactFormClient = ({ apiUrl }: ContactFormClientProps) => {
   return (
     <div className="rounded-lg p-6 shadow-lg shadow-neutral-700 md:w-3/5 w-full py-10">
       <form onSubmit={handleSubmit}>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-          <div>
-            <h4 className="text-xs text-gray-400 font-medium pb-2">
-              Your Name
-            </h4>
-            <input
-              type="text"
-              name="name"
-              value={formData.name}
-              onChange={handleChange}
-              className="w-full p-3 rounded bg-neutral-800 text-white focus:outline-none focus:ring-2 focus:ring-customRed"
-              required
-            />
-          </div>
-          <div>
-            <h4 className="text-xs text-gray-400 font-medium pb-2">
-              Phone Number
-            </h4>
-            <input
-              type="text"
-              name="phone"
-              value={formData.phone}
-              onChange={handleChange}
-              className="w-full p-3 rounded bg-neutral-800 text-white focus:outline-none focus:ring-2 focus:ring-customRed"
-            />
-          </div>
+        <div className="mb-4">
+          <h4 className="text-xs text-gray-400 font-medium pb-2">Your Name</h4>
+          <input
+            type="text"
+            name="name"
+            value={formData.name}
+            onChange={handleChange}
+            className="w-full p-3 rounded bg-neutral-800 text-white focus:outline-none focus:ring-2 focus:ring-customRed"
+            required
+          />
         </div>
         <div className="mb-4">
           <h4 className="text-xs text-gray-400 font-medium pb-2">Email</h4>
@@ -149,17 +125,6 @@ export const ContactFormClient = ({ apiUrl }: ContactFormClientProps) => {
             type="email"
             name="email"
             value={formData.email}
-            onChange={handleChange}
-            className="w-full p-3 rounded bg-neutral-800 text-white focus:outline-none focus:ring-2 focus:ring-customRed"
-            required
-          />
-        </div>
-        <div className="mb-4">
-          <h4 className="text-xs text-gray-400 font-medium pb-2">Subject</h4>
-          <input
-            type="text"
-            name="subject"
-            value={formData.subject}
             onChange={handleChange}
             className="w-full p-3 rounded bg-neutral-800 text-white focus:outline-none focus:ring-2 focus:ring-customRed"
             required
