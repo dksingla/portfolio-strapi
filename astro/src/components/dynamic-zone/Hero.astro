@@ -39,7 +39,7 @@ const {
 const imageUrl = strapiImage(profileImage?.url);
 ---
 
-<div class="h-screen flex flex-col items-center justify-center bg-customBg text-customText">
+<div class="md:h-screen flex flex-col items-center justify-center bg-customBg text-customText">
   <div class="container mx-auto px-4 flex flex-col-reverse lg:flex-row item-center justify-between space-y-8 md:space-y-0">
     <div class="lg:w-1/2 space-y-6">
       <h1 class="text-3xl md:text-4xl lg:text-6xl font-bold">
@@ -71,7 +71,7 @@ const imageUrl = strapiImage(profileImage?.url);
       </div>
     </div>
 
-    <div class="lg:w-1/2 md:pb-4 pb-6 pt-40 md:pt-0">
+    <div class="lg:w-1/2 md:pb-4 pb-6 pt-6 md:pt-0">
       <div class="flex justify-center lg:justify-end">
         <img
           src={imageUrl}
