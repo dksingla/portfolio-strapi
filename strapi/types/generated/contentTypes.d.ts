@@ -734,6 +734,8 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
         'dynamic-zone.resume',
         'dynamic-zone.clients',
         'dynamic-zone.contact',
+        'dynamic-zone.about',
+        'dynamic-zone.grids',
       ]
     > &
       Schema.Attribute.SetPluginOptions<{

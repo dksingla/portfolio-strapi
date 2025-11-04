@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_items_headings",
+  "info": {
+    "displayName": "heading"
+  },
+  "options": {},
+  "attributes": {
+    "prefix": {
+      "type": "component",
+      "component": "shared.perks",
+      "repeatable": false
+    },
+    "highlight": {
+      "type": "component",
+      "component": "shared.perks",
+      "repeatable": false
+    },
+    "suffix": {
+      "type": "component",
+      "component": "shared.perks",
+      "repeatable": false
+    }
+  },
+  "config": {}
+}

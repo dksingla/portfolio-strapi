@@ -1,0 +1,36 @@
+{
+  "collectionName": "components_dynamic_zone_abouts",
+  "info": {
+    "displayName": "about"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "component",
+      "component": "items.heading",
+      "repeatable": false
+    },
+    "descriptionTop": {
+      "type": "text"
+    },
+    "descriptionBottom": {
+      "type": "text"
+    },
+    "points": {
+      "type": "component",
+      "component": "shared.points",
+      "repeatable": true
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    }
+  },
+  "config": {}
+}

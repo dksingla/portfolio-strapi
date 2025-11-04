@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_dynamic_zone_grids",
+  "info": {
+    "displayName": "grids"
+  },
+  "options": {},
+  "attributes": {
+    "portfolioTitle": {
+      "type": "string"
+    },
+    "portfolio_pages": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::portfolio-page.portfolio-page"
+    },
+    "blogTitle": {
+      "type": "string"
+    },
+    "articles": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::article.article"
+    }
+  },
+  "config": {}
+}

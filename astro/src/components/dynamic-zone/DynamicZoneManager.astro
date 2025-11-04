@@ -5,6 +5,8 @@ import Features from './Features.astro';
 import Resume from './Resume.astro';
 import Clients from './Clients.astro';
 import Contact from './Contact.astro';
+import Grids from './Grids.astro';
+import About from './About.astro';
 import RelatedArticles from './RelatedArticles.astro';
 
 interface DynamicZoneComponent {
@@ -22,6 +24,8 @@ const { dynamicZone } = Astro.props;
 // Map string keys to actual components
 const componentMapping: { [key: string]: any } = {
   'dynamic-zone.hero': Hero,
+  'dynamic-zone.about': About,
+  'dynamic-zone.grids': Grids,
   'dynamic-zone.features': Features,
   'dynamic-zone.resume': Resume,
   'dynamic-zone.clients': Clients,

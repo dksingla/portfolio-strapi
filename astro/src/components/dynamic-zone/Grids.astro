@@ -1,0 +1,506 @@
+---
+import { Icon } from '@iconify/react';
+import { format } from 'date-fns';
+import { strapiImage } from '@/lib/strapiImage';
+
+interface Portfolio {
+  id: number;
+  title: string;
+  slug: string;
+  projectcategory: string;
+  content?: any; // Rich text content
+  image?: {
+    url: string;
+    alternativeText?: string;
+  };
+  keywords?: Array<{
+    id: number;
+    title: string;
+    values?: Array<{
+      id: number;
+      value: string;
+    }>;
+  }>;
+}
+
+interface Article {
+  id: number;
+  title: string;
+  description: string;
+  slug: string;
+  publishedAt: string;
+  image?: {
+    url: string;
+    alternativeText?: string;
+  };
+  categories?: Array<{
+    name: string;
+  }>;
+}
+
+interface Props {
+  id?: number;
+  portfolioTitle?: string;
+  portfolio_pages?: Portfolio[];
+  blogTitle?: string;
+  articles?: Article[];
+  [key: string]: any;
+}
+
+const {
+  portfolioTitle = 'My Portfolio',
+  portfolio_pages = [],
+  blogTitle = 'Latest Articles',
+  articles = [],
+} = Astro.props;
+
+// Use portfolio_pages from Strapi
+const portfolios = portfolio_pages;
+
+const truncate = (str: string, length: number) => {
+  return str.length > length ? str.substring(0, length) + '...' : str;
+};
+
+// Helper to extract plain text from rich text content
+const getPlainText = (content: any): string => {
+  if (!content) return '';
+  
+  // If it's a string, strip HTML tags
+  if (typeof content === 'string') {
+    return content.replace(/<[^>]*>/g, '').trim();
+  }
+  
+  // If it's an array (Strapi rich text blocks)
+  if (Array.isArray(content)) {
+    return content
+      .map((block: any) => {
+        if (block.children && Array.isArray(block.children)) {
+          return block.children
+            .map((child: any) => child.text || '')
+            .join('');
+        }
+        return '';
+      })
+      .join(' ')
+      .trim();
+  }
+  
+  return '';
+};
+
+// Helper to get technology from keywords
+const getTechnology = (keywords: any[]): string[] => {
+  const techKeyword = keywords?.find((k: any) => k.title === 'technology');
+  return techKeyword?.values?.map((v: any) => v.value) || [];
+};
+---
+
+<div class="grids-section">
+  <!-- Portfolio Grid Section -->
+  {portfolios.length > 0 && (
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">{portfolioTitle}</h2>
+      </div>
+      
+      <div class="portfolio-grid">
+        {portfolios.map((item) => {
+          const description = getPlainText(item.content);
+          const technologies = getTechnology(item.keywords || []);
+          
+          return (
+            <div key={item.id} class="portfolio-card-wrapper">
+              <a href={`/portfolio/${item.slug}`} class="portfolio-card">
+                <div class="portfolio-image-container">
+                  <img
+                    src={strapiImage(item.image?.url)}
+                    alt={item.title}
+                    class="portfolio-image"
+                    height="400"
+                    width="400"
+                  />
+                </div>
+                
+                <div class="portfolio-card-content">
+                  <div class="portfolio-meta">
+                    <span class="portfolio-category">{item.projectcategory}</span>
+                  </div>
+                  
+                  <h3 class="portfolio-title">
+                    {item.title}
+                  </h3>
+                  
+                  {description && (
+                    <p class="portfolio-description">
+                      {truncate(description, 140)}
+                    </p>
+                  )}
+
+                  {technologies.length > 0 && (
+                    <div class="portfolio-technologies">
+                      {technologies.map((tech, idx) => (
+                        <span key={idx} class="tech-tag">
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </a>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  )}
+
+  <!-- Blog Articles Section -->
+  {articles.length > 0 && (
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">{blogTitle}</h2>
+      </div>
+
+      <div class="blog-grid">
+        {articles.map((article, index) => (
+          <div key={`${article.slug}-${index}`} class="blog-card-wrapper">
+            <a href={`/blog/${article.slug}`} class="blog-card">
+              {article.image && (
+                <div class="blog-image-container">
+                  <img
+                    src={strapiImage(article.image.url)}
+                    alt={article.title}
+                    class="blog-image"
+                    height="400"
+                    width="400"
+                  />
+                </div>
+              )}
+              
+              <div class="blog-card-content">
+                <div class="blog-categories">
+                  {article.categories?.map((category, idx) => (
+                    <span
+                      key={`category-${idx}`}
+                      class="category-tag"
+                    >
+                      {category.name}
+                    </span>
+                  ))}
+                </div>
+                
+                <h3 class="blog-title">
+                  {article.title}
+                </h3>
+                
+                <p class="blog-description">
+                  {truncate(article.description, 120)}
+                </p>
+
+                <p class="blog-date">
+                  {format(new Date(article.publishedAt), 'MMMM dd, yyyy')}
+                </p>
+              </div>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  )}
+</div>
+
+<style>
+  .grids-section {
+    background-color: rgb(33, 36, 40);
+    padding: 80px 0;
+  }
+
+  .section-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 60px 20px;
+  }
+
+  .section-header {
+    margin-bottom: 60px;
+  }
+
+  .section-label {
+    color: rgb(249, 0, 77);
+    text-transform: uppercase;
+    font-size: 0.875rem;
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: rgb(224, 231, 255);
+  }
+
+  /* Portfolio Grid Styles */
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 1.5rem;
+    padding: 0 0.75rem;
+  }
+
+  @media (min-width: 768px) {
+    .portfolio-grid {
+      grid-template-columns: repeat(2, 1fr);
+      padding: 0 1rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .portfolio-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4rem;
+    }
+  }
+
+  .portfolio-card-wrapper {
+    margin-bottom: 1.5rem;
+  }
+
+  .portfolio-card {
+    display: block;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 1rem;
+    overflow: hidden;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    height: 100%;
+  }
+
+  .portfolio-card:hover {
+    background-color: rgb(41, 37, 36);
+    transform: translateY(-5px);
+  }
+
+  .portfolio-image-container {
+    overflow: hidden;
+    width: 100%;
+    height: 250px;
+  }
+
+  .portfolio-image {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.3s ease-in-out;
+  }
+
+  .portfolio-card:hover .portfolio-image {
+    transform: scale(1.1);
+  }
+
+  .portfolio-card-content {
+    padding: 1.5rem;
+  }
+
+  .portfolio-meta {
+    margin-bottom: 1rem;
+  }
+
+  .portfolio-category {
+    display: inline-block;
+    color: rgb(249, 0, 77);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .portfolio-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    line-height: 1.4;
+    color: rgb(224, 231, 255);
+    transition: color 0.3s ease;
+  }
+
+  .portfolio-card:hover .portfolio-title {
+    color: rgb(249, 0, 77);
+  }
+
+  .portfolio-description {
+    color: rgb(176, 176, 176);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .portfolio-technologies {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .tech-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: rgb(163, 163, 163);
+    padding: 0.375rem 0.75rem;
+    border-radius: 9999px;
+    background-color: rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+  }
+
+  .portfolio-card:hover .tech-tag {
+    background-color: rgba(249, 0, 77, 0.1);
+    color: rgb(249, 0, 77);
+  }
+
+  /* Blog Grid Styles */
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 1.5rem;
+    padding: 0 0.75rem;
+  }
+
+  @media (min-width: 768px) {
+    .blog-grid {
+      grid-template-columns: repeat(2, 1fr);
+      padding: 0 1rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .blog-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4rem;
+    }
+  }
+
+  .blog-card-wrapper {
+    margin-bottom: 1.5rem;
+  }
+
+  .blog-card {
+    display: block;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 1rem;
+    overflow: hidden;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    height: 100%;
+  }
+
+  .blog-card:hover {
+    background-color: rgb(41, 37, 36);
+    transform: translateY(-5px);
+  }
+
+  .blog-image-container {
+    overflow: hidden;
+    width: 100%;
+    height: 250px;
+  }
+
+  .blog-image {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.3s ease-in-out;
+  }
+
+  .blog-card:hover .blog-image {
+    transform: scale(1.1);
+  }
+
+  .blog-card-content {
+    padding: 1.5rem;
+  }
+
+  .blog-categories {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+
+  .category-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: rgb(163, 163, 163);
+    padding: 0.375rem 0.75rem;
+    border-radius: 9999px;
+    background-color: rgba(255, 255, 255, 0.05);
+    text-transform: capitalize;
+    transition: all 0.3s ease;
+  }
+
+  .blog-card:hover .category-tag {
+    background-color: rgba(249, 0, 77, 0.1);
+    color: rgb(249, 0, 77);
+  }
+
+  .blog-title {
+    color: rgb(224, 231, 255);
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    line-height: 1.4;
+    transition: color 0.3s ease;
+  }
+
+  .blog-card:hover .blog-title {
+    color: rgb(249, 0, 77);
+  }
+
+  .blog-description {
+    color: rgb(176, 176, 176);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .blog-date {
+    color: rgb(163, 163, 163);
+    font-size: 0.875rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .blog-date::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background-color: rgb(249, 0, 77);
+  }
+
+  @media (max-width: 640px) {
+    .section-title {
+      font-size: 1.5rem;
+    }
+
+    .portfolio-image-container,
+    .blog-image-container {
+      height: 200px;
+    }
+
+    .portfolio-card-content,
+    .blog-card-content {
+      padding: 1rem;
+    }
+
+    .portfolio-title,
+    .blog-title {
+      font-size: 1.125rem;
+    }
+
+    .portfolio-description,
+    .blog-description {
+      font-size: 0.8125rem;
+    }
+  }
+</style>
+

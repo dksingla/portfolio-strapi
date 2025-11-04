@@ -70,6 +70,20 @@ export interface CardsSkillCard extends Struct.ComponentSchema {
   };
 }
 
+export interface DynamicZoneAbout extends Struct.ComponentSchema {
+  collectionName: 'components_dynamic_zone_abouts';
+  info: {
+    displayName: 'about';
+  };
+  attributes: {
+    descriptionBottom: Schema.Attribute.Text;
+    descriptionTop: Schema.Attribute.Text;
+    heading: Schema.Attribute.Component<'items.heading', false>;
+    image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    points: Schema.Attribute.Component<'shared.points', true>;
+  };
+}
+
 export interface DynamicZoneBrands extends Struct.ComponentSchema {
   collectionName: 'components_dynamic_zone_brands';
   info: {
@@ -165,6 +179,22 @@ export interface DynamicZoneFormNextToSection extends Struct.ComponentSchema {
       true
     >;
     sub_heading: Schema.Attribute.String;
+  };
+}
+
+export interface DynamicZoneGrids extends Struct.ComponentSchema {
+  collectionName: 'components_dynamic_zone_grids';
+  info: {
+    displayName: 'grids';
+  };
+  attributes: {
+    articles: Schema.Attribute.Relation<'oneToMany', 'api::article.article'>;
+    blogTitle: Schema.Attribute.String;
+    portfolio_pages: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::portfolio-page.portfolio-page'
+    >;
+    portfolioTitle: Schema.Attribute.String;
   };
 }
 
@@ -361,6 +391,18 @@ export interface ItemsGraphCardTopItems extends Struct.ComponentSchema {
   attributes: {
     number: Schema.Attribute.String;
     text: Schema.Attribute.String;
+  };
+}
+
+export interface ItemsHeading extends Struct.ComponentSchema {
+  collectionName: 'components_items_headings';
+  info: {
+    displayName: 'heading';
+  };
+  attributes: {
+    highlight: Schema.Attribute.Component<'shared.perks', false>;
+    prefix: Schema.Attribute.Component<'shared.perks', false>;
+    suffix: Schema.Attribute.Component<'shared.perks', false>;
   };
 }
 
@@ -580,6 +622,17 @@ export interface SharedPerks extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedPoints extends Struct.ComponentSchema {
+  collectionName: 'components_shared_points';
+  info: {
+    displayName: 'points';
+  };
+  attributes: {
+    text: Schema.Attribute.String;
+    value: Schema.Attribute.String;
+  };
+}
+
 export interface SharedReview extends Struct.ComponentSchema {
   collectionName: 'components_shared_reviews';
   info: {
@@ -689,6 +742,7 @@ declare module '@strapi/strapi' {
       'cards.ray-card': CardsRayCard;
       'cards.resume-card': CardsResumeCard;
       'cards.skill-card': CardsSkillCard;
+      'dynamic-zone.about': DynamicZoneAbout;
       'dynamic-zone.brands': DynamicZoneBrands;
       'dynamic-zone.clients': DynamicZoneClients;
       'dynamic-zone.contact': DynamicZoneContact;
@@ -696,6 +750,7 @@ declare module '@strapi/strapi' {
       'dynamic-zone.faq': DynamicZoneFaq;
       'dynamic-zone.features': DynamicZoneFeatures;
       'dynamic-zone.form-next-to-section': DynamicZoneFormNextToSection;
+      'dynamic-zone.grids': DynamicZoneGrids;
       'dynamic-zone.hero': DynamicZoneHero;
       'dynamic-zone.how-it-works': DynamicZoneHowItWorks;
       'dynamic-zone.launches': DynamicZoneLaunches;
@@ -710,6 +765,7 @@ declare module '@strapi/strapi' {
       'items.eductaion': ItemsEductaion;
       'items.experience': ItemsExperience;
       'items.graph-card-top-items': ItemsGraphCardTopItems;
+      'items.heading': ItemsHeading;
       'items.input': ItemsInput;
       'items.left-navbar-items': ItemsLeftNavbarItems;
       'items.ray-items': ItemsRayItems;
@@ -725,6 +781,7 @@ declare module '@strapi/strapi' {
       'shared.link': SharedLink;
       'shared.link-icon': SharedLinkIcon;
       'shared.perks': SharedPerks;
+      'shared.points': SharedPoints;
       'shared.review': SharedReview;
       'shared.section': SharedSection;
       'shared.seo': SharedSeo;
