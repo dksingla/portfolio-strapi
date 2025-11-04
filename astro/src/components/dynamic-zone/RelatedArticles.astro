@@ -1,15 +1,11 @@
 ---
 import { format } from 'date-fns';
-import { strapiImage } from '@/lib/strapiImage';
 
 interface Article {
   title: string;
   description: string;
   slug: string;
   publishedAt: string;
-  image?: {
-    url: string;
-  };
   categories?: Array<{
     name: string;
   }>;
@@ -34,22 +30,9 @@ const truncate = (str: string, length: number) => {
     {articles.map((article) => (
       <a
         href={`/blog/${article.slug}`}
-        class="shadow-derek rounded-3xl group border border-transparent hover:border-neutral-800 w-full hover:bg-neutral-900 overflow-hidden hover:scale-[1.02] transition duration-200"
+        class="shadow-derek rounded-3xl group border border-transparent hover:border-neutral-800 w-full hover:bg-neutral-900 overflow-hidden hover:scale-[1.02] transition duration-200 p-4 md:p-8"
       >
-        <div>
-          {article.image ? (
-            <img
-              src={strapiImage(article.image.url || '')}
-              alt={article.title}
-              height="800"
-              width="800"
-              class="h-64 md:h-96 object-cover object-top w-full rounded-3xl"
-            />
-          ) : (
-            <div class="h-64 md:h-96 flex items-center justify-center group-hover:bg-neutral-900"></div>
-          )}
-        </div>
-        <div class="p-4 md:p-8 group-hover:bg-neutral-900 flex flex-col justify-between">
+        <div class="flex flex-col justify-between h-full">
           <div>
             <div class="flex gap-4 flex-wrap mb-4">
               {article.categories?.map((category, idx) => (
@@ -61,11 +44,11 @@ const truncate = (str: string, length: number) => {
                 </p>
               ))}
             </div>
-            <p class="text-lg md:text-xl font-bold mb-4">
+            <p class="text-lg md:text-xl font-bold mb-4 group-hover:text-white transition duration-200">
               {article.title}
             </p>
-            <p class="text-left text-sm md:text-base mt-2 text-muted">
-              {truncate(article.description, 500)}
+            <p class="text-left text-sm md:text-base mt-2 text-muted group-hover:text-neutral-300 transition duration-200">
+              {truncate(article.description, 200)}
             </p>
           </div>
           <div class="flex space-x-2 items-center mt-6">
