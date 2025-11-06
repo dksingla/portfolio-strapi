@@ -1,0 +1,32 @@
+{
+  "collectionName": "components_shared_process_cards",
+  "info": {
+    "displayName": "processCard"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "subHeading": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "key": {
+      "type": "component",
+      "component": "shared.perks",
+      "repeatable": true
+    },
+    "iconsHeading": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "component",
+      "component": "shared.svg-icon-card",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

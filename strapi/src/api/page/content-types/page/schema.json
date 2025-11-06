@@ -58,7 +58,9 @@
         "dynamic-zone.clients",
         "dynamic-zone.contact",
         "dynamic-zone.about",
-        "dynamic-zone.grids"
+        "dynamic-zone.grids",
+        "dynamic-zone.process",
+        "dynamic-zone.portfolios"
       ]
     }
   }

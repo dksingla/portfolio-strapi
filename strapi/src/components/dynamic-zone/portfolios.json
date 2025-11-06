@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_dynamic_zone_portfolios",
+  "info": {
+    "displayName": "portfolios"
+  },
+  "options": {},
+  "attributes": {
+    "portfolioTitle": {
+      "type": "string"
+    },
+    "portfolio_pages": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::portfolio-page.portfolio-page"
+    }
+  },
+  "config": {}
+}

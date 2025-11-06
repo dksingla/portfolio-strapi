@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_dynamic_zone_processes",
+  "info": {
+    "displayName": "process"
+  },
+  "options": {},
+  "attributes": {
+    "topHeading": {
+      "type": "string"
+    },
+    "heading": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "process": {
+      "type": "component",
+      "component": "shared.process-card",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

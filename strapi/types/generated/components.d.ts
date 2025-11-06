@@ -185,16 +185,11 @@ export interface DynamicZoneFormNextToSection extends Struct.ComponentSchema {
 export interface DynamicZoneGrids extends Struct.ComponentSchema {
   collectionName: 'components_dynamic_zone_grids';
   info: {
-    displayName: 'grids';
+    displayName: 'blogs';
   };
   attributes: {
     articles: Schema.Attribute.Relation<'oneToMany', 'api::article.article'>;
     blogTitle: Schema.Attribute.String;
-    portfolio_pages: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::portfolio-page.portfolio-page'
-    >;
-    portfolioTitle: Schema.Attribute.String;
   };
 }
 
@@ -244,6 +239,20 @@ export interface DynamicZoneLaunches extends Struct.ComponentSchema {
   };
 }
 
+export interface DynamicZonePortfolios extends Struct.ComponentSchema {
+  collectionName: 'components_dynamic_zone_portfolios';
+  info: {
+    displayName: 'portfolios';
+  };
+  attributes: {
+    portfolio_pages: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::portfolio-page.portfolio-page'
+    >;
+    portfolioTitle: Schema.Attribute.String;
+  };
+}
+
 export interface DynamicZonePricing extends Struct.ComponentSchema {
   collectionName: 'components_dynamic_zone_pricings';
   info: {
@@ -255,6 +264,19 @@ export interface DynamicZonePricing extends Struct.ComponentSchema {
     heading: Schema.Attribute.String;
     plans: Schema.Attribute.Relation<'oneToMany', 'api::plan.plan'>;
     sub_heading: Schema.Attribute.String;
+  };
+}
+
+export interface DynamicZoneProcess extends Struct.ComponentSchema {
+  collectionName: 'components_dynamic_zone_processes';
+  info: {
+    displayName: 'process';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    heading: Schema.Attribute.String;
+    process: Schema.Attribute.Component<'shared.process-card', true>;
+    topHeading: Schema.Attribute.String;
   };
 }
 
@@ -633,6 +655,21 @@ export interface SharedPoints extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedProcessCard extends Struct.ComponentSchema {
+  collectionName: 'components_shared_process_cards';
+  info: {
+    displayName: 'processCard';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    icon: Schema.Attribute.Component<'shared.svg-icon-card', true>;
+    iconsHeading: Schema.Attribute.String;
+    key: Schema.Attribute.Component<'shared.perks', true>;
+    name: Schema.Attribute.String;
+    subHeading: Schema.Attribute.String;
+  };
+}
+
 export interface SharedReview extends Struct.ComponentSchema {
   collectionName: 'components_shared_reviews';
   info: {
@@ -719,6 +756,17 @@ export interface SharedSteps extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedSvgIconCard extends Struct.ComponentSchema {
+  collectionName: 'components_shared_svg_icon_cards';
+  info: {
+    displayName: 'svgIconCard';
+  };
+  attributes: {
+    name: Schema.Attribute.String;
+    svg: Schema.Attribute.Text;
+  };
+}
+
 export interface SharedUser extends Struct.ComponentSchema {
   collectionName: 'components_shared_users';
   info: {
@@ -754,7 +802,9 @@ declare module '@strapi/strapi' {
       'dynamic-zone.hero': DynamicZoneHero;
       'dynamic-zone.how-it-works': DynamicZoneHowItWorks;
       'dynamic-zone.launches': DynamicZoneLaunches;
+      'dynamic-zone.portfolios': DynamicZonePortfolios;
       'dynamic-zone.pricing': DynamicZonePricing;
+      'dynamic-zone.process': DynamicZoneProcess;
       'dynamic-zone.related-articles': DynamicZoneRelatedArticles;
       'dynamic-zone.related-products': DynamicZoneRelatedProducts;
       'dynamic-zone.resume': DynamicZoneResume;
@@ -782,12 +832,14 @@ declare module '@strapi/strapi' {
       'shared.link-icon': SharedLinkIcon;
       'shared.perks': SharedPerks;
       'shared.points': SharedPoints;
+      'shared.process-card': SharedProcessCard;
       'shared.review': SharedReview;
       'shared.section': SharedSection;
       'shared.seo': SharedSeo;
       'shared.single-text': SharedSingleText;
       'shared.social-media-icon-links': SharedSocialMediaIconLinks;
       'shared.steps': SharedSteps;
+      'shared.svg-icon-card': SharedSvgIconCard;
       'shared.user': SharedUser;
     }
   }

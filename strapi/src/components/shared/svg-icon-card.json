@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_shared_svg_icon_cards",
+  "info": {
+    "displayName": "svgIconCard"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "svg": {
+      "type": "text"
+    }
+  },
+  "config": {}
+}
