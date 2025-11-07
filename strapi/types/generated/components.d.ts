@@ -104,7 +104,10 @@ export interface DynamicZoneClients extends Struct.ComponentSchema {
     displayName: 'Clients';
   };
   attributes: {
-    reviews: Schema.Attribute.Component<'items.reviews', true>;
+    testimonials: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::testimonial.testimonial'
+    >;
   };
 }
 
@@ -319,6 +322,20 @@ export interface DynamicZoneResume extends Struct.ComponentSchema {
   };
 }
 
+export interface DynamicZoneReviews extends Struct.ComponentSchema {
+  collectionName: 'components_dynamic_zone_reviews';
+  info: {
+    displayName: 'reviews';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    testimonials: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::testimonial.testimonial'
+    >;
+  };
+}
+
 export interface DynamicZoneTestimonials extends Struct.ComponentSchema {
   collectionName: 'components_dynamic_zone_testimonials';
   info: {
@@ -329,10 +346,6 @@ export interface DynamicZoneTestimonials extends Struct.ComponentSchema {
   attributes: {
     heading: Schema.Attribute.String;
     sub_heading: Schema.Attribute.String;
-    testimonials: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::testimonial.testimonial'
-    >;
   };
 }
 
@@ -808,6 +821,7 @@ declare module '@strapi/strapi' {
       'dynamic-zone.related-articles': DynamicZoneRelatedArticles;
       'dynamic-zone.related-products': DynamicZoneRelatedProducts;
       'dynamic-zone.resume': DynamicZoneResume;
+      'dynamic-zone.reviews': DynamicZoneReviews;
       'dynamic-zone.testimonials': DynamicZoneTestimonials;
       'global.feature': GlobalFeature;
       'global.footer': GlobalFooter;

@@ -10,40 +10,45 @@ interface ClientsData {
 }
 
 interface Props {
-  clients?: Array<{
+  testimonials?: Array<{
     id: number;
-    title: string;
-    review: Array<{
+    reviews: {
       id: number;
-      name: string;
-      description: string;
-    }>;
-  }>;
-  reviews?: Array<{
-    id: number;
-    title: string;
-    review: Array<{
-      id: number;
-      name: string;
-      description: string;
-    }>;
+      title: string;
+      review?: Array<{
+        id: number;
+        name: string;
+        description: string;
+      }>;
+    };
   }>;
   [key: string]: any; // Allow any props from Strapi
 }
 
-const { reviews } = Astro.props;
+const { testimonials } = Astro.props;
 
-// Use reviews if clients is undefined
-const clientsData = reviews;
+// Use testimonials
+const clientsData = testimonials;
 
 // Transform data to match component interfaces
+// Each testimonial has a reviews object with title and review array
 const transformedClientsData: ClientsData = {};
 clientsData?.forEach((item: any) => {
-  transformedClientsData[item.title] = item.review.map((review: any) => ({
-    id: review.id,
-    name: review.name,
-    description: review.description,
-  }));
+  const categoryTitle = item.reviews?.title || 'Uncategorized';
+  const reviewItems = item.reviews?.review || [];
+  
+  if (!transformedClientsData[categoryTitle]) {
+    transformedClientsData[categoryTitle] = [];
+  }
+  
+  // Add all review items to this category
+  reviewItems.forEach((review: any) => {
+    transformedClientsData[categoryTitle].push({
+      id: review.id,
+      name: review.name,
+      description: review.description,
+    });
+  });
 });
 
 const options = Object.keys(transformedClientsData);

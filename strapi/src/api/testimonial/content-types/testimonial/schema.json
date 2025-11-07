@@ -4,36 +4,17 @@
   "info": {
     "singularName": "testimonial",
     "pluralName": "testimonials",
-    "displayName": "Testimonials",
-    "description": ""
+    "displayName": "testimonial"
   },
   "options": {
     "draftAndPublish": true
   },
-  "pluginOptions": {
-    "i18n": {
-      "localized": true
-    }
-  },
+  "pluginOptions": {},
   "attributes": {
-    "text": {
-      "type": "string",
-      "pluginOptions": {
-        "i18n": {
-          "localized": true
-        }
-      }
-    },
-    "user": {
-      "displayName": "User",
+    "reviews": {
       "type": "component",
-      "repeatable": false,
-      "component": "shared.user",
-      "pluginOptions": {
-        "i18n": {
-          "localized": true
-        }
-      }
+      "component": "items.reviews",
+      "repeatable": false
     }
   }
 }

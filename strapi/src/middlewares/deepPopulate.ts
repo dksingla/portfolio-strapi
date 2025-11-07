@@ -40,8 +40,17 @@ const getDeepPopulate = (uid: UID.Schema, opts: Options = {}) => {
         ].includes(attributeName);
 
         if (isVisible) {
+          // Special handling for testimonials relation - explicitly populate nested reviews component
           if (attributeName === 'testimonials') {
-            acc[attributeName] = { populate: 'user.image' };
+            acc[attributeName] = {
+              populate: {
+                reviews: {
+                  populate: {
+                    review: true, // Explicitly populate the nested review repeatable component
+                  },
+                },
+              },
+            };
           } else {
             acc[attributeName] = { populate: '*' };
           }

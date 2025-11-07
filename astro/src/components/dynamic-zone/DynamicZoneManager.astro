@@ -10,6 +10,7 @@ import Portfolios from './Portfolios.astro';
 import About from './About.astro';
 import RelatedArticles from './RelatedArticles.astro';
 import Process from './Process.astro';
+import Reviews from './Reviews.astro';
 
 interface DynamicZoneComponent {
   __component: string;
@@ -33,6 +34,7 @@ const componentMapping: { [key: string]: any } = {
   'dynamic-zone.clients': Clients,
   'dynamic-zone.contact': Contact,
   'dynamic-zone.process': Process,
+  'dynamic-zone.reviews': Reviews,
   'dynamic-zone.portfolios': Portfolios,
   'dynamic-zone.related-articles': RelatedArticles,
 };
