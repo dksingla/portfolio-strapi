@@ -112,7 +112,7 @@ const formatCategoryTitle = (key: string): string => {
 ---
 
 <div class="bg-customBg flex flex-col">
-  <div class="container mx-auto py-40">
+  <div class="container mx-auto md:py-40 py-10">
     <div class="text-center mb-12">
       <p class="text-customRed uppercase text-sm font-light text-center">
         {top_heading}
@@ -123,16 +123,16 @@ const formatCategoryTitle = (key: string): string => {
     </div>
 
     <!-- Tab Buttons -->
-    <div class="flex flex-col md:flex-row justify-center mb-16 md:gap-2 gap-4 px-3 md:px-0">
+    <div class="flex flex-col md:flex-row justify-center items-center mb-20 gap-4 md:gap-8 px-4 md:px-5">
       <button
         id="experience-tab"
-        class="w-80 py-5 mx-2 bg-customBg text-lg font-semibold shadow-lg rounded-xl shadow-zinc-600 text-customRed"
+        class="w-full max-w-80 py-5 bg-customBg text-lg font-semibold shadow-lg rounded-xl shadow-zinc-600 text-customRed"
       >
         Experience
       </button>
       <button
         id="skills-tab"
-        class="w-80 py-5 mx-2 bg-customBg text-lg font-semibold shadow-lg rounded-xl text-customText"
+        class="w-full max-w-80 py-5 bg-customBg text-lg font-semibold shadow-lg rounded-xl text-customText"
       >
         Professional Skills
       </button>
@@ -140,7 +140,7 @@ const formatCategoryTitle = (key: string): string => {
 
     <!-- Experience Content -->
     <div id="experience-content" class="tab-content">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 relative">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 relative ml-2">
         <!-- Education Column -->
         <div class="mb:px-0 px-2">
           <p class="text-customRed text-sm font-light mb-3">
