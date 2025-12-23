@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_dynamic_zone_hows",
+  "info": {
+    "displayName": "how"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "steps": {
+      "type": "component",
+      "component": "shared.how-steps",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

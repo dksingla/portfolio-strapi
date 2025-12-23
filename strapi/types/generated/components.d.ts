@@ -77,9 +77,8 @@ export interface DynamicZoneAbout extends Struct.ComponentSchema {
   };
   attributes: {
     descriptionBottom: Schema.Attribute.Text;
-    descriptionTop: Schema.Attribute.Text;
-    heading: Schema.Attribute.Component<'items.heading', false>;
-    image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    descriptionTop: Schema.Attribute.Blocks;
+    heading: Schema.Attribute.String;
     points: Schema.Attribute.Component<'shared.points', true>;
   };
 }
@@ -137,9 +136,8 @@ export interface DynamicZoneCta extends Struct.ComponentSchema {
     icon: 'cursor';
   };
   attributes: {
-    CTAs: Schema.Attribute.Component<'shared.button', true>;
+    description: Schema.Attribute.Text;
     heading: Schema.Attribute.String;
-    sub_heading: Schema.Attribute.String;
   };
 }
 
@@ -163,6 +161,7 @@ export interface DynamicZoneFeatures extends Struct.ComponentSchema {
   };
   attributes: {
     Features: Schema.Attribute.Component<'shared.feature-card', true>;
+    heading: Schema.Attribute.String;
   };
 }
 
@@ -204,13 +203,37 @@ export interface DynamicZoneHero extends Struct.ComponentSchema {
     icon: 'layout';
   };
   attributes: {
-    description: Schema.Attribute.Text;
-    name: Schema.Attribute.String;
+    cta: Schema.Attribute.Component<'shared.link-icon', true>;
+    heading: Schema.Attribute.String;
+    intro: Schema.Attribute.String;
     profileImage: Schema.Attribute.Media<
       'images' | 'files' | 'videos' | 'audios'
     >;
-    role: Schema.Attribute.String;
-    social: Schema.Attribute.Component<'shared.link-icon', true>;
+    subtitle: Schema.Attribute.Text;
+  };
+}
+
+export interface DynamicZoneHireMe extends Struct.ComponentSchema {
+  collectionName: 'components_dynamic_zone_hire_mes';
+  info: {
+    displayName: 'hireMe';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    heading: Schema.Attribute.String;
+    whyList: Schema.Attribute.Component<'shared.keys', true>;
+  };
+}
+
+export interface DynamicZoneHow extends Struct.ComponentSchema {
+  collectionName: 'components_dynamic_zone_hows';
+  info: {
+    displayName: 'how';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    heading: Schema.Attribute.String;
+    steps: Schema.Attribute.Component<'shared.how-steps', true>;
   };
 }
 
@@ -248,11 +271,12 @@ export interface DynamicZonePortfolios extends Struct.ComponentSchema {
     displayName: 'portfolios';
   };
   attributes: {
+    description: Schema.Attribute.Text;
+    heading: Schema.Attribute.String;
     portfolio_pages: Schema.Attribute.Relation<
       'oneToMany',
       'api::portfolio-page.portfolio-page'
     >;
-    portfolioTitle: Schema.Attribute.String;
   };
 }
 
@@ -279,7 +303,6 @@ export interface DynamicZoneProcess extends Struct.ComponentSchema {
     description: Schema.Attribute.Text;
     heading: Schema.Attribute.String;
     process: Schema.Attribute.Component<'shared.process-card', true>;
-    topHeading: Schema.Attribute.String;
   };
 }
 
@@ -329,6 +352,7 @@ export interface DynamicZoneReviews extends Struct.ComponentSchema {
   };
   attributes: {
     description: Schema.Attribute.Text;
+    heading: Schema.Attribute.String;
     testimonials: Schema.Attribute.Relation<
       'oneToMany',
       'api::testimonial.testimonial'
@@ -584,6 +608,27 @@ export interface SharedForm extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedHowSteps extends Struct.ComponentSchema {
+  collectionName: 'components_shared_how_steps';
+  info: {
+    displayName: 'howSteps';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    name: Schema.Attribute.String;
+  };
+}
+
+export interface SharedKeys extends Struct.ComponentSchema {
+  collectionName: 'components_shared_keys';
+  info: {
+    displayName: 'keys';
+  };
+  attributes: {
+    point: Schema.Attribute.Blocks;
+  };
+}
+
 export interface SharedKeyword extends Struct.ComponentSchema {
   collectionName: 'components_shared_keywords';
   info: {
@@ -640,8 +685,8 @@ export interface SharedLinkIcon extends Struct.ComponentSchema {
     displayName: 'Link_Icon';
   };
   attributes: {
-    icon: Schema.Attribute.String;
     link: Schema.Attribute.String;
+    text: Schema.Attribute.String;
   };
 }
 
@@ -813,6 +858,8 @@ declare module '@strapi/strapi' {
       'dynamic-zone.form-next-to-section': DynamicZoneFormNextToSection;
       'dynamic-zone.grids': DynamicZoneGrids;
       'dynamic-zone.hero': DynamicZoneHero;
+      'dynamic-zone.hire-me': DynamicZoneHireMe;
+      'dynamic-zone.how': DynamicZoneHow;
       'dynamic-zone.how-it-works': DynamicZoneHowItWorks;
       'dynamic-zone.launches': DynamicZoneLaunches;
       'dynamic-zone.portfolios': DynamicZonePortfolios;
@@ -839,6 +886,8 @@ declare module '@strapi/strapi' {
       'shared.button': SharedButton;
       'shared.feature-card': SharedFeatureCard;
       'shared.form': SharedForm;
+      'shared.how-steps': SharedHowSteps;
+      'shared.keys': SharedKeys;
       'shared.keyword': SharedKeyword;
       'shared.keyword-value': SharedKeywordValue;
       'shared.launches': SharedLaunches;

@@ -5,13 +5,16 @@
   },
   "options": {},
   "attributes": {
-    "portfolioTitle": {
+    "heading": {
       "type": "string"
     },
     "portfolio_pages": {
       "type": "relation",
       "relation": "oneToMany",
       "target": "api::portfolio-page.portfolio-page"
+    },
+    "description": {
+      "type": "text"
     }
   },
   "config": {}

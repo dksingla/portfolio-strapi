@@ -1,19 +1,5 @@
 ---
-interface Heading {
-  id?: number;
-  prefix?: {
-    id?: number;
-    text: string;
-  };
-  highlight?: {
-    id?: number;
-    text: string;
-  };
-  suffix?: {
-    id?: number;
-    text: string;
-  };
-}
+import { richTextToHtml } from '@/lib/richTextToHtml';
 
 interface Point {
   id: number;
@@ -23,8 +9,8 @@ interface Point {
 
 interface Props {
   id?: number;
-  heading?: Heading;
-  descriptionTop?: string;
+  heading?: string;
+  descriptionTop?: any;
   descriptionBottom?: string;
   points?: Point[];
   [key: string]: any;
@@ -37,213 +23,37 @@ const {
   points = [],
 } = Astro.props;
 
-// Static scheduling URL (not from Strapi)
-const schedulingUrl = "https://appt.link/deepak/30-minute-meeting";
+const descriptionTopHtml = richTextToHtml(descriptionTop);
 ---
 
-<section class="about-section">
-  <div class="section-label">About Me</div>
-  
-  <div class="about-content">
-    <div class="about-text">
-      <h2>
-        {heading?.prefix?.text || ''} <span>{heading?.highlight?.text || ''}</span> {heading?.suffix?.text || ''}
+<section class="max-w-[1600px] mx-auto px-5 sm:px-10 md:px-[60px] py-[60px] md:py-20 lg:py-[120px]">
+  <div class="mt-[60px]">
+    <div class="w-full">
+      <h2 class="text-customRed text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-8 leading-tight">
+        {heading}
       </h2>
       
-      {descriptionTop && (
-        <p>{descriptionTop}</p>
+      {descriptionTopHtml && (
+        <div class="rich-text" set:html={descriptionTopHtml} />
       )}
       
       {descriptionBottom && (
-        <p>{descriptionBottom}</p>
+        <p class="text-base sm:text-lg leading-relaxed mb-6">{descriptionBottom}</p>
       )}
 
-      <div class="stats-grid">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-[30px] mt-[50px]">
         {points.map((point) => (
-          <div class="stat-card" key={point.id}>
-            <div class="stat-number">{point.value}</div>
-            <div class="stat-label">{point.text}</div>
+          <div 
+            key={point.id}
+            class="stat-card-wrapper group relative overflow-hidden bg-white/[0.03] p-[30px] rounded-xl border border-white/[0.08] transition-all duration-300 hover:bg-white/[0.05] hover:border-customRed/30"
+          >
+            <div class="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-customRed to-pink-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
+            <div class="text-[42px] font-bold text-customRed mb-2">{point.value}</div>
+            <div class="text-base text-[#b0b0b0] font-medium">{point.text}</div>
           </div>
         ))}
       </div>
-
-      <a 
-        href={schedulingUrl} 
-        target="_blank"
-        rel="noopener noreferrer"
-        class="cta-button"
-      >
-        Let's Work Together
-      </a>
     </div>
   </div>
 </section>
-
-<style>
-  .about-section {
-    max-width: 1600px;
-    margin: 0 auto;
-    padding: 120px 60px;
-    position: relative;
-  }
-
-  .section-label {
-    display: inline-block;
-    color: #ff2e63;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    margin-bottom: 20px;
-    position: relative;
-    padding-left: 60px;
-  }
-
-  .section-label::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 40px;
-    height: 2px;
-    background: #ff2e63;
-  }
-
-  .about-content {
-    margin-top: 60px;
-  }
-
-  .about-text {
-    width: 100%;
-  }
-
-  .about-text h2 {
-    font-size: 48px;
-    font-weight: 700;
-    margin-bottom: 30px;
-    line-height: 1.2;
-  }
-
-  .about-text h2 span {
-    color: #ff2e63;
-  }
-
-  .about-text p {
-    font-size: 18px;
-    line-height: 1.8;
-    margin-bottom: 25px;
-  }
-
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 30px;
-    margin-top: 50px;
-  }
-
-  .stat-card {
-    background: rgba(255, 255, 255, 0.03);
-    padding: 30px;
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .stat-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    background: linear-gradient(90deg, #ff2e63, #ff6b9d);
-    transform: scaleX(0);
-    transition: transform 0.3s ease;
-  }
-
-  .stat-card:hover::before {
-    transform: scaleX(1);
-  }
-
-  .stat-card:hover {
-    background: rgba(255, 255, 255, 0.05);
-    border-color: rgba(255, 46, 99, 0.3);
-  }
-
-  .stat-number {
-    font-size: 42px;
-    font-weight: 700;
-    color: #ff2e63;
-    margin-bottom: 8px;
-  }
-
-  .stat-label {
-    font-size: 16px;
-    color: #b0b0b0;
-    font-weight: 500;
-  }
-
-  .cta-button {
-    display: inline-block;
-    margin-top: 40px;
-    padding: 16px 40px;
-    background: #ff2e63;
-    color: white;
-    text-decoration: none;
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: 16px;
-    transition: all 0.3s ease;
-    border: 2px solid #ff2e63;
-  }
-
-  .cta-button:hover {
-    background: transparent;
-    color: #ff2e63;
-    transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(255, 46, 99, 0.3);
-  }
-
-  @media (max-width: 1024px) {
-    .stats-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (max-width: 768px) {
-    .about-section {
-      padding: 80px 40px;
-    }
-
-    .about-text h2 {
-      font-size: 36px;
-    }
-
-    .stats-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (max-width: 640px) {
-    .about-section {
-      padding: 60px 20px;
-    }
-
-    .about-text h2 {
-      font-size: 32px;
-    }
-
-    .about-text p {
-      font-size: 16px;
-    }
-
-    .stats-grid {
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-  }
-</style>
 

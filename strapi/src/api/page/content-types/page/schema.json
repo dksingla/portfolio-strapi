@@ -61,7 +61,9 @@
         "dynamic-zone.grids",
         "dynamic-zone.process",
         "dynamic-zone.portfolios",
-        "dynamic-zone.reviews"
+        "dynamic-zone.reviews",
+        "dynamic-zone.hire-me",
+        "dynamic-zone.how"
       ]
     }
   }

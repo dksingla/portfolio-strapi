@@ -12,6 +12,9 @@
       "type": "relation",
       "relation": "oneToMany",
       "target": "api::testimonial.testimonial"
+    },
+    "heading": {
+      "type": "string"
     }
   },
   "config": {}

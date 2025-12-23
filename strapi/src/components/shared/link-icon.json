@@ -8,7 +8,7 @@
     "link": {
       "type": "string"
     },
-    "icon": {
+    "text": {
       "type": "string"
     }
   },

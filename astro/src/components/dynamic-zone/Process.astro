@@ -38,56 +38,88 @@ const {
 
 ---
 
-<section class="process-section">
-  <div class="section-header">
-    {topHeading && <div class="section-label">{topHeading}</div>}
-    {heading && <h2 class="section-title">{heading}</h2>}
+<section class="max-w-[1200px] mx-auto px-5 sm:px-10 md:px-[60px] py-10 sm:py-12 md:py-[60px]">
+  <div class="text-center mb-16 md:mb-20">
+    {topHeading && (
+      <div class="inline-block text-customRed text-xs sm:text-sm font-semibold tracking-[3px] uppercase mb-5">
+        {topHeading}
+      </div>
+    )}
+    {heading && (
+      <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-[56px] font-bold text-white mb-5">
+        {heading}
+      </h2>
+    )}
     {description && (
-      <p class="section-subtitle">
+      <p class="text-base md:text-lg text-[#b0b0b0] max-w-[600px] mx-auto leading-relaxed px-2 sm:px-0">
         {description}
       </p>
     )}
   </div>
 
-  <div class="process-timeline">
-    <div class="timeline-line" id="timelineLine"></div>
+  <div class="relative pl-0 md:pl-[60px]">
+    <div 
+      id="timelineLine"
+      class="hidden md:block absolute left-[19px] top-10 w-[3px] h-0 bg-gradient-to-b from-customRed to-pink-400 transition-[height] duration-600"
+    ></div>
 
     {process.map((step, index) => (
-      <div class="process-step" data-step={index + 1} key={step.id}>
-        <div class="step-header" data-step-number={index + 1}>
-          <div class="step-number">{index + 1}</div>
-          <div class="step-title-wrapper">
-            <h3 class="step-title">{step.name}</h3>
-            <p class="step-brief">{step.subHeading}</p>
+      <div class="relative mb-8 sm:mb-10" data-step={index + 1} key={step.id}>
+        <div 
+          class="step-header flex items-center gap-3 sm:gap-4 md:gap-[25px] mb-0 cursor-pointer transition-transform duration-300 hover:translate-x-1 flex-nowrap"
+          data-step-number={index + 1}
+        >
+          <div class="step-number w-9 h-9 sm:w-10 sm:h-10 bg-white/5 border-2 border-white/10 rounded-full flex items-center justify-center font-bold text-base sm:text-lg text-[#b0b0b0] transition-all duration-300 flex-shrink-0">
+            {index + 1}
           </div>
-          <div class="expand-button">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div class="flex-1 min-w-0">
+            <h3 class="text-lg sm:text-xl md:text-[28px] font-bold text-white mb-1 sm:mb-2">
+              {step.name}
+            </h3>
+            <p class="text-sm sm:text-base text-[#b0b0b0]">
+              {step.subHeading}
+            </p>
+          </div>
+          <div class="expand-button w-9 h-9 sm:w-10 sm:h-10 bg-customRed/10 border-2 border-customRed/30 rounded-lg flex items-center justify-center cursor-pointer transition-all duration-300 hover:bg-customRed/20 hover:border-customRed flex-shrink-0">
+            <svg 
+              class="w-[18px] h-[18px] sm:w-5 sm:h-5 stroke-customRed transition-transform duration-300"
+              fill="none" 
+              stroke="currentColor" 
+              viewBox="0 0 24 24"
+            >
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
             </svg>
           </div>
         </div>
-        <div class="step-content">
-          <div class="content-card">
-            <p class="step-description">
+        <div class="step-content max-h-0 overflow-hidden transition-all duration-500 opacity-0 ml-0 md:ml-[65px]">
+          <div class="relative bg-white/[0.03] border border-white/[0.08] rounded-2xl p-5 sm:p-7 md:p-[35px] overflow-hidden before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-[3px] before:bg-gradient-to-r before:from-customRed before:to-pink-400">
+            <p class="text-sm sm:text-base md:text-[17px] leading-relaxed md:leading-[1.8] text-[#d0d0d0] mb-6 sm:mb-7 md:mb-[30px]">
               {step.description}
             </p>
             
             {step.key && step.key.length > 0 && (
-              <div class="highlight-box">
-                <p>
+              <div class="bg-customRed/5 border-l-[3px] border-customRed px-4 sm:px-5 md:px-[25px] py-4 sm:py-5 mt-5 sm:mt-6 md:mt-[25px] rounded-lg">
+                <p class="text-sm sm:text-base md:text-[15px] text-[#d0d0d0] leading-relaxed md:leading-[1.7]">
                   <strong>Key Activities:</strong> {step.key.map(k => k.text).join(' • ')}
                 </p>
               </div>
             )}
 
             {step.icon && step.icon.length > 0 && (
-              <div class="tools-section">
-                <span class="tools-label">{step.iconsHeading || 'Tools'}</span>
-                <div class="tools-grid">
+              <div class="mt-6 sm:mt-7 md:mt-[30px]">
+                <span class="text-xs sm:text-sm font-semibold text-customRed uppercase tracking-[2px] mb-4 sm:mb-5 block">
+                  {step.iconHeading || 'Tools'}
+                </span>
+                <div class="grid grid-cols-2 sm:grid-cols-[repeat(auto-fit,minmax(140px,1fr))] md:grid-cols-[repeat(auto-fit,minmax(140px,1fr))] gap-3 sm:gap-[15px]">
                   {step.icon.map((tool) => (
-                    <div class="tool-item" key={tool.id}>
-                      <span class="tool-icon" set:html={tool.svg}></span>
-                      <div class="tool-name">{tool.name}</div>
+                    <div 
+                      class="bg-white/5 border border-white/[0.08] rounded-xl p-4 sm:p-5 text-center transition-all duration-300 hover:bg-white/[0.08] hover:border-customRed/30 hover:-translate-y-1"
+                      key={tool.id}
+                    >
+                      <span class="tool-icon flex items-center justify-center w-9 h-9 sm:w-12 sm:h-12 mx-auto mb-2 sm:mb-[10px]" set:html={tool.svg}></span>
+                      <div class="text-xs sm:text-sm font-semibold text-[#e0e0e0]">
+                        {tool.name}
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -101,231 +133,6 @@ const {
 </section>
 
 <style>
-  .process-section {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 60px;
-  }
-
-  .section-header {
-    text-align: center;
-    margin-bottom: 80px;
-  }
-
-  .section-label {
-    display: inline-block;
-    color: #ff2e63;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    margin-bottom: 20px;
-  }
-
-  .section-title {
-    font-size: 56px;
-    font-weight: 700;
-    color: #ffffff;
-    margin-bottom: 20px;
-  }
-
-  .section-subtitle {
-    font-size: 18px;
-    color: #b0b0b0;
-    max-width: 600px;
-    margin: 0 auto;
-    line-height: 1.6;
-  }
-
-  .process-timeline {
-    position: relative;
-    padding-left: 60px;
-  }
-
-  .timeline-line {
-    position: absolute;
-    left: 19px;
-    top: 40px;
-    width: 3px;
-    height: 0;
-    background: linear-gradient(180deg, #ff2e63, #ff6b9d);
-    transition: height 0.6s ease;
-  }
-
-  .process-step {
-    position: relative;
-    margin-bottom: 40px;
-  }
-
-  .step-header {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-    margin-bottom: 0;
-    cursor: pointer;
-    transition: transform 0.3s ease;
-  }
-
-  .step-header:hover {
-    transform: translateX(5px);
-  }
-
-  .step-number {
-    width: 40px;
-    height: 40px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 2px solid rgba(255, 255, 255, 0.1);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 18px;
-    color: #b0b0b0;
-    transition: all 0.3s ease;
-    flex-shrink: 0;
-  }
-
-  .step-header.active .step-number {
-    background: #ff2e63;
-    border-color: #ff2e63;
-    color: white;
-    box-shadow: 0 0 20px rgba(255, 46, 99, 0.5);
-  }
-
-  .step-title-wrapper {
-    flex: 1;
-  }
-
-  .step-title {
-    font-size: 28px;
-    font-weight: 700;
-    color: #ffffff;
-    margin-bottom: 8px;
-  }
-
-  .step-brief {
-    font-size: 16px;
-    color: #b0b0b0;
-  }
-
-  .expand-button {
-    width: 40px;
-    height: 40px;
-    background: rgba(255, 46, 99, 0.1);
-    border: 2px solid rgba(255, 46, 99, 0.3);
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    flex-shrink: 0;
-  }
-
-  .expand-button:hover {
-    background: rgba(255, 46, 99, 0.2);
-    border-color: #ff2e63;
-  }
-
-  .expand-button svg {
-    width: 20px;
-    height: 20px;
-    stroke: #ff2e63;
-    transition: transform 0.3s ease;
-  }
-
-  .expand-button.active svg {
-    transform: rotate(180deg);
-  }
-
-  .step-content {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.5s ease, margin-top 0.5s ease, opacity 0.5s ease;
-    opacity: 0;
-    margin-left: 65px;
-  }
-
-  .step-content.active {
-    max-height: 800px;
-    margin-top: 30px;
-    opacity: 1;
-  }
-
-  .content-card {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 16px;
-    padding: 35px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .content-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    background: linear-gradient(90deg, #ff2e63, #ff6b9d);
-  }
-
-  .step-description {
-    font-size: 17px;
-    line-height: 1.8;
-    color: #d0d0d0;
-    margin-bottom: 30px;
-  }
-
-  .tools-section {
-    margin-top: 30px;
-  }
-
-  .tools-label {
-    font-size: 14px;
-    font-weight: 600;
-    color: #ff2e63;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-bottom: 20px;
-    display: block;
-  }
-
-  .tools-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 15px;
-  }
-
-  .tool-item {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 12px;
-    padding: 20px;
-    text-align: center;
-    transition: all 0.3s ease;
-  }
-
-  .tool-item:hover {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 46, 99, 0.3);
-    transform: translateY(-5px);
-  }
-
-  .tool-icon {
-    font-size: 36px;
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
   .tool-icon :global(svg) {
     width: 100%;
     height: 100%;
@@ -333,176 +140,35 @@ const {
     max-height: 48px;
   }
 
-  .tool-name {
-    font-size: 14px;
-    font-weight: 600;
-    color: #e0e0e0;
-  }
-
-  .highlight-box {
-    background: rgba(255, 46, 99, 0.05);
-    border-left: 3px solid #ff2e63;
-    padding: 20px 25px;
-    margin-top: 25px;
-    border-radius: 8px;
-  }
-
-  .highlight-box p {
-    font-size: 15px;
-    color: #d0d0d0;
-    line-height: 1.7;
-  }
-
-  @media (max-width: 768px) {
-    .process-section {
-      padding: 60px 20px;
-    }
-
-    .section-title {
-      font-size: 36px;
-    }
-
-    .section-subtitle {
-      font-size: 16px;
-      padding: 0 10px;
-    }
-
-    .process-timeline {
-      padding-left: 0;
-    }
-
-    .timeline-line {
-      display: none;
-    }
-
-    .step-header {
-      gap: 15px;
-      flex-wrap: nowrap;
-    }
-
-    .step-number {
-      width: 36px;
-      height: 36px;
-      font-size: 16px;
-      flex-shrink: 0;
-    }
-
-    .step-title {
-      font-size: 20px;
-      margin-bottom: 4px;
-    }
-
-    .step-brief {
-      font-size: 14px;
-    }
-
-    .expand-button {
-      width: 36px;
-      height: 36px;
-      flex-shrink: 0;
-    }
-
-    .expand-button svg {
-      width: 18px;
-      height: 18px;
-    }
-
-    .step-content {
-      margin-left: 0;
-      margin-top: 20px;
-    }
-
-    .step-content.active {
-      max-height: 1200px;
-    }
-
-    .content-card {
-      padding: 20px;
-    }
-
-    .step-description {
-      font-size: 15px;
-      line-height: 1.7;
-    }
-
-    .highlight-box {
-      padding: 15px 18px;
-      margin-top: 20px;
-    }
-
-    .highlight-box p {
-      font-size: 14px;
-    }
-
-    .tools-section {
-      margin-top: 25px;
-    }
-
-    .tools-label {
-      font-size: 12px;
-      margin-bottom: 15px;
-    }
-
-    .tools-grid {
-      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-      gap: 12px;
-    }
-
-    .tool-item {
-      padding: 15px 10px;
-    }
-
-    .tool-icon {
-      width: 36px;
-      height: 36px;
-      font-size: 28px;
-    }
-
+  @media (max-width: 640px) {
     .tool-icon :global(svg) {
       max-width: 36px;
       max-height: 36px;
     }
-
-    .tool-name {
-      font-size: 12px;
-    }
   }
 
-  @media (max-width: 480px) {
-    .process-section {
-      padding: 40px 15px;
-    }
+  /* Active state styles for step header */
+  .step-header.active .step-number {
+    background: #ff2e63;
+    border-color: #ff2e63;
+    color: white;
+    box-shadow: 0 0 20px rgba(255, 46, 99, 0.5);
+  }
 
-    .section-header {
-      margin-bottom: 50px;
-    }
+  .expand-button.active svg {
+    transform: rotate(180deg);
+  }
 
-    .section-title {
-      font-size: 28px;
-    }
+  .step-content.active {
+    max-height: 1200px;
+    margin-top: 30px;
+    opacity: 1;
+  }
 
-    .section-subtitle {
-      font-size: 15px;
-    }
-
-    .step-header {
-      gap: 12px;
-    }
-
-    .step-title {
-      font-size: 18px;
-    }
-
-    .step-brief {
-      font-size: 13px;
-    }
-
-    .step-description {
-      font-size: 14px;
-    }
-
-    .tools-grid {
-      grid-template-columns: repeat(2, 1fr);
+  @media (max-width: 768px) {
+    .step-content.active {
+      max-height: 1500px;
+      margin-top: 20px;
     }
   }
 </style>

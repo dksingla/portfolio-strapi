@@ -5,14 +5,6 @@
   },
   "options": {},
   "attributes": {
-    "heading": {
-      "type": "component",
-      "component": "items.heading",
-      "repeatable": false
-    },
-    "descriptionTop": {
-      "type": "text"
-    },
     "descriptionBottom": {
       "type": "text"
     },
@@ -21,15 +13,11 @@
       "component": "shared.points",
       "repeatable": true
     },
-    "image": {
-      "type": "media",
-      "multiple": false,
-      "allowedTypes": [
-        "images",
-        "files",
-        "videos",
-        "audios"
-      ]
+    "heading": {
+      "type": "string"
+    },
+    "descriptionTop": {
+      "type": "blocks"
     }
   },
   "config": {}

@@ -23,13 +23,15 @@ interface Portfolio {
 
 interface Props {
   id?: number;
-  portfolioTitle?: string;
+  heading?: string;
+  description: string;
   portfolio_pages?: Portfolio[];
   [key: string]: any;
 }
 
 const {
-  portfolioTitle = 'My Portfolio',
+  heading ,
+  description,
   portfolio_pages = [],
 } = Astro.props;
 
@@ -74,55 +76,57 @@ const getTechnology = (keywords: any[]): string[] => {
 };
 ---
 
-<div class="portfolios-section">
+<section class="bg-customBg py-16 sm:py-20">
   {portfolios.length > 0 && (
-    <div class="section-container">
-      <div class="section-header">
-        <h1 class="text-4xl font-extrabold text-center text-customText my-8">{portfolioTitle}</h1>
+    <div class="max-w-[1600px] mx-auto px-5 sm:px-10 md:px-[60px] py-[60px]">
+      <div class="mb-12 sm:mb-[30px]">
+        <h2 class="text-customRed text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-6 md:mb-8 leading-tight">
+          {heading}
+        </h2>
+        <p class="text-base sm:text-lg md:text-xl text-customText leading-relaxed mb-10 md:mb-16">
+        {description}
+        </p>
+
       </div>
       
-      <div class="portfolio-grid">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-16 px-3 md:px-4 lg:px-0">
         {portfolios.map((item) => {
           const description = getPlainText(item.content);
           const technologies = getTechnology(item.keywords || []);
           
           return (
-            <div key={item.id} class="portfolio-card-wrapper">
-              <a href={`/portfolio/${item.slug}`} class="portfolio-card">
-                <div class="portfolio-image-container">
+            <div key={item.id} class="mb-6">
+              <a 
+                href={`/portfolio/${item.slug}`} 
+                class="group block bg-white/[0.02] rounded-2xl overflow-hidden transition-all duration-300 shadow-[0_4px_6px_rgba(0,0,0,0.3)] hover:bg-[rgb(41,37,36)] hover:-translate-y-1.5 h-full"
+              >
+                <div class="overflow-hidden w-full h-[200px] sm:h-[250px]">
                   <img
                     src={strapiImage(item.image?.url)}
                     alt={item.title}
-                    class="portfolio-image"
+                    class="object-cover w-full h-full transition-transform duration-300 group-hover:scale-110"
                     height="400"
                     width="400"
                   />
                 </div>
                 
-                <div class="portfolio-card-content">
-                  <div class="portfolio-meta">
-                    <span class="portfolio-category">{item.projectcategory}</span>
-                  </div>
+                <div class="p-4 sm:p-6">
+                 
                   
-                  <h3 class="portfolio-title">
+                  <h3 class="text-lg sm:text-xl font-bold mb-3 leading-snug text-customText transition-colors duration-300 group-hover:text-customRed">
                     {item.title}
                   </h3>
                   
                   {description && (
-                    <p class="portfolio-description">
+                    <p class="text-[#b0b0b0] text-[0.8125rem] sm:text-sm leading-relaxed mb-4">
                       {truncate(description, 140)}
                     </p>
                   )}
-
-                  {technologies.length > 0 && (
-                    <div class="portfolio-technologies">
-                      {technologies.map((tech, idx) => (
-                        <span key={idx} class="tech-tag">
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  )}
+                   <div class="mb-4">
+                    <span class="inline-block text-customRed text-xs font-semibold uppercase tracking-wide">
+                      {item.projectcategory}
+                    </span>
+                  </div>
                 </div>
               </a>
             </div>
@@ -131,156 +135,5 @@ const getTechnology = (keywords: any[]): string[] => {
       </div>
     </div>
   )}
-</div>
-
-<style>
-  .portfolios-section {
-    background-color: rgb(33, 36, 40);
-    padding: 80px 0;
-  }
-
-  .section-container {
-    max-width: 1600px;
-    margin: 0 auto;
-    padding: 60px 20px;
-  }
-
-  .section-header {
-    margin-bottom: 60px;
-  }
-
-  /* Portfolio Grid Styles */
-  .portfolio-grid {
-    display: grid;
-    grid-template-columns: repeat(1, 1fr);
-    gap: 1.5rem;
-    padding: 0 0.75rem;
-  }
-
-  @media (min-width: 768px) {
-    .portfolio-grid {
-      grid-template-columns: repeat(2, 1fr);
-      padding: 0 1rem;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .portfolio-grid {
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4rem;
-    }
-  }
-
-  .portfolio-card-wrapper {
-    margin-bottom: 1.5rem;
-  }
-
-  .portfolio-card {
-    display: block;
-    background: rgba(255, 255, 255, 0.02);
-    border-radius: 1rem;
-    overflow: hidden;
-    transition: all 0.3s ease-in-out;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
-    height: 100%;
-  }
-
-  .portfolio-card:hover {
-    background-color: rgb(41, 37, 36);
-    transform: translateY(-5px);
-  }
-
-  .portfolio-image-container {
-    overflow: hidden;
-    width: 100%;
-    height: 250px;
-  }
-
-  .portfolio-image {
-    object-fit: cover;
-    width: 100%;
-    height: 100%;
-    transition: transform 0.3s ease-in-out;
-  }
-
-  .portfolio-card:hover .portfolio-image {
-    transform: scale(1.1);
-  }
-
-  .portfolio-card-content {
-    padding: 1.5rem;
-  }
-
-  .portfolio-meta {
-    margin-bottom: 1rem;
-  }
-
-  .portfolio-category {
-    display: inline-block;
-    color: rgb(249, 0, 77);
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-
-  .portfolio-title {
-    font-size: 1.25rem;
-    font-weight: 700;
-    margin-bottom: 0.75rem;
-    line-height: 1.4;
-    color: rgb(224, 231, 255);
-    transition: color 0.3s ease;
-  }
-
-  .portfolio-card:hover .portfolio-title {
-    color: rgb(249, 0, 77);
-  }
-
-  .portfolio-description {
-    color: rgb(176, 176, 176);
-    font-size: 0.875rem;
-    line-height: 1.6;
-    margin-bottom: 1rem;
-  }
-
-  .portfolio-technologies {
-    display: flex;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-  }
-
-  .tech-tag {
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: rgb(163, 163, 163);
-    padding: 0.375rem 0.75rem;
-    border-radius: 9999px;
-    background-color: rgba(255, 255, 255, 0.05);
-    transition: all 0.3s ease;
-  }
-
-  .portfolio-card:hover .tech-tag {
-    background-color: rgba(249, 0, 77, 0.1);
-    color: rgb(249, 0, 77);
-  }
-
-  @media (max-width: 640px) {
-    .portfolio-image-container {
-      height: 200px;
-    }
-
-    .portfolio-card-content {
-      padding: 1rem;
-    }
-
-    .portfolio-title {
-      font-size: 1.125rem;
-    }
-
-    .portfolio-description {
-      font-size: 0.8125rem;
-    }
-  }
-</style>
+</section>
 

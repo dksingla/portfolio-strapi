@@ -9,6 +9,9 @@
       "type": "component",
       "component": "shared.feature-card",
       "repeatable": true
+    },
+    "heading": {
+      "type": "string"
     }
   },
   "config": {}

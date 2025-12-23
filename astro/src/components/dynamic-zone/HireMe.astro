@@ -1,0 +1,51 @@
+---
+import { richTextToHtml } from '@/lib/richTextToHtml';
+
+interface WhyListItem {
+  id: number;
+  point: any; // Rich text from Strapi
+}
+
+interface Props {
+  id?: number;
+  heading?: string;
+  description?: any; // Rich text from Strapi
+  whyList?: WhyListItem[];
+  [key: string]: any;
+}
+
+const {
+  heading = '',
+  description = '',
+  whyList = [],
+} = Astro.props;
+
+const descriptionHtml = richTextToHtml(description);
+---
+
+<section class="max-w-[1600px] mx-auto px-5 sm:px-10 md:px-[60px] py-[60px] md:py-20 lg:py-[120px]">
+  <div class="w-full max-w-5xl">
+    <h2 class="text-customRed text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-8 leading-tight">
+      {heading}
+    </h2>
+    
+    {descriptionHtml && (
+      <div class="rich-text mb-10" set:html={descriptionHtml} />
+    )}
+
+    <ul class="space-y-6 md:space-y-8">
+      {whyList.map((item) => {
+        const pointHtml = richTextToHtml(item.point);
+        return (
+          <li 
+            key={item.id}
+            class="group relative pl-8 before:content-[''] before:absolute before:left-0 before:top-2 before:w-2 before:h-2 before:bg-customRed before:rounded-full before:transition-all before:duration-300 hover:before:scale-150"
+          >
+            <div class="rich-text text-base sm:text-lg leading-relaxed" set:html={pointHtml} />
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+

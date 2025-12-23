@@ -7,13 +7,10 @@
   },
   "options": {},
   "attributes": {
-    "name": {
+    "intro": {
       "type": "string"
     },
-    "description": {
-      "type": "text"
-    },
-    "role": {
+    "heading": {
       "type": "string"
     },
     "profileImage": {
@@ -26,10 +23,13 @@
         "audios"
       ]
     },
-    "social": {
+    "cta": {
       "type": "component",
       "component": "shared.link-icon",
       "repeatable": true
+    },
+    "subtitle": {
+      "type": "text"
     }
   }
 }
