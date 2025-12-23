@@ -30,7 +30,7 @@ const {
   subtitle = '',
   cta = [],
   profileImage,
-  buttonText = 'Schedule a Call',
+  buttonText = ' Book a Free Consultation Call',
   schedulingUrl = 'https://appt.link/deepak/30-minute-meeting',
 } = Astro.props;
 console.log("cart",cta)
@@ -65,7 +65,7 @@ const imageUrl = strapiImage(profileImage?.url);
             <a
               key={ctaItem.id}
               href={ctaItem.link || '#'}
-              class="px-6 py-3 rounded-lg bg-customBg text-customText shadow-md shadow-slate-700 hover:shadow-lg hover:shadow-slate-600 transition-all duration-200 flex justify-center items-center font-semibold text-base"
+              class="px-6 py-3 rounded-lg bg-customBg text-customText flex justify-center items-center border font-semibold text-base"
             >
               {ctaItem.text}
             </a>

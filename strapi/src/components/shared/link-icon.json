@@ -4,13 +4,6 @@
     "displayName": "Link_Icon"
   },
   "options": {},
-  "attributes": {
-    "link": {
-      "type": "string"
-    },
-    "text": {
-      "type": "string"
-    }
-  },
+  "attributes": {},
   "config": {}
 }

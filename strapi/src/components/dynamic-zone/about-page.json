@@ -1,0 +1,35 @@
+{
+  "collectionName": "components_dynamic_zone_about_pages",
+  "info": {
+    "displayName": "aboutPage"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "details": {
+      "type": "component",
+      "component": "shared.about-details",
+      "repeatable": true
+    },
+    "pointsHeading": {
+      "type": "string"
+    },
+    "points": {
+      "type": "component",
+      "component": "shared.about-points",
+      "repeatable": true
+    },
+    "cta": {
+      "type": "blocks"
+    },
+    "experience": {
+      "type": "blocks"
+    }
+  },
+  "config": {}
+}

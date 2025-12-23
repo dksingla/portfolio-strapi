@@ -106,7 +106,7 @@ export const ContactFormClient = ({ apiUrl }: ContactFormClientProps) => {
   };
 
   return (
-    <div className="rounded-lg p-6 shadow-lg shadow-neutral-700 md:w-3/5 w-full py-10">
+    <div className="rounded-lg p-6 shadow-lg shadow-neutral-700 w-full py-10">
       <form onSubmit={handleSubmit}>
         <div className="mb-4">
           <h4 className="text-xs text-gray-400 font-medium pb-2">Your Name</h4>
@@ -132,7 +132,7 @@ export const ContactFormClient = ({ apiUrl }: ContactFormClientProps) => {
         </div>
         <div className="mb-4">
           <h4 className="text-xs text-gray-400 font-medium pb-2">
-            Your Message
+            Briefly describe what you’re working on
           </h4>
           <textarea
             name="message"

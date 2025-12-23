@@ -11,10 +11,15 @@ interface Props {
   ogTitle?: string;
   ogDescription?: string;
   ogImage?: string;
+  ogImageWidth?: string;
+  ogImageHeight?: string;
+  ogImageAlt?: string;
+  siteName?: string;
   twitterCard?: string;
   twitterTitle?: string;
   twitterDescription?: string;
   twitterImage?: string;
+  twitterImageAlt?: string;
 }
 
 // Fetch global data for navbar and footer
@@ -33,15 +38,20 @@ if (!Astro.props.title && globalData?.seo) {
 }
 
 const {
-  title = 'Default Title',
-  description = 'Default Description',
+  title = '',
+  description = '',
   ogTitle,
   ogDescription,
-  ogImage,
+  ogImage = 'https://yourdomain.com/og-image.jpg',
+  ogImageWidth = '1200',
+  ogImageHeight = '630',
+  ogImageAlt = 'Freelance Full Stack Developer for Startups',
+  siteName = 'Deepak Singla',
   twitterCard = 'summary_large_image',
   twitterTitle,
   twitterDescription,
   twitterImage,
+  twitterImageAlt = 'Freelance Full Stack Developer for Startups',
 } = finalMetadata;
 ---
 
@@ -62,19 +72,23 @@ const {
     <meta name="title" content={title} />
     <meta name="description" content={description} />
     
-    <!-- Open Graph / Facebook -->
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={Astro.url} />
     <meta property="og:title" content={ogTitle || title} />
     <meta property="og:description" content={ogDescription || description} />
-    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta property="og:url" content={Astro.url} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content={ogImageWidth} />
+    <meta property="og:image:height" content={ogImageHeight} />
+    <meta property="og:image:alt" content={ogImageAlt} />
     
-    <!-- Twitter -->
-    <meta property="twitter:card" content={twitterCard} />
-    <meta property="twitter:url" content={Astro.url} />
-    <meta property="twitter:title" content={twitterTitle || title} />
-    <meta property="twitter:description" content={twitterDescription || description} />
-    {twitterImage && <meta property="twitter:image" content={twitterImage} />}
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content={twitterCard} />
+    <meta name="twitter:title" content={twitterTitle || title} />
+    <meta name="twitter:description" content={twitterDescription || description} />
+    <meta name="twitter:image" content={twitterImage || ogImage} />
+    <meta name="twitter:image:alt" content={twitterImageAlt || ogImageAlt} />
     
     <!-- Google Fonts - Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -83,6 +97,65 @@ const {
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
+    
+    <!-- Schema.org Person -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": "https://yourdomain.com/#person",
+        "name": "Deepak Singla",
+        "url": "https://yourdomain.com/",
+        "jobTitle": "Freelance Full Stack Developer",
+        "description": "Freelance full stack developer helping startups build scalable SaaS, web, and mobile products.",
+        "sameAs": [
+          "https://www.linkedin.com/in/yourprofile",
+          "https://github.com/yourusername"
+        ],
+        "knowsAbout": [
+          "Full Stack Development",
+          "SaaS Development",
+          "Web Application Development",
+          "Mobile Application Development",
+          "Cloud Architecture",
+          "AI Integrations"
+        ]
+      }
+    </script>
+    
+    <!-- Schema.org ProfessionalService -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "@id": "https://yourdomain.com/#service",
+        "name": "SaaS, Web & Mobile Application Development",
+        "url": "https://yourdomain.com/",
+        "provider": {
+          "@type": "Person",
+          "@id": "https://yourdomain.com/#person"
+        },
+        "areaServed": {
+          "@type": "Place",
+          "name": "Worldwide"
+        },
+        "serviceType": [
+          "SaaS Development",
+          "Web Application Development",
+          "Mobile Application Development",
+          "AI Integrations",
+          "Cloud & DevOps"
+        ],
+        "description": "Freelance full stack developer providing SaaS, web, and mobile application development services for startups.",
+        "availableChannel": {
+          "@type": "ServiceChannel",
+          "serviceLocation": {
+            "@type": "VirtualLocation",
+            "url": "https://yourdomain.com/"
+          }
+        }
+      }
+    </script>
   </head>
   <body class="antialiased h-full w-full" style="font-family: 'Inter', sans-serif;">
     {globalData?.navbar && <Navbar data={globalData.navbar} />}

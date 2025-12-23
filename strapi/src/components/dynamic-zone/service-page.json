@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_dynamic_zone_service_pages",
+  "info": {
+    "displayName": "servicePage"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "services": {
+      "type": "component",
+      "component": "shared.about-details",
+      "repeatable": true
+    },
+    "cta": {
+      "type": "blocks"
+    }
+  },
+  "config": {}
+}

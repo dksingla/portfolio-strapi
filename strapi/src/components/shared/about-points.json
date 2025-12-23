@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_shared_about_points",
+  "info": {
+    "displayName": "about_points"
+  },
+  "options": {},
+  "attributes": {
+    "point": {
+      "type": "text"
+    }
+  },
+  "config": {}
+}

@@ -14,6 +14,8 @@ import Reviews from './Reviews.astro';
 import HireMe from './HireMe.astro';
 import How from './How.astro';
 import Cta from './Cta.astro';
+import AboutPage from './AboutPage.astro';
+import ServicePage from './ServicePage.astro';
 
 interface DynamicZoneComponent {
   __component: string;
@@ -43,6 +45,8 @@ const componentMapping: { [key: string]: any } = {
   'dynamic-zone.hire-me': HireMe,
   'dynamic-zone.how': How,
   'dynamic-zone.cta': Cta,
+  'dynamic-zone.about-page': AboutPage,
+  'dynamic-zone.service-page': ServicePage,
 };
 ---
 

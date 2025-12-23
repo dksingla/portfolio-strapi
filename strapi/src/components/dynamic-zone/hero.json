@@ -23,13 +23,13 @@
         "audios"
       ]
     },
-    "cta": {
-      "type": "component",
-      "component": "shared.link-icon",
-      "repeatable": true
-    },
     "subtitle": {
       "type": "text"
+    },
+    "cta": {
+      "type": "component",
+      "component": "shared.ctaa",
+      "repeatable": true
     }
   }
 }

@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_shared_about_details",
+  "info": {
+    "displayName": "about_details"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "description": {
+      "type": "blocks"
+    }
+  },
+  "config": {}
+}

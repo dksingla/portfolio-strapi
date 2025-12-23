@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_shared_ctaas",
+  "info": {
+    "displayName": "ctaa"
+  },
+  "options": {},
+  "attributes": {
+    "link": {
+      "type": "string"
+    },
+    "text": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

@@ -5,35 +5,17 @@
   },
   "options": {},
   "attributes": {
-    "title": {
+    "heading": {
       "type": "string"
     },
-    "position": {
-      "type": "string"
-    },
-    "phone": {
-      "type": "string"
-    },
-    "email": {
-      "type": "string"
-    },
-    "content": {
+    "description": {
       "type": "text"
     },
-    "contactImage": {
-      "type": "media",
-      "multiple": false,
-      "allowedTypes": [
-        "images",
-        "files",
-        "videos",
-        "audios"
-      ]
+    "alt": {
+      "type": "blocks"
     },
-    "social": {
-      "type": "component",
-      "component": "shared.link-icon",
-      "repeatable": true
+    "note": {
+      "type": "text"
     }
   },
   "config": {}

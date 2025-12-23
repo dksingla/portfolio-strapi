@@ -7,8 +7,7 @@
   "options": {},
   "attributes": {
     "metaTitle": {
-      "type": "string",
-      "maxLength": 60,
+      "type": "text",
       "required": true
     },
     "metaDescription": {
