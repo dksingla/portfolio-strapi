@@ -77,7 +77,7 @@ export interface DynamicZoneAbout extends Struct.ComponentSchema {
   };
   attributes: {
     descriptionBottom: Schema.Attribute.Text;
-    descriptionTop: Schema.Attribute.Blocks;
+    descriptionTop: Schema.Attribute.Text;
     heading: Schema.Attribute.String;
     points: Schema.Attribute.Component<'shared.points', true>;
   };
