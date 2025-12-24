@@ -10,6 +10,24 @@
   --color-secondary: #E6E6E6;
   --color-boxBg: rgb(135 142 153);
   
+  /* Additional Theme Colors */
+  --color-white: rgb(255 255 255);
+  --color-muted: rgb(176 176 176);
+  --color-light-gray: rgb(208 208 208);
+  --color-dark-gray: rgb(163 163 163);
+  --color-hover-bg: rgb(41 37 36);
+  --color-pink: rgb(255 46 99);
+  --color-star-yellow: #ffc107;
+  --color-border: rgb(255 255 255 / 0.08);
+  --color-bg-overlay: rgb(255 255 255 / 0.03);
+  --color-bg-overlay-hover: rgb(255 255 255 / 0.05);
+  
+  /* Button Styles */
+  --color-primary: #ff014f;
+  --background-gradient: linear-gradient(145deg, #1e2024, #23272b);
+  --shadow-neumorphic: 10px 10px 19px #1c1e22, -10px -10px 19px #262a2e;
+  --transition-default: 0.4s;
+  
   /* Custom Animations */
   --animate-move: move 5s linear infinite;
   --animate-spin-circle: spin-circle 3s linear infinite;
@@ -48,7 +66,6 @@ body {
 /* Rich Text Styles - Used by richTextToHtml utility */
 .rich-text {
   font-size: 18px;
-  line-height: 1.8;
   margin-bottom: 25px;
 }
 
@@ -129,4 +146,49 @@ body {
   .rich-text {
     font-size: 16px;
   }
+}
+
+/* Button Styles */
+.rn-button {
+  display: inline-block;
+  padding: 15px 35px;
+  list-style: none;
+  text-decoration: none;
+  color: var(--color-primary);
+  border-radius: 6px;
+  background: var(--background-gradient);
+  box-shadow: var(--shadow-neumorphic);
+  transition: var(--transition-default);
+  position: relative;
+  z-index: 2;
+  font-size: 14px;
+  font-weight: 500;
+  border: 0 none;
+}
+
+.rn-button:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-neumorphic), 0 4px 15px rgba(255, 1, 79, 0.3);
+}
+
+.rn-button-secondary {
+  display: inline-block;
+  padding: 15px 35px;
+  list-style: none;
+  text-decoration: none;
+  color: var(--color-white);
+  border-radius: 6px;
+  background: var(--background-gradient);
+  box-shadow: var(--shadow-neumorphic);
+  transition: var(--transition-default);
+  position: relative;
+  z-index: 2;
+  font-size: 14px;
+  font-weight: 500;
+  border: 0 none;
+}
+
+.rn-button-secondary:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-neumorphic), 0 4px 15px rgba(255, 255, 255, 0.2);
 }

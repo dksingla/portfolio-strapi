@@ -15,9 +15,6 @@
       "type": "component",
       "component": "shared.about-details",
       "repeatable": true
-    },
-    "cta": {
-      "type": "blocks"
     }
   },
   "config": {}

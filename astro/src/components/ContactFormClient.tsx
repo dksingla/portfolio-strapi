@@ -109,36 +109,36 @@ export const ContactFormClient = ({ apiUrl }: ContactFormClientProps) => {
     <div className="rounded-lg p-6 shadow-lg shadow-neutral-700 w-full py-10">
       <form onSubmit={handleSubmit}>
         <div className="mb-4">
-          <h4 className="text-xs text-gray-400 font-medium pb-2">Your Name</h4>
+          <h4 className="text-xs text-dark-gray font-medium pb-2">Your Name</h4>
           <input
             type="text"
             name="name"
             value={formData.name}
             onChange={handleChange}
-            className="w-full p-3 rounded bg-neutral-800 text-white focus:outline-none focus:ring-2 focus:ring-customRed"
+            className="w-full p-3 rounded bg-lightblack text-white focus:outline-none focus:ring-2 focus:ring-customRed"
             required
           />
         </div>
         <div className="mb-4">
-          <h4 className="text-xs text-gray-400 font-medium pb-2">Email</h4>
+          <h4 className="text-xs text-dark-gray font-medium pb-2">Email</h4>
           <input
             type="email"
             name="email"
             value={formData.email}
             onChange={handleChange}
-            className="w-full p-3 rounded bg-neutral-800 text-white focus:outline-none focus:ring-2 focus:ring-customRed"
+            className="w-full p-3 rounded bg-lightblack text-white focus:outline-none focus:ring-2 focus:ring-customRed"
             required
           />
         </div>
         <div className="mb-4">
-          <h4 className="text-xs text-gray-400 font-medium pb-2">
-            Briefly describe what you’re working on
+          <h4 className="text-xs text-dark-gray font-medium pb-2">
+            Briefly describe what you're working on
           </h4>
           <textarea
             name="message"
             value={formData.message}
             onChange={handleChange}
-            className="w-full p-3 rounded bg-neutral-800 text-white focus:outline-none focus:ring-2 focus:ring-customRed"
+            className="w-full p-3 rounded bg-lightblack text-white focus:outline-none focus:ring-2 focus:ring-customRed"
             rows={5}
             required
           ></textarea>

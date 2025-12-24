@@ -50,7 +50,7 @@ const ctaHtml = richTextToHtml(cta);
     
     {/* Intro Description */}
     {descriptionHtml && (
-      <div class="rich-text text-customText text-base sm:text-lg md:text-xl text-[#d0d0d0] leading-relaxed mb-10 md:mb-16">
+      <div class="rich-text text-customText text-base sm:text-lg md:text-xl leading-relaxed mb-10 md:mb-16">
         <div set:html={descriptionHtml} />
       </div>
     )}
@@ -64,7 +64,7 @@ const ctaHtml = richTextToHtml(cta);
             {detail.heading}
           </h2>
           {detailHtml && (
-            <div class="rich-text text-customText text-base sm:text-lg text-[#d0d0d0] leading-relaxed">
+            <div class="rich-text text-customText text-base sm:text-lg leading-relaxed">
               <div set:html={detailHtml} />
             </div>
           )}
@@ -80,12 +80,12 @@ const ctaHtml = richTextToHtml(cta);
         </h2>
         <ul class="space-y-3 md:space-y-4">
           {points.map((point) => (
-            <li 
-              key={point.id}
-              class="relative pl-8 text-base text-customText sm:text-lg text-[#d0d0d0] leading-relaxed before:content-[''] before:absolute before:left-0 before:top-2.5 before:w-2 before:h-2 before:bg-customRed before:rounded-full"
-            >
-              {point.point}
-            </li>
+                 <li 
+                   key={point.id}
+                   class="relative pl-8 text-base text-customText sm:text-lg leading-relaxed before:content-[''] before:absolute before:left-0 before:top-2.5 before:w-2 before:h-2 before:bg-customRed before:rounded-full"
+                 >
+                   {point.point}
+                 </li>
           ))}
         </ul>
       </div>
@@ -96,7 +96,7 @@ const ctaHtml = richTextToHtml(cta);
         <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-customRed mb-5 md:mb-6">
           Experience
         </h2>
-        <div class="rich-text text-customText text-base sm:text-lg text-[#d0d0d0] leading-relaxed">
+        <div class="rich-text text-customText text-base sm:text-lg leading-relaxed">
           <div set:html={experienceHtml} />
         </div>
       </div>
@@ -105,7 +105,7 @@ const ctaHtml = richTextToHtml(cta);
     {/* CTA Section */}
     {ctaHtml && (
       <div class="mt-12 md:mt-16 pt-8 md:pt-10 border-t border-white/[0.08]">
-        <div class="rich-text text-base text-customText sm:text-lg text-[#d0d0d0] leading-relaxed">
+        <div class="rich-text text-base text-customText sm:text-lg leading-relaxed">
           <div set:html={ctaHtml} />
         </div>
       </div>

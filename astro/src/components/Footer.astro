@@ -11,14 +11,9 @@ const currentYear = new Date().getFullYear();
 ---
 
 <div class="relative mt-40">
-  <div class="border-t border-neutral-900 px-8 pt-20 pb-32 relative bg-primary">
+  <div class="border-t border-neutral-900 px-8 pt-20 pb-32 relative">
     <div class="max-w-7xl mx-auto text-sm text-neutral-500 flex sm:flex-row flex-col justify-between items-start">
       <div>
-        <div class="mr-4 md:flex mb-4">
-          {data?.logo?.image && (
-            <Logo image={data?.logo?.image} name={data?.logo?.company} />
-          )}
-        </div>
         <div class="max-w-xs">{data?.description}</div>
         <div class="mt-4">{`Copyright © ${currentYear} ${data?.copyright}`}</div>
       </div>

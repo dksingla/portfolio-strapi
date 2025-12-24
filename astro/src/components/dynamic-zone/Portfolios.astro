@@ -76,7 +76,7 @@ const getTechnology = (keywords: any[]): string[] => {
 };
 ---
 
-<section class="bg-customBg py-16 sm:py-20">
+<section class="bg-customBg py-16 sm:py-14">
   {portfolios.length > 0 && (
     <div class="max-w-[1600px] mx-auto px-5 sm:px-10 md:px-[60px] py-[60px]">
       <div class="mb-12 sm:mb-[30px]">
@@ -98,7 +98,7 @@ const getTechnology = (keywords: any[]): string[] => {
             <div key={item.id} class="mb-6">
               <a 
                 href={`/portfolio/${item.slug}`} 
-                class="group block bg-white/[0.02] rounded-2xl overflow-hidden transition-all duration-300 shadow-[0_4px_6px_rgba(0,0,0,0.3)] hover:bg-[rgb(41,37,36)] hover:-translate-y-1.5 h-full"
+                class="group block bg-bg-overlay rounded-2xl overflow-hidden transition-all duration-300 shadow-[0_4px_6px_rgba(0,0,0,0.3)] hover:bg-hover-bg hover:-translate-y-1.5 h-full"
               >
                 <div class="overflow-hidden w-full h-[200px] sm:h-[250px]">
                   <img
@@ -118,7 +118,7 @@ const getTechnology = (keywords: any[]): string[] => {
                   </h3>
                   
                   {description && (
-                    <p class="text-[#b0b0b0] text-[0.8125rem] sm:text-sm leading-relaxed mb-4">
+                    <p class="text-muted text-[0.8125rem] sm:text-sm leading-relaxed mb-4">
                       {description}
                     </p>
                   )}

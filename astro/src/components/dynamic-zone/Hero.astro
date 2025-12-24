@@ -47,17 +47,16 @@ const imageUrl = strapiImage(profileImage?.url);
       <h1 class="text-3xl md:text-4xl font-bold">
       {heading}
       </h1>
-      <p class="text-lg">
+      <p class="text-base">
       {subtitle}
       </p>
      
-      <div class="flex flex-col pt-6">
-        <div class="flex flex-wrap gap-4">
+      <div class="flex flex-col pt-10">
+        <div class="flex flex-wrap gap-6">
           <!-- Primary Button -->
           <AppointletButton 
             name={buttonText}
             schedulingUrl={schedulingUrl}
-            class="px-6 py-3 rounded-lg font-semibold text-base hover:opacity-90 transition-all duration-200 flex items-center gap-3"
           />
 
           <!-- Secondary CTA Buttons -->
@@ -65,7 +64,7 @@ const imageUrl = strapiImage(profileImage?.url);
             <a
               key={ctaItem.id}
               href={ctaItem.link || '#'}
-              class="px-6 py-3 rounded-lg bg-customBg text-customText flex justify-center items-center border font-semibold text-base"
+              class="rn-button-secondary"
             >
               {ctaItem.text}
             </a>

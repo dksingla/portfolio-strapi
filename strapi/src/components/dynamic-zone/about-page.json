@@ -24,9 +24,6 @@
       "component": "shared.about-points",
       "repeatable": true
     },
-    "cta": {
-      "type": "blocks"
-    },
     "experience": {
       "type": "blocks"
     }

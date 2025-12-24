@@ -25,7 +25,7 @@ const {
 
 ---
 
-<section class="max-w-[1600px] mx-auto px-5 sm:px-10 md:px-[60px] py-[60px] md:py-20 lg:py-[120px]">
+<section class="max-w-[1600px] mx-auto px-5 sm:px-10 md:px-[60px] py-[60px] md:py-10 ">
   <div class="mt-[60px]">
     <div class="w-full">
       <h2 class="text-customRed text-2xl md:text-3xl font-bold mb-8 leading-tight">
@@ -44,11 +44,11 @@ const {
         {points.map((point) => (
           <div 
             key={point.id}
-            class="stat-card-wrapper group relative overflow-hidden bg-white/[0.03] p-[30px] rounded-xl border border-white/[0.08] transition-all duration-300 hover:bg-white/[0.05] hover:border-customRed/30"
+            class="stat-card-wrapper group text-center relative overflow-hidden bg-bg-overlay p-[30px] rounded-xl border border-border transition-all duration-300 hover:bg-bg-overlay-hover hover:border-customRed/30"
           >
-            <div class="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-customRed to-pink-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
+            <div class="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-customRed to-pink scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
             <div class="text-[42px] font-bold text-customRed mb-2">{point.value}</div>
-            <div class="text-base text-[#b0b0b0] font-medium">{point.text}</div>
+            <div class="text-base text-muted font-medium">{point.text}</div>
           </div>
         ))}
       </div>

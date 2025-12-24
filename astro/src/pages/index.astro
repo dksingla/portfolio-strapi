@@ -32,7 +32,7 @@ if (!pageData) {
         <body style="font-family: system-ui; padding: 2rem; background: #1a1a1a; color: #fff;">
           <h1 style="color: #f90; margin-bottom: 1rem;">⚠️ Cannot Connect to Strapi</h1>
           <p style="font-size: 1.1rem; margin-bottom: 2rem;">Please make sure:</p>
-          <ol style="font-size: 1rem; line-height: 1.8;">
+          <ol style="font-size: 1rem;">
             <li>Your Strapi backend is running at <strong>${import.meta.env.STRAPI_URL || 'http://localhost:1337'}</strong></li>
             <li>You have set <strong>STRAPI_API_TOKEN</strong> in your .env file</li>
             <li>The API token has proper permissions</li>

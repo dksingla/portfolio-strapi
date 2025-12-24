@@ -89,7 +89,6 @@ export interface DynamicZoneAboutPage extends Struct.ComponentSchema {
     displayName: 'aboutPage';
   };
   attributes: {
-    cta: Schema.Attribute.Blocks;
     description: Schema.Attribute.Text;
     details: Schema.Attribute.Component<'shared.about-details', true>;
     experience: Schema.Attribute.Blocks;
@@ -377,7 +376,6 @@ export interface DynamicZoneServicePage extends Struct.ComponentSchema {
     displayName: 'servicePage';
   };
   attributes: {
-    cta: Schema.Attribute.Blocks;
     heading: Schema.Attribute.String;
     intro: Schema.Attribute.Text;
     services: Schema.Attribute.Component<'shared.about-details', true>;
