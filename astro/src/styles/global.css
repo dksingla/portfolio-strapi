@@ -161,7 +161,6 @@ body {
   transition: var(--transition-default);
   position: relative;
   z-index: 2;
-  font-size: 14px;
   font-weight: 500;
   border: 0 none;
 }
