@@ -15,6 +15,7 @@ interface Props {
   intro?: string;
   heading?: string;
   subtitle?: string;
+  bio: string;
   cta?: ctaItem[];
   profileImage?: {
     url: string;
@@ -28,14 +29,17 @@ const {
   heading = '',
   intro = '',
   subtitle = '',
+  bio = '',
   cta = [],
   profileImage,
   buttonText = ' Book a Free Consultation Call',
   schedulingUrl = 'https://appt.link/deepak/30-minute-meeting',
 } = Astro.props;
-console.log("cart",cta)
 
 const imageUrl = strapiImage(profileImage?.url);
+
+// Split bio by · separator and trim whitespace
+const bioBadges = bio ? bio.split('·').map(item => item.trim()).filter(item => item.length > 0) : [];
 ---
 
 <section class="md:mt-40 mt-10 flex flex-col items-center justify-center bg-customBg text-customText">
@@ -50,8 +54,22 @@ const imageUrl = strapiImage(profileImage?.url);
       <p class="text-base">
       {subtitle}
       </p>
+      
+      {/* Bio Badges */}
+      {bioBadges.length > 0 && (
+        <div class="flex flex-wrap gap-2 mt-8">
+          {bioBadges.map((badge, index) => (
+            <span 
+              key={index}
+              class="px-3 py-1.5 text-xs font-medium border border-border bg-bg-overlay rounded-md text-light-gray hover:bg-bg-overlay-hover transition-all duration-300"
+            >
+              {badge}
+            </span>
+          ))}
+        </div>
+      )}
      
-      <div class="flex flex-col pt-10">
+      <div class="flex flex-col pt-6">
         <div class="flex flex-wrap gap-6">
           <!-- Primary Button -->
           <AppointletButton 

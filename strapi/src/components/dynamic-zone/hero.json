@@ -26,6 +26,9 @@
     "subtitle": {
       "type": "text"
     },
+    "bio": {
+      "type": "string"
+    },
     "cta": {
       "type": "component",
       "component": "shared.ctaa",

@@ -213,6 +213,7 @@ export interface DynamicZoneHero extends Struct.ComponentSchema {
     icon: 'layout';
   };
   attributes: {
+    bio: Schema.Attribute.String;
     cta: Schema.Attribute.Component<'shared.ctaa', true>;
     heading: Schema.Attribute.String;
     intro: Schema.Attribute.String;
