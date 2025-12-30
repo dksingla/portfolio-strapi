@@ -818,24 +818,27 @@ export interface ApiPortfolioPagePortfolioPage
     draftAndPublish: true;
   };
   attributes: {
-    content: Schema.Attribute.RichText;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    features: Schema.Attribute.Component<'global.feature', true>;
+    features: Schema.Attribute.Component<'shared.features', true>;
     image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
-    keywords: Schema.Attribute.Component<'shared.keyword', true>;
+    intro: Schema.Attribute.Text;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::portfolio-page.portfolio-page'
     > &
       Schema.Attribute.Private;
+    problem: Schema.Attribute.Text;
     projectcategory: Schema.Attribute.String;
     projectUrl: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
+    results: Schema.Attribute.Component<'shared.perks', true>;
     seo: Schema.Attribute.Component<'shared.seo', false>;
     slug: Schema.Attribute.UID & Schema.Attribute.Required;
+    solution: Schema.Attribute.Text;
+    tech: Schema.Attribute.Component<'shared.perks', true>;
     title: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &

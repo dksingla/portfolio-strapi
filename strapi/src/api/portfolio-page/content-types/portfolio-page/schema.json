@@ -26,9 +26,6 @@
     "projectcategory": {
       "type": "string"
     },
-    "content": {
-      "type": "richtext"
-    },
     "image": {
       "type": "media",
       "multiple": false,
@@ -39,18 +36,32 @@
         "audios"
       ]
     },
-    "features": {
-      "type": "component",
-      "component": "global.feature",
-      "repeatable": true
-    },
-    "keywords": {
-      "type": "component",
-      "component": "shared.keyword",
-      "repeatable": true
-    },
     "projectUrl": {
       "type": "string"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "problem": {
+      "type": "text"
+    },
+    "solution": {
+      "type": "text"
+    },
+    "tech": {
+      "type": "component",
+      "component": "shared.perks",
+      "repeatable": true
+    },
+    "results": {
+      "type": "component",
+      "component": "shared.perks",
+      "repeatable": true
+    },
+    "features": {
+      "type": "component",
+      "component": "shared.features",
+      "repeatable": true
     }
   }
 }

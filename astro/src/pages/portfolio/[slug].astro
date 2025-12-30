@@ -62,24 +62,17 @@ try {
         image: {
           fields: ['url', 'alternativeText'],
         },
-        features: {
-          populate: {
-            image: {
-              fields: ['url', 'alternativeText'],
-            },
-          },
-        },
-        keywords: {
-          populate: {
-            values: true,
-          },
-        },
+        tech: true,
+        features: true,
+        results: true,
       },
     },
     false
   );
 
   portfolio = data?.data && data.data.length > 0 ? data.data[0] : null;
+  
+  console.log('📦 Portfolio data fetched:', portfolio?.title || 'Not found');
 } catch (error) {
   console.error('❌ Error fetching portfolio:', error);
 }
@@ -93,54 +86,20 @@ const transformedPortfolio = {
   ...portfolio,
   title: portfolio.title,
   projectcategory: portfolio.projectcategory,
-  content:
-    typeof portfolio.content === 'string'
-      ? portfolio.content
-      : Array.isArray(portfolio.content)
-        ? portfolio.content
-            .map((block: any) => block.children?.[0]?.text || '')
-            .join('')
-        : '',
-  client:
-    portfolio.keywords?.find((k: any) => k.title === 'client')?.values?.[0]
-      ?.value || '',
-  strategy:
-    portfolio.keywords
-      ?.find((k: any) => k.title === 'strategy')
-      ?.values?.map((v: any) => v.value)
-      .join('<br/>') || '',
-  technology:
-    portfolio.keywords
-      ?.find((k: any) => k.title === 'technology')
-      ?.values?.map((v: any) => v.value)
-      .join('<br/>') || '',
   featuredImage: {
     node: {
       sourceUrl: strapiImage(portfolio.image?.url),
     },
   },
   link: portfolio.projectUrl || '',
-  infoItems: {
-    nodes:
-      portfolio.features?.map((feature: any, index: number) => ({
-        id: feature.id,
-        title: feature.title,
-        content:
-          typeof feature.content === 'string'
-            ? feature.content
-            : Array.isArray(feature.content)
-              ? feature.content
-                  .map((block: any) => block.children?.[0]?.text || '')
-                  .join('')
-              : '',
-        featuredImage: {
-          node: {
-            sourceUrl: strapiImage(feature.image?.url),
-          },
-        },
-      })) || [],
-  },
+  intro: portfolio.intro || '',
+  solution: portfolio.solution || '',
+  problem: portfolio.problem || '',
+  tech: portfolio.tech || [],
+  results: portfolio.results || [],
+  features: portfolio.features || {},
 };
+console.log("transformedPortfolio",transformedPortfolio)
 
 // Generate metadata
 const metadata = generateMetadataObject({
@@ -150,34 +109,6 @@ const metadata = generateMetadataObject({
 });
 ---
 
-<style>
-  .breadcrumb-link:hover {
-    color: rgb(249, 0, 77) !important;
-  }
-
-  @media (min-width: 768px) {
-    .portfolio-title {
-      font-size: 3.75rem !important;
-      width: 60% !important;
-    }
-    .portfolio-layout {
-      flex-direction: row !important;
-    }
-    .portfolio-half {
-      width: 50% !important;
-    }
-    .portfolio-card {
-      flex-direction: var(--flex-dir) !important;
-      padding: 1rem !important;
-    }
-    .portfolio-card-half {
-      width: 50% !important;
-    }
-    .portfolio-card-content {
-      margin-top: 0 !important;
-    }
-  }
-</style>
 
 <BaseLayout
   title={metadata.title}
@@ -190,106 +121,150 @@ const metadata = generateMetadataObject({
   twitterDescription={metadata.twitterDescription}
   twitterImage={metadata.twitterImage}
 >
-  <div style="position: relative; overflow: hidden; width: 100%; margin-top: 160px; margin-bottom: 160px;">
-  <div style="max-width: 1480px; margin-left: auto; margin-right: auto; padding: 0.75rem;">
-    <p style="font-size: 1.125rem; font-weight: 700; margin-bottom: 20px; color: #71717a;">
-      {transformedPortfolio.projectcategory}
-    </p>
-    <h1 class="portfolio-title" style="font-size: 2.25rem; font-weight: 700; color: rgb(224, 231, 255);">
-      {transformedPortfolio.title}
-    </h1>
-    <p style="display: inline-flex; align-items: center; color: #71717a; font-weight: 700; margin-top: 4rem; margin-bottom: 4rem;">
-      <a href="/" class="breadcrumb-link" style="color: #71717a; text-decoration: none;">Home</a>
-      <Icon icon="mingcute:right-line" className="text-xl text-zinc-500" client:load />
-      <a href="/portfolio" class="breadcrumb-link" style="color: #71717a; text-decoration: none;">Portfolio</a>
-      <Icon icon="mingcute:right-line" className="text-xl text-zinc-500" client:load />
-      {transformedPortfolio.title}
-    </p>
-    <div class="portfolio-layout" style="display: flex; flex-direction: column;">
-      <div class="portfolio-half" style="width: 100%;">
-        <div style="color: white;" set:html={transformedPortfolio.content} />
-      </div>
-      <div class="portfolio-half" style="width: 100%; display: flex; align-items: center; justify-content: center;">
-        <div style="display: flex; margin-top: 1.5rem; gap: 1rem;">
-          <!-- Client -->
-          {transformedPortfolio.client && (
-            <div>
-              <div style="width: 100%; border-bottom: 2px solid white; margin-bottom: 1rem;"></div>
-              <h3 style="font-weight: 700; font-size: 1.125rem; margin-bottom: 0.5rem;">Client</h3>
-              <div
-                style="color: #a3a3a3; margin-bottom: 1rem; font-size: 1.125rem; font-weight: 600;"
-                set:html={transformedPortfolio.client}
-              />
-            </div>
-          )}
-          <!-- Strategy -->
-          {transformedPortfolio.strategy && (
-            <div>
-              <div style="width: 100%; border-bottom: 2px solid white; margin-bottom: 1rem;"></div>
-              <h3 style="font-weight: 700; font-size: 1.125rem; margin-bottom: 0.5rem;">Strategy</h3>
-              <div
-                style="color: #a3a3a3; margin-bottom: 1rem; font-size: 1.125rem; font-weight: 600;"
-                set:html={transformedPortfolio.strategy}
-              />
-            </div>
-          )}
-          <!-- Technology -->
-          {transformedPortfolio.technology && (
-            <div>
-              <div style="width: 100%; border-bottom: 2px solid white; margin-bottom: 1rem;"></div>
-              <h3 style="font-weight: 700; font-size: 1.125rem; margin-bottom: 0.5rem;">Technology</h3>
-              <div
-                style="color: #a3a3a3; margin-bottom: 1rem; font-size: 1.125rem; font-weight: 600;"
-                set:html={transformedPortfolio.technology}
-              />
-            </div>
-          )}
-        </div>
-      </div>
-    </div>
-    <!-- Project Link -->
-    <div class="flex md:justify-center cursor-pointer mt-2">
-      <p
-        id="project-link"
-        class="flex items-center text-white hover:text-customRed"
-        data-link={transformedPortfolio.link}
-      >
-        Open Project
-        <Icon icon="ep:right" className="pl-2 text-3xl" client:load />
+  <main class="relative overflow-hidden w-full mt-40 mb-40">
+    <div class="max-w-7xl mx-auto px-4">
+
+      <!-- CATEGORY -->
+      <p class="text-lg font-bold text-muted mb-4">
+        {transformedPortfolio.projectcategory}
       </p>
-    </div>
-    
-    <!-- Info Cards -->
-    {transformedPortfolio.infoItems?.nodes?.map((infoItem: any, index: number) => {
-      const flexDir = index % 2 === 0 ? 'row' : 'row-reverse';
-      return (
-        <div
-          class="portfolio-card"
-          style={`display: flex; flex-direction: column; border: 4px solid #27272a; border-radius: 0.5rem; margin: 1rem; padding: 0.5rem; justify-content: center; gap: 1rem; --flex-dir: ${flexDir};`}
+
+      <!-- TITLE -->
+      <h1 class="text-4xl md:text-6xl font-bold text-customText">
+        {transformedPortfolio.title}
+      </h1>
+
+      <!-- INTRO -->
+      {transformedPortfolio.intro && (
+        <p class="text-muted text-lg mt-6 max-w-3xl">
+          {transformedPortfolio.intro}
+        </p>
+      )}
+
+      <!-- BREADCRUMB -->
+      <nav class="flex items-center gap-2 text-muted font-semibold mt-10">
+        <a href="/" class="hover:text-primary transition-colors">Home</a>
+        <Icon icon="mingcute:right-line" className="text-xl" client:load />
+        <a href="/portfolio" class="hover:text-primary transition-colors">Portfolio</a>
+        <Icon icon="mingcute:right-line" className="text-xl" client:load />
+        <span>{transformedPortfolio.title}</span>
+      </nav>
+
+      <!-- PROJECT LINK -->
+     
+
+      <!-- FEATURE IMAGE -->
+      {transformedPortfolio.featuredImage?.node?.sourceUrl && (
+        <section class="mt-20">
+          <img
+            src={transformedPortfolio.featuredImage.node.sourceUrl}
+            alt={transformedPortfolio.title}
+            width="1200"
+            height="600"
+            loading="lazy"
+            class="rounded-xl border border-zinc-800"
+          />
+        </section>
+      )}
+
+       {transformedPortfolio.link && (
+        <div class="text-center w-full">
+        <a
+          href={transformedPortfolio.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center mt-10 text-white hover:text-primary transition-colors"
         >
-          <div class="portfolio-card-half" style="width: 100%;">
-            <img
-              src={infoItem.featuredImage.node.sourceUrl}
-              alt={infoItem.title}
-              width="300"
-              height="400"
-              style="width: 100%; height: auto; object-fit: cover;"
-              loading="lazy"
-            />
-          </div>
-          <div class="portfolio-card-half portfolio-card-content" style="display: flex; flex-direction: column; justify-content: center; width: 100%; margin-top: 1rem;">
-            <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem;">{infoItem.title}</h2>
-            <div
-              style="font-size: 1.25rem; color: #4b5563;"
-              set:html={infoItem.content}
-            />
-          </div>
+          Open Project
+          <Icon icon="ep:right" className="pl-2 text-3xl" client:load />
+        </a>
         </div>
-      );
-    })}
-  </div>
-  </div>
+
+      )}
+
+      <!-- PROBLEM -->
+      {transformedPortfolio.problem && (
+        <section class="mt-24 max-w-4xl">
+          <h2 class="text-3xl font-bold text-customText mb-4">
+            Problem
+          </h2>
+          <p class="text-muted text-lg">
+            {transformedPortfolio.problem}
+          </p>
+        </section>
+      )}
+
+      <!-- SOLUTION -->
+      {transformedPortfolio.solution && (
+        <section class="mt-16 max-w-4xl">
+          <h2 class="text-3xl font-bold text-customText mb-4">
+            Solution & Approach
+          </h2>
+          <p class="text-muted text-lg">
+            {transformedPortfolio.solution}
+          </p>
+        </section>
+      )}
+
+      <!-- TECHNOLOGY STACK -->
+      {transformedPortfolio.tech?.length > 0 && (
+        <section class="mt-20">
+          <h2 class="text-3xl font-bold text-customText mb-6">
+            Technology Stack
+          </h2>
+          <ul class="flex flex-wrap gap-3">
+            {transformedPortfolio.tech.map((item: any) => (
+              <li
+                key={item.id}
+                class="border border-zinc-700 px-4 py-2 rounded-lg text-muted"
+              >
+                {item.text}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <!-- FEATURES (TEXT-HEAVY, ONE IMAGE USED ABOVE) -->
+      {transformedPortfolio.features?.length > 0 && (
+        <section class="mt-24 max-w-4xl">
+          <h2 class="text-3xl font-bold text-customText mb-10">
+            Key Features
+          </h2>
+
+          <div class="space-y-8">
+            {transformedPortfolio.features.map((feature: any) => (
+              <div key={feature.id}>
+                <h3 class="text-xl font-semibold text-customText mb-2">
+                  {feature.title}
+                </h3>
+                <p class="text-muted">
+                  {feature.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <!-- RESULTS -->
+      {transformedPortfolio.results?.length > 0 && (
+        <section class="mt-24 max-w-4xl">
+          <h2 class="text-3xl font-bold text-customText mb-6">
+            Results & Impact
+          </h2>
+          <ul class="list-disc list-inside text-muted space-y-2">
+            {transformedPortfolio.results.map((item: any) => (
+              <li key={item.id}>{item.text}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+    </div>
+  </main>
 </BaseLayout>
+
 
 <script>
   const projectLink = document.getElementById('project-link');

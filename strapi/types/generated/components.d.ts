@@ -651,6 +651,17 @@ export interface SharedFeatureCard extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedFeatures extends Struct.ComponentSchema {
+  collectionName: 'components_shared_features';
+  info: {
+    displayName: 'features';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    title: Schema.Attribute.String;
+  };
+}
+
 export interface SharedForm extends Struct.ComponentSchema {
   collectionName: 'components_shared_forms';
   info: {
@@ -938,6 +949,7 @@ declare module '@strapi/strapi' {
       'shared.button': SharedButton;
       'shared.ctaa': SharedCtaa;
       'shared.feature-card': SharedFeatureCard;
+      'shared.features': SharedFeatures;
       'shared.form': SharedForm;
       'shared.how-steps': SharedHowSteps;
       'shared.keys': SharedKeys;
