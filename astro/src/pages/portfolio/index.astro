@@ -63,17 +63,16 @@ const formatArchitecture = (arch: string): string => {
   twitterImage={metadata.twitterImage}
 >
   <div class="bg-customBg py-14">
-    <div class="max-w-[1600px] mx-auto px-5 sm:px-10 md:px-[60px]">
-      <div class="mb-12 sm:mb-[30px]">
-        <p class="text-customRed uppercase text-sm font-light text-center mb-4">
+    <div class="flex items-center justify-center pt-40 pb-10 md:py-40 bg-customBg">
+    <div class="container mx-auto pb-10">
+      <div>
+        <p class="text-customRed uppercase text-sm font-light text-center">
           Visit my portfolio and keep your feedback
         </p>
-        <h1 class="text-customRed text-2xl md:text-3xl font-bold mb-6 md:mb-8 leading-tight text-center">
-          My Portfolio
-        </h1>
+        <h1 class="text-5xl font-bold text-center my-5">My Portfolio</h1>
       </div>
       
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-16 px-3 md:px-4 lg:px-0">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-16 px-3 md:px-4 lg:px-0 mt-12">
         {portfolios.map((item: any) => (
           <div key={item.id} class="mb-6">
             <div 
