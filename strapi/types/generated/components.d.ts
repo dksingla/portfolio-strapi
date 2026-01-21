@@ -146,6 +146,7 @@ export interface DynamicZoneCta extends Struct.ComponentSchema {
     icon: 'cursor';
   };
   attributes: {
+    buttonText: Schema.Attribute.String;
     description: Schema.Attribute.Text;
     heading: Schema.Attribute.String;
   };
@@ -214,6 +215,7 @@ export interface DynamicZoneHero extends Struct.ComponentSchema {
   };
   attributes: {
     bio: Schema.Attribute.String;
+    buttonText: Schema.Attribute.String;
     cta: Schema.Attribute.Component<'shared.ctaa', true>;
     heading: Schema.Attribute.String;
     intro: Schema.Attribute.String;
@@ -834,6 +836,8 @@ export interface SharedSeo extends Struct.ComponentSchema {
     metaRobots: Schema.Attribute.String;
     metaTitle: Schema.Attribute.Text & Schema.Attribute.Required;
     metaViewport: Schema.Attribute.String;
+    ogDescription: Schema.Attribute.Text;
+    ogTitle: Schema.Attribute.String;
     structuredData: Schema.Attribute.JSON;
   };
 }

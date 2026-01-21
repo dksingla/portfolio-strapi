@@ -818,6 +818,8 @@ export interface ApiPortfolioPagePortfolioPage
     draftAndPublish: true;
   };
   attributes: {
+    architecture: Schema.Attribute.String;
+    context: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -831,7 +833,6 @@ export interface ApiPortfolioPagePortfolioPage
     > &
       Schema.Attribute.Private;
     problem: Schema.Attribute.Text;
-    projectcategory: Schema.Attribute.String;
     projectUrl: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
     results: Schema.Attribute.Component<'shared.perks', true>;

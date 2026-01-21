@@ -41,6 +41,12 @@
     },
     "canonicalURL": {
       "type": "string"
+    },
+    "ogTitle": {
+      "type": "string"
+    },
+    "ogDescription": {
+      "type": "text"
     }
   }
 }

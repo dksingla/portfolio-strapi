@@ -12,6 +12,9 @@
     },
     "description": {
       "type": "text"
+    },
+    "buttonText": {
+      "type": "string"
     }
   }
 }

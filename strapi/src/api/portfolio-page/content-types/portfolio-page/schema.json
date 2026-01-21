@@ -23,9 +23,6 @@
     "title": {
       "type": "string"
     },
-    "projectcategory": {
-      "type": "string"
-    },
     "image": {
       "type": "media",
       "multiple": false,
@@ -62,6 +59,12 @@
       "type": "component",
       "component": "shared.features",
       "repeatable": true
+    },
+    "context": {
+      "type": "string"
+    },
+    "architecture": {
+      "type": "string"
     }
   }
 }
