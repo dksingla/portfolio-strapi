@@ -682,6 +682,7 @@ export interface SharedHowSteps extends Struct.ComponentSchema {
   attributes: {
     description: Schema.Attribute.Text;
     name: Schema.Attribute.String;
+    subHeading: Schema.Attribute.String;
   };
 }
 

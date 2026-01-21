@@ -3,6 +3,7 @@ interface Step {
   id: number;
   name: string;
   description: string;
+  subHeading: string;
 }
 
 interface Props {
@@ -45,6 +46,10 @@ const {
           <h3 class="text-xl sm:text-2xl font-bold text-white mb-3 sm:mb-4">
             {step.name}
           </h3>
+          <p class="text-sm sm:text-base text-light-gray font-bold leading-relaxed">
+            {step.subHeading}
+          </p>
+
           <p class="text-sm sm:text-base text-light-gray leading-relaxed">
             {step.description}
           </p>

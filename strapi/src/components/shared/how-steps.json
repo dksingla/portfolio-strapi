@@ -10,6 +10,9 @@
     },
     "description": {
       "type": "text"
+    },
+    "subHeading": {
+      "type": "string"
     }
   },
   "config": {}
