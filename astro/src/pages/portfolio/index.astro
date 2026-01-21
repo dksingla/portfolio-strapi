@@ -1,5 +1,4 @@
 ---
-import { Icon } from '@iconify/react';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { fetchContentType } from '@/lib/strapi';
 import { generateMetadataObject } from '@/lib/metadata';
@@ -31,7 +30,7 @@ try {
   const portfoliosData = await fetchContentType(
     'portfolio-pages',
     {
-      fields: ['title', 'slug', 'projectcategory'],
+      fields: ['title', 'slug', 'context', 'architecture'],
       populate: {
         image: {
           fields: ['url', 'alternativeText'],
@@ -44,6 +43,12 @@ try {
 } catch (error) {
   console.error('Failed to fetch portfolios:', error);
 }
+
+// Format architecture with · separators if it contains commas
+const formatArchitecture = (arch: string): string => {
+  if (!arch) return '';
+  return arch.split(',').map(s => s.trim()).join(' · ');
+};
 ---
 
 <BaseLayout
@@ -57,43 +62,54 @@ try {
   twitterDescription={metadata.twitterDescription}
   twitterImage={metadata.twitterImage}
 >
-  <div class="flex items-center justify-center pt-40 pb-10 md:py-40 bg-customBg">
-    <div class="container mx-auto pb-10">
-      <div>
-        <p class="text-customRed uppercase text-sm font-light text-center">
+  <div class="bg-customBg py-14">
+    <div class="max-w-[1600px] mx-auto px-5 sm:px-10 md:px-[60px]">
+      <div class="mb-12 sm:mb-[30px]">
+        <p class="text-customRed uppercase text-sm font-light text-center mb-4">
           Visit my portfolio and keep your feedback
         </p>
-        <h1 class="text-5xl font-bold text-center my-5">My Portfolio</h1>
+        <h1 class="text-customRed text-2xl md:text-3xl font-bold mb-6 md:mb-8 leading-tight text-center">
+          My Portfolio
+        </h1>
       </div>
-      <div class="container mx-auto md:px-4 px-3 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 lg:gap-16">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-16 px-3 md:px-4 lg:px-0">
         {portfolios.map((item: any) => (
           <div key={item.id} class="mb-6">
-            <a href={`/portfolio/${item.slug}`}>
-              <div class="h-96 p-4 rounded-2xl transition-all duration-300 shadow-md shadow-neutral-700 ease-in-out hover:bg-stone-800">
-                <div class="overflow-hidden rounded-lg h-2/3">
-                  <img
-                    src={strapiImage(item.image?.url)}
-                    alt={item.title}
-                    class="object-cover w-full h-full transform transition-transform duration-300 ease-in-out hover:scale-150"
-                    height="400"
-                    width="400"
-                  />
-                </div>
-                <div class="flex justify-between items-center my-4">
-                  <h3 class="text-customRed text-xs font-normal">{item.projectcategory}</h3>
-                </div>
-                <h2 class="text-xl font-bold mb-4 hover:text-customRed cursor-pointer group flex items-center">
-                  {item.title}
-                  <span class="icon-arrow-right ml-2">
-                    <Icon
-                      icon="humbleicons:arrow-right-up"
-                      className="text-customRed text-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-400 ease-in-out"
-                      client:load
-                    />
-                  </span>
-                </h2>
+            <div 
+              class="group bg-bg-overlay rounded-2xl overflow-hidden transition-all duration-300 shadow-[0_4px_6px_rgba(0,0,0,0.3)] hover:bg-hover-bg hover:-translate-y-1.5 flex flex-col h-120"
+            >
+              <div class="overflow-hidden w-full h-[180px] sm:h-[200px] md:h-[280px]">
+                <img
+                  src={strapiImage(item.image?.url)}
+                  alt={item.title}
+                  class="object-cover w-full h-full transition-transform duration-300 group-hover:scale-110 opacity-90"
+                  height="400"
+                  width="400"
+                />
               </div>
-            </a>
+              
+              <div class="p-4 sm:p-6 flex-1 flex flex-col">
+                <h3 class="text-lg sm:text-xl font-bold mb-3 leading-snug text-customText transition-colors duration-300">
+                  {item.title}
+                </h3>
+                
+                <p class="text-sm sm:text-base text-customText mb-3 leading-relaxed">
+                  {item.context || 'Critical financial services platform built with security and scale'}
+                </p>
+                
+                <p class="text-xs sm:text-sm text-customText/60 mb-4 leading-relaxed">
+                  {formatArchitecture(item.architecture || 'System architecture, complex business logic, data security')}
+                </p>
+                
+                <a 
+                  href={`/portfolio/${item.slug}`}
+                  class="inline-flex items-center text-customRed hover:text-customRed/80 font-medium text-sm sm:text-base transition-colors duration-300 mt-auto group/link"
+                >
+                  <span>→ View case study</span>
+                </a>
+              </div>
+            </div>
           </div>
         ))}
       </div>
