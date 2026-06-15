@@ -1,0 +1,60 @@
+# Architecture
+
+## Overview
+
+`portfolio-strapi` is a two-app repository:
+
+- `strapi/` provides the CMS, content schemas, REST API, contact form persistence, and media/content management.
+- `astro/` provides the public website, fetching Strapi content and rendering pages with Astro, React islands, Tailwind, and dynamic-zone components.
+
+The current default branch is `main`.
+
+## Runtime Flow
+
+1. Editors manage site content in Strapi.
+2. Strapi exposes content through generated REST endpoints and custom middleware.
+3. Astro fetches content through `astro/src/lib/strapi.ts`.
+4. Route pages render dynamic-zone blocks using Astro components.
+5. Contact forms submit through an Astro API route and are forwarded/persisted through backend services.
+
+## Astro Frontend
+
+Important files:
+
+- `astro/src/pages/index.astro` - homepage.
+- `astro/src/pages/[slug].astro` - generic CMS-backed pages.
+- `astro/src/pages/blog/index.astro` and `astro/src/pages/blog/[slug].astro` - blog listing and detail pages.
+- `astro/src/pages/portfolio/index.astro` and `astro/src/pages/portfolio/[slug].astro` - portfolio listing and detail pages.
+- `astro/src/pages/api/recaptchaSubmit.ts` - contact/recaptcha API route.
+- `astro/src/layouts/BaseLayout.astro` - base HTML layout.
+- `astro/src/lib/strapi.ts` - Strapi API helper.
+- `astro/src/lib/metadata.ts` - metadata helpers.
+- `astro/src/lib/richTextToHtml.ts` - rich text rendering.
+- `astro/src/lib/strapiImage.ts` - Strapi media URL handling.
+
+Dynamic-zone rendering lives under `astro/src/components/dynamic-zone/`, with `DynamicZoneManager.astro` coordinating component selection.
+
+## Strapi Backend
+
+Important files:
+
+- `strapi/src/api/*/content-types/*/schema.json` - content type schemas.
+- `strapi/src/components/**` - reusable Strapi component schemas.
+- `strapi/src/middlewares/deepPopulate.ts` - custom population middleware for richer API responses.
+- `strapi/src/api/contact-form/content-types/contact-form/lifecycles.ts` - contact form lifecycle behavior.
+- `strapi/src/index.ts` - Strapi bootstrap entry.
+
+Key content areas include pages, articles, categories, portfolios, portfolio pages, products, product pages, testimonials, FAQs, redirections, logo/global records, and contact form submissions.
+
+## Data Coupling
+
+Astro route rendering is tightly coupled to Strapi schema names and dynamic-zone component shapes. When changing Strapi schemas:
+
+- update matching Astro dynamic-zone components,
+- update page data fetch/population logic,
+- verify affected routes,
+- update docs when content workflows or rendering behavior changes.
+
+## Known Legacy Naming
+
+The repository started from the Strapi LaunchPad example. Some root scripts and README language historically referenced Next.js. The current frontend is Astro.

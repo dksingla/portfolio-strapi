@@ -1,111 +1,102 @@
-# LaunchPad - Official Strapi Demo
+# Portfolio Strapi
 
-![LaunchPad](./LaunchPad.jpg)
+Content-managed portfolio site for Deepak's public website.
 
-Welcome aboard **LaunchPad**, the official Strapi demo application, where we launch your content into the stratosphere at the speed of _"we-can't-even-measure-it!"_.
-This repository contains the following:
+This repository contains two apps:
 
-- A Strapi project with content-types and data already onboard
-- A Next.js client that's primed and ready to fetch the content from Strapi faster than you can say "blast off! "
+- `strapi/` - Strapi 5 CMS, content types, dynamic-zone schemas, contact form API, and seed/export data.
+- `astro/` - Astro frontend that renders public pages, blog posts, portfolio pages, dynamic-zone sections, and contact forms from Strapi content.
 
-## 🌌 Get started
+## Repository Layout
 
-Strap yourself in! You can get started with this project on your local machine by following the instructions below, or you can [request a private instance on our website](https://strapi.io/demo)
-
-## 1. Clone Launchpad
-
-To infinity and beyond! 🚀 Clone the repo with this command:
-
-```
-git clone https://github.com/strapi/launchpad.git
+```text
+.
+├── astro/                  # Astro frontend
+├── strapi/                 # Strapi CMS
+├── scripts/copy-env.mts    # helper used by setup scripts
+├── package.json            # workspace-level setup/dev helpers
+└── docs/                   # project docs and context
 ```
 
-- Navigate to your project folder by running `cd launchpad`.
+## Local Setup
 
-## 2. Set up environment variables
+Install from the repository root:
 
-Before you take off, set up the required environment variables for both Strapi and Next.js.
-
-To create the Strapi .env file, copy the content of the `./strapi/.env.example` file into a new file named `./strapi/.env`, then modify the values to match your setup:
-
-```sh
-cp ./strapi/.env.example ./strapi/.env
+```bash
+yarn install
 ```
 
-Then do the same for the Next.js .env file, and modify it too:
+Prepare environment files:
 
-```sh
-cp ./next/.env.example ./next/.env
+```bash
+yarn setup:strapi
+yarn setup:next
 ```
 
-## 3. Start Strapi
+Note: `setup:next` is a legacy script name. It currently targets `astro/`.
 
-Take a deep breath. It's time to power up the Strapi engines. Navigate to your ./my-projects/launchpad/strapi folder by running:
+Start both apps from the root:
 
-Navigate to your `./my-projects/launchpad/strapi` folder by running `cd strapi` from your command line.
-
-- Run the following command in your `./launchpad/strapi` folder:
-
-```
-yarn && yarn seed && yarn develop
+```bash
+yarn dev
 ```
 
-This will install dependencies, sprinkle in some data magic, and run the server. (You can run these commands separately, but why not be efficient?)
+Or run them separately:
 
-## 4. Start Next.js
-
-We're almost ready for lift-off! Next.js is your sleek, futuristic interface for getting all that glorious content out into the world. 🚀
-
-Open a new terminal tab or window to leave Strapi running, and navigate to your `./my-projects/launchpad/next` folder by running `cd next`.
-
-- Run the following command in your `./launchpad/next` folder
-
-```
-yarn && yarn build && yarn start
+```bash
+cd strapi
+npm run develop
 ```
 
-This installs dependencies, builds your project, and starts your server. You’re now a spacefaring content master!
+```bash
+cd astro
+npm run dev
+```
 
-## Features Overview ✨
+Default local services:
 
-### User
+- Strapi: `http://localhost:1337`
+- Astro: `http://localhost:4321`
 
-<br />
+## Useful Commands
 
-**An intuitive, minimal editor** The editor allows you to pull in dynamic blocks of content. It’s 100% open-source, and it’s fully extensible.<br />
-**Media Library** Upload images, video or any files and crop and optimize their sizes, without quality loss.<br />
-**Flexible content management** Build any type of category, section, format or flow to adapt to your needs. <br />
-**Sort and Filter** Built-in sorting and filtering: you can manage thousands of entries without effort.<br />
-**User-friendly interface** The most user-friendly open-source interface on the market.<br />
-**SEO optimized** Easily manage your SEO metadata with a repeatable field and use our Media Library to add captions, notes, and custom filenames to optimize the SEO of media assets.<br /><br />
+Root:
 
-### Global
+```bash
+yarn dev
+yarn seed
+yarn export
+yarn check:format
+yarn fix:format
+```
 
-<br />
+Astro:
 
-[Customizable API](https://strapi.io/features/customizable-api): Automatically build out the schema, models, controllers for your API from the editor. Get REST or GraphQL API out of the box without writing a single line of code.<br />
-[Media Library](https://strapi.io/features/media-library): The media library allows you to store your images, videos and files in your Strapi admin panel with many ways to visualize and manage them.<br />
-[Role-Based Access Control (RBAC)](https://strapi.io/features/custom-roles-and-permissions): Role-Based Access Control is a feature available in the Administration Panel settings that let your team members have access rights only to the information they need.<br />
-[Internationalization (i18n)](https://strapi.io/features/internationalization): Internationalization (i18n) lets you create many content versions, also called locales, in different languages and for different countries.<br />
-[Audit Logs](https://strapi.io/blog/reasons-and-best-practices-for-using-audit-logs-in-your-application)The Audit Logs section provides a searchable and filterable display of all activities performed by users of the Strapi application<br />
-[Data transfer](https://strapi.io/blog/importing-exporting-and-transferring-data-with-the-strapi-cli) Streams your data from one Strapi instance to another Strapi instance.<br />
-[Review Worfklows](https://docs.strapi.io/user-docs/settings/review-workflows) Create and manage any desired review stages for your content, enabling your team to collaborate in the content creation flow from draft to publication. <br />
+```bash
+cd astro
+npm run dev
+npm run build
+npm run preview
+```
 
-## Resources
+Strapi:
 
-[Docs](https://docs.strapi.io) • [Demo](https://strapi.io/demo) • [Forum](https://forum.strapi.io/) • [Discord](https://discord.strapi.io) • [Youtube](https://www.youtube.com/c/Strapi/featured) • [Strapi Design System](https://design-system.strapi.io/) • [Marketplace](https://market.strapi.io/) • [Cloud Free Trial](https://cloud.strapi.io)
+```bash
+cd strapi
+npm run develop
+npm run build
+npm run start
+npm run seed
+```
 
-## Todo
+## Documentation
 
-- [ ] Implement the official Strapi SEO plugin
-- [ ] Implement the community Strapi preview plugin
-- [ ] Create localized content for the pricing plans and products
-- [ ] Populate creator fields when it'll work on Strapi 5 (article authors information are missing)
+- `docs/architecture.md` - app structure and data flow.
+- `docs/runbook.md` - local development, verification, and deployment notes.
+- `docs/project-context/index.md` - compact project context for agent/project-channel use.
+- `docs/project-context/refresh-state.json` - last indexed branch and commit metadata.
 
-## Customization
+## Notes
 
-- The Strapi application contains a custom population middleware in order to populate more data than what it is set by default. You can find it in the `./strapi/src/middlewares/deepPopulate.ts` file.
-
-- The Strapi application contains a postinstall script that will regenerate an uuid for the project in order to get some anonymous usage information concerning this demo. You can disable it by removing the uuid inside the `./strapi/packages.json` file.
-
-- The Strapi application contains a patch for the @strapi/admin package. It is only necessary for the hosted demos since we automatically create the Super Admin users for them when they request this demo on our website.
+- The root `package.json` still contains a few legacy `next` naming references from the original LaunchPad template. The active frontend directory is `astro/`.
+- Keep Strapi schema changes and Astro rendering changes documented together; many frontend routes depend directly on Strapi content types and dynamic-zone components.
