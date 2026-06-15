@@ -1,0 +1,100 @@
+# Runbook
+
+## Prerequisites
+
+- Node.js compatible with the apps.
+- Yarn 4 for root workspace commands.
+- npm available for `astro/` and `strapi/` package scripts.
+- Environment files for `astro/` and `strapi/`.
+
+## Initial Setup
+
+From the repository root:
+
+```bash
+yarn install
+yarn setup:strapi
+yarn setup:next
+```
+
+`setup:next` is a legacy script name that currently prepares the Astro app.
+
+## Run Locally
+
+Run both Strapi and Astro:
+
+```bash
+yarn dev
+```
+
+Run Strapi only:
+
+```bash
+cd strapi
+npm run develop
+```
+
+Run Astro only:
+
+```bash
+cd astro
+npm run dev
+```
+
+## Seed and Export Strapi Data
+
+```bash
+yarn seed
+yarn export
+```
+
+The seed/export commands use the data export configured under `strapi/`.
+
+## Build Checks
+
+Astro:
+
+```bash
+cd astro
+npm run build
+```
+
+Strapi:
+
+```bash
+cd strapi
+npm run build
+```
+
+Formatting:
+
+```bash
+yarn check:format
+```
+
+## Common Verification
+
+After Strapi schema or content changes:
+
+1. Start Strapi.
+2. Start Astro.
+3. Verify homepage, generic pages, blog listing/detail, portfolio listing/detail, and contact form routes.
+4. Check browser console and server logs for missing fields or population issues.
+
+After Astro rendering changes:
+
+1. Run `npm run build` in `astro/`.
+2. Verify pages that use the changed dynamic-zone component.
+3. Confirm metadata and image URLs still render correctly.
+
+## Docs Refresh Rule
+
+Update docs and `docs/project-context/` when changes affect:
+
+- setup commands,
+- Strapi content types/components,
+- Astro route structure,
+- dynamic-zone rendering,
+- contact form flow,
+- deployment/build process,
+- SEO or metadata behavior.
