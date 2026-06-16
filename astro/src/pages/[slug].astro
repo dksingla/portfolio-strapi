@@ -24,8 +24,6 @@ export async function getStaticPaths() {
       pagesArray = [response];
     }
 
-    console.log(`✅ Generated ${pagesArray.length} static pages`);
-
     // Filter out pages without slugs and exclude 'homepage' (handled by index.astro)
     const paths = pagesArray
       .filter((page: any) => page?.slug && page.slug !== 'homepage')
@@ -36,8 +34,6 @@ export async function getStaticPaths() {
         };
       });
 
-    console.log('📄 Generated pages:', paths.map(p => p.params.slug).join(', '));
-    
     return paths;
   } catch (error) {
     console.error('❌ Error generating static paths for pages:', error);

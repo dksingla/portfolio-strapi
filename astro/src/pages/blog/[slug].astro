@@ -5,6 +5,7 @@ import DynamicZoneManager from '@/components/dynamic-zone/DynamicZoneManager.ast
 import { fetchContentType } from '@/lib/strapi';
 import { generateMetadataObject } from '@/lib/metadata';
 import { strapiImage } from '@/lib/strapiImage';
+import { richTextToHtml } from '@/lib/richTextToHtml';
 
 export const prerender = true
 
@@ -25,16 +26,12 @@ export async function getStaticPaths() {
       articlesArray = [response];
     }
 
-    console.log(`✅ Generated ${articlesArray.length} blog pages`);
-
     const paths = articlesArray
       .filter((article: any) => article?.slug)
       .map((article: any) => ({
         params: { slug: article.slug },
         props: { articleSlug: article.slug },
       }));
-
-    console.log('📝 Blog pages:', paths.map(p => p.params.slug).join(', '));
     
     return paths;
   } catch (error) {
@@ -83,40 +80,7 @@ const metadata = generateMetadataObject({
   metaDescription: article.description || `Read ${article.title}`,
 });
 
-// Helper function to render content
-const renderContentAsHTML = (content: any): string => {
-  if (typeof content === 'string') {
-    return content;
-  }
-  
-  if (Array.isArray(content)) {
-    return content.map((block: any) => {
-      if (block.type === 'paragraph') {
-        const text = block.children?.map((child: any) => {
-          if (child.bold) return `<strong>${child.text}</strong>`;
-          if (child.italic) return `<em>${child.text}</em>`;
-          return child.text;
-        }).join('') || '';
-        return `<p>${text}</p>`;
-      }
-      if (block.type === 'heading') {
-        const text = block.children?.map((child: any) => child.text).join('') || '';
-        return `<h${block.level}>${text}</h${block.level}>`;
-      }
-      if (block.type === 'list') {
-        const listTag = block.format === 'ordered' ? 'ol' : 'ul';
-        const items = block.children?.map((item: any) => {
-          const itemText = item.children?.map((child: any) => child.text).join('') || '';
-          return `<li>${itemText}</li>`;
-        }).join('') || '';
-        return `<${listTag}>${items}</${listTag}>`;
-      }
-      return '';
-    }).join('');
-  }
-  
-  return '';
-};
+const contentHtml = richTextToHtml(article.content);
 ---
 
 <BaseLayout
@@ -181,7 +145,7 @@ const renderContentAsHTML = (content: any): string => {
             </h1>
           </header>
           
-          <div style="margin-top: 2rem; font-size: 0.875rem;  color: #e5e5e5;" set:html={renderContentAsHTML(article.content)} />
+          <div style="margin-top: 2rem; font-size: 0.875rem;  color: #e5e5e5;" set:html={contentHtml} />
           
           <div style="display: flex; gap: 0.5rem; align-items: center; padding-top: 3rem; border-top: 1px solid #262626; margin-top: 3rem;">
             <div style="height: 1.25rem; border-radius: 0.5rem; width: 2px; background-color: #404040;"></div>
