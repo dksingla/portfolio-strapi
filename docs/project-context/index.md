@@ -4,7 +4,7 @@
 
 - GitHub: `dksingla/portfolio-strapi`
 - Default branch: `main`
-- Indexed commit: `f8f76f8c4bc0deb5bf62d2cdb964d6746bcae83e`
+- Indexed commit: `6630538693ba6175f65d48fb664a19bec05c25bc`
 - Purpose: CMS-backed portfolio website using Strapi and Astro.
 
 ## Fast Orientation
