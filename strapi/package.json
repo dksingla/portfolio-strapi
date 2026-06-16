@@ -21,11 +21,11 @@
     "typescript": "^5"
   },
   "dependencies": {
-    "@strapi/plugin-cloud": "5.23.4",
+    "@strapi/plugin-cloud": "5.48.0",
     "@strapi/plugin-seo": "^2.0.4",
-    "@strapi/plugin-users-permissions": "5.23.4",
+    "@strapi/plugin-users-permissions": "5.48.0",
     "@strapi/provider-email-nodemailer": "^5.29.0",
-    "@strapi/strapi": "5.23.4",
+    "@strapi/strapi": "5.48.0",
     "better-sqlite3": "11.7.0",
     "patch-package": "^8.0.0",
     "pg": "^8.16.3",
