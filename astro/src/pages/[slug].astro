@@ -69,7 +69,21 @@ if (!pageData) {
 
 // Generate metadata from SEO data
 const seo = pageData?.seo;
-const metadata = generateMetadataObject(seo);
+const metadataFallbacks: Record<string, Parameters<typeof generateMetadataObject>[1]> = {
+  client: {
+    metaTitle: 'Client Work & Testimonials | Deepak',
+    metaDescription:
+      'See client feedback and collaboration highlights from SaaS, AI, web, mobile, and cloud platform projects delivered by Deepak.',
+    canonicalURL: 'https://deepak.tech/client',
+    ogTitle: 'Client Work & Testimonials | Deepak',
+    ogDescription:
+      'See client feedback and collaboration highlights from SaaS, AI, web, mobile, and cloud platform projects delivered by Deepak.',
+  },
+};
+const metadata = generateMetadataObject(
+  seo,
+  metadataFallbacks[String(slug || pageSlug || '')]
+);
 
 const dynamicZone = pageData?.dynamic_zone;
 ---

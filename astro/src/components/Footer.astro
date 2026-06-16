@@ -8,20 +8,39 @@ interface Props {
 
 const { data } = Astro.props;
 const currentYear = new Date().getFullYear();
+const placeholderFooterPattern = /launchpad|strapi inc|strapijs|strapi\/launchpad/i;
+const isPlaceholderFooter = placeholderFooterPattern.test(
+  [
+    data?.description,
+    data?.copyright,
+    ...(data?.social_media_links || []).map((link: any) => link?.URL),
+  ]
+    .filter(Boolean)
+    .join(' ')
+);
+const footerData = isPlaceholderFooter
+  ? {
+      ...data,
+      description:
+        'SaaS architecture, full-stack development, and AI-enabled platform delivery for startups and product teams.',
+      copyright: 'Deepak Kumar',
+      social_media_links: [],
+    }
+  : data;
+const hasSocialLinks = footerData?.social_media_links?.length > 0;
 ---
 
 <div class="relative mt-40">
   <div class="border-t border-neutral-900 px-8 pt-20 pb-32 relative">
     <div class="max-w-7xl mx-auto text-sm text-neutral-500 flex sm:flex-row flex-col justify-between items-start">
       <div>
-        <div class="max-w-xs">{data?.description}</div>
-        <div class="mt-4">{`Copyright © ${currentYear} ${data?.copyright}`}</div>
+        <div class="max-w-xs">{footerData?.description}</div>
+        <div class="mt-4">{`Copyright © ${currentYear} ${footerData?.copyright}`}</div>
       </div>
-      <div class="grid grid-cols-3 gap-20 items-start mt-10 md:mt-0">
-        <LinkSection links={data?.internal_links} />
-        <LinkSection links={data?.social_media_links} />
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-20 items-start mt-10 md:mt-0">
+        <LinkSection links={footerData?.internal_links} />
+        {hasSocialLinks && <LinkSection links={footerData?.social_media_links} />}
       </div>
     </div>
   </div>
 </div>
-
