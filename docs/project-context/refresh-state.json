@@ -1,8 +1,8 @@
 {
   "repo": "dksingla/portfolio-strapi",
   "defaultBranch": "main",
-  "lastIndexedCommit": "f8f76f8c4bc0deb5bf62d2cdb964d6746bcae83e",
-  "lastIndexedAt": "2026-06-15T17:45:00Z",
-  "source": "manual-docs-context-audit",
-  "notes": "Initial docs/project-context refresh for the portfolio project-channel workflow."
+  "lastIndexedCommit": "129f32eece236f3ffb3cd1ee0437584ee89e48e5",
+  "lastIndexedAt": "2026-06-16T15:04:00Z",
+  "source": "post-merge-docs-refresh",
+  "notes": "Checked merged PR #4 and documented Astro Strapi fetch auth behavior plus SEO metadata flow."
 }

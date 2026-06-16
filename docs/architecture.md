@@ -34,6 +34,10 @@ Important files:
 
 Dynamic-zone rendering lives under `astro/src/components/dynamic-zone/`, with `DynamicZoneManager.astro` coordinating component selection.
 
+`astro/src/lib/strapi.ts` only sends the Strapi bearer token when `STRAPI_API_TOKEN` is configured. Public endpoints can therefore be built without accidentally sending an invalid `Authorization: Bearer undefined` header.
+
+`astro/src/layouts/BaseLayout.astro` owns canonical URLs, Open Graph/Twitter tags, and JSON-LD output. Page templates pass Strapi SEO fields through `astro/src/lib/metadata.ts`, including canonical, robots, keywords, structured data, and viewport fields when present.
+
 ## Strapi Backend
 
 Important files:
