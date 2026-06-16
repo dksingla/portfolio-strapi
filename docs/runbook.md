@@ -93,7 +93,7 @@ After Astro rendering changes:
 
 1. Run `npm run build` in `astro/`.
 2. Verify pages that use the changed dynamic-zone component.
-3. Confirm metadata, canonical URLs, structured data, and image URLs still render correctly.
+3. Confirm metadata, canonical URLs, structured data, sitemap, robots.txt, and image URLs still render correctly.
 
 ## Docs Refresh Rule
 
