@@ -13,12 +13,15 @@
 - Astro app: `astro/`
 - Astro routes: `astro/src/pages/`
 - Dynamic-zone components: `astro/src/components/dynamic-zone/`
+- Sitemap route: `astro/src/pages/sitemap.xml.ts`
+- Robots file: `astro/public/robots.txt`
 - Strapi content types: `strapi/src/api/*/content-types/*/schema.json`
 - Strapi components: `strapi/src/components/`
 - Strapi population middleware: `strapi/src/middlewares/deepPopulate.ts`
 - Contact API route: `astro/src/pages/api/recaptchaSubmit.ts`
 - Public-content builds can omit `STRAPI_API_TOKEN`; `astro/src/lib/strapi.ts` only sends Authorization when the token exists.
 - SEO metadata flows through `astro/src/lib/metadata.ts` into `astro/src/layouts/BaseLayout.astro`, including canonical URLs and Strapi structured data.
+- `sitemap.xml` includes core routes, CMS pages, blog posts, and portfolio case studies.
 
 ## Docs
 

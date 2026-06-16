@@ -1,8 +1,8 @@
 {
   "repo": "dksingla/portfolio-strapi",
   "defaultBranch": "main",
-  "lastIndexedCommit": "129f32eece236f3ffb3cd1ee0437584ee89e48e5",
-  "lastIndexedAt": "2026-06-16T15:04:00Z",
+  "lastIndexedCommit": "4ada9ddd0736a2142ff40d6238d22b77437f25d5",
+  "lastIndexedAt": "2026-06-16T15:26:00Z",
   "source": "post-merge-docs-refresh",
-  "notes": "Checked merged PR #4 and documented Astro Strapi fetch auth behavior plus SEO metadata flow."
+  "notes": "Checked merged PRs #4 and #7; documented Astro Strapi fetch auth behavior, SEO metadata flow, robots.txt, and generated sitemap."
 }

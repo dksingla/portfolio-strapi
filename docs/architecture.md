@@ -25,6 +25,7 @@ Important files:
 - `astro/src/pages/[slug].astro` - generic CMS-backed pages.
 - `astro/src/pages/blog/index.astro` and `astro/src/pages/blog/[slug].astro` - blog listing and detail pages.
 - `astro/src/pages/portfolio/index.astro` and `astro/src/pages/portfolio/[slug].astro` - portfolio listing and detail pages.
+- `astro/src/pages/sitemap.xml.ts` - generated sitemap for static and CMS-backed routes.
 - `astro/src/pages/api/recaptchaSubmit.ts` - contact/recaptcha API route.
 - `astro/src/layouts/BaseLayout.astro` - base HTML layout.
 - `astro/src/lib/strapi.ts` - Strapi API helper.
@@ -37,6 +38,8 @@ Dynamic-zone rendering lives under `astro/src/components/dynamic-zone/`, with `D
 `astro/src/lib/strapi.ts` only sends the Strapi bearer token when `STRAPI_API_TOKEN` is configured. Public endpoints can therefore be built without accidentally sending an invalid `Authorization: Bearer undefined` header.
 
 `astro/src/layouts/BaseLayout.astro` owns canonical URLs, Open Graph/Twitter tags, and JSON-LD output. Page templates pass Strapi SEO fields through `astro/src/lib/metadata.ts`, including canonical, robots, keywords, structured data, and viewport fields when present.
+
+`astro/public/robots.txt` allows indexing and points crawlers to `/sitemap.xml`. The sitemap route includes core pages plus CMS-backed pages, blog articles, and portfolio case studies with Strapi `updatedAt` or `publishedAt` values when available.
 
 ## Strapi Backend
 
