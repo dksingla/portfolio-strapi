@@ -1,12 +1,40 @@
+const escapeHtml = (value: string): string =>
+  value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+
+const sanitizeHref = (value: string | undefined): string => {
+  if (!value) return '#';
+
+  const trimmed = value.trim();
+  if (
+    trimmed.startsWith('/') ||
+    trimmed.startsWith('#') ||
+    /^https?:\/\//i.test(trimmed) ||
+    /^mailto:/i.test(trimmed) ||
+    /^tel:/i.test(trimmed)
+  ) {
+    return escapeHtml(trimmed);
+  }
+
+  return '#';
+};
+
+const normalizeHeadingLevel = (value: unknown): number => {
+  const level = Number(value);
+  return Number.isInteger(level) && level >= 1 && level <= 6 ? level : 2;
+};
+
 /**
- * Converts Strapi rich text format to HTML string
- * Handles various block types and inline formatting
+ * Converts Strapi rich text blocks to sanitized HTML.
  */
 export function richTextToHtml(richText: any): string {
   if (!richText) return '';
 
-  // If it's already a string, return it
-  if (typeof richText === 'string') return richText;
+  if (typeof richText === 'string') return escapeHtml(richText);
 
   // If it's an array (Strapi rich text blocks)
   if (Array.isArray(richText)) {
@@ -20,7 +48,7 @@ export function richTextToHtml(richText: any): string {
           return children
             .map((child: any) => {
               if (child.type === 'text') {
-                let text = child.text || '';
+                let text = escapeHtml(child.text || '');
                 if (child.bold) text = `<strong>${text}</strong>`;
                 if (child.italic) text = `<em>${text}</em>`;
                 if (child.underline) text = `<u>${text}</u>`;
@@ -28,15 +56,14 @@ export function richTextToHtml(richText: any): string {
                 return text;
               } else if (child.type === 'link') {
                 const linkText = processChildren(child.children || []);
-                return `<a href="${child.url}" target="_blank" rel="noopener noreferrer">${linkText}</a>`;
+                return `<a href="${sanitizeHref(child.url)}" target="_blank" rel="noopener noreferrer">${linkText}</a>`;
               } else if (child.bold || child.italic) {
-                // Fallback for old format
-                let text = child.text || '';
+                let text = escapeHtml(child.text || '');
                 if (child.bold) text = `<strong>${text}</strong>`;
                 if (child.italic) text = `<em>${text}</em>`;
                 return text;
               }
-              return child.text || '';
+              return escapeHtml(child.text || '');
             })
             .join('');
         };
@@ -47,7 +74,7 @@ export function richTextToHtml(richText: any): string {
             const content = processChildren(block.children || []);
             return content ? `<p>${content}</p>` : '';
           case 'heading':
-            const level = block.level || 2;
+            const level = normalizeHeadingLevel(block.level);
             const headingContent = processChildren(block.children || []);
             return `<h${level}>${headingContent}</h${level}>`;
           case 'list':
