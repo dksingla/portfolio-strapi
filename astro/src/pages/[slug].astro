@@ -81,6 +81,11 @@ const dynamicZone = pageData?.dynamic_zone;
 <BaseLayout
   title={metadata.title}
   description={metadata.description}
+  keywords={metadata.keywords}
+  metaRobots={metadata.metaRobots}
+  structuredData={metadata.structuredData}
+  metaViewport={metadata.metaViewport}
+  canonicalURL={metadata.canonicalURL}
   ogTitle={metadata.ogTitle}
   ogDescription={metadata.ogDescription}
   ogImage={metadata.ogImage}
@@ -94,4 +99,3 @@ const dynamicZone = pageData?.dynamic_zone;
     {dynamicZone && <DynamicZoneManager dynamicZone={dynamicZone} />}
   </div>
 </BaseLayout>
-

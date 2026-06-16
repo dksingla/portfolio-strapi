@@ -38,20 +38,31 @@ export async function fetchContentType(
     throw new Error('Missing STRAPI_URL in environment variables');
   }
 
-  const url = `${baseUrl}/api/${contentType}?${query}`;
+  const url = `${baseUrl}/api/${contentType}${query ? `?${query}` : ''}`;
+  const apiToken = import.meta.env.STRAPI_API_TOKEN;
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+  };
+
+  if (apiToken) {
+    headers.Authorization = `Bearer ${apiToken}`;
+  }
 
   try {
     const response = await axios.get(url, {
-      headers: {
-        Authorization: `Bearer ${import.meta.env.STRAPI_API_TOKEN}`,
-        'Content-Type': 'application/json',
-      },
+      headers,
     });
 
     const jsonData: StrapiResponse = response.data;
     return spreadData ? spreadStrapiData(jsonData) : jsonData;
   } catch (error) {
-    console.error('❌ FetchContentTypeError:', error);
+    if (axios.isAxiosError(error)) {
+      console.error(
+        `FetchContentTypeError: ${contentType} returned ${error.response?.status || error.code || 'unknown error'}`
+      );
+    } else {
+      console.error(`FetchContentTypeError: ${contentType}`, error);
+    }
     return null;
   }
 }

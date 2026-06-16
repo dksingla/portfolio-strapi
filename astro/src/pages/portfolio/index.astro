@@ -54,6 +54,11 @@ const formatArchitecture = (arch: string): string => {
 <BaseLayout
   title={metadata.title}
   description={metadata.description}
+  keywords={metadata.keywords}
+  metaRobots={metadata.metaRobots}
+  structuredData={metadata.structuredData}
+  metaViewport={metadata.metaViewport}
+  canonicalURL={metadata.canonicalURL}
   ogTitle={metadata.ogTitle}
   ogDescription={metadata.ogDescription}
   ogImage={metadata.ogImage}
@@ -115,4 +120,3 @@ const formatArchitecture = (arch: string): string => {
     </div>
   </div>
 </BaseLayout>
-
