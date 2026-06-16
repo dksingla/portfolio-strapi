@@ -4,7 +4,7 @@
 
 - GitHub: `dksingla/portfolio-strapi`
 - Default branch: `main`
-- Indexed commit: `f8f76f8c4bc0deb5bf62d2cdb964d6746bcae83e`
+- Indexed commit: `129f32eece236f3ffb3cd1ee0437584ee89e48e5`
 - Purpose: CMS-backed portfolio website using Strapi and Astro.
 
 ## Fast Orientation
@@ -17,6 +17,8 @@
 - Strapi components: `strapi/src/components/`
 - Strapi population middleware: `strapi/src/middlewares/deepPopulate.ts`
 - Contact API route: `astro/src/pages/api/recaptchaSubmit.ts`
+- Public-content builds can omit `STRAPI_API_TOKEN`; `astro/src/lib/strapi.ts` only sends Authorization when the token exists.
+- SEO metadata flows through `astro/src/lib/metadata.ts` into `astro/src/layouts/BaseLayout.astro`, including canonical URLs and Strapi structured data.
 
 ## Docs
 

@@ -59,6 +59,14 @@ cd astro
 npm run build
 ```
 
+For production-content verification, set the public API URL explicitly:
+
+```bash
+STRAPI_URL=https://api.deepak.tech PUBLIC_SITE_URL=https://deepak.tech npm run build
+```
+
+`STRAPI_API_TOKEN` is optional for public Strapi endpoints. When it is not set, Astro omits the Authorization header instead of sending an invalid bearer token.
+
 Strapi:
 
 ```bash
@@ -85,7 +93,7 @@ After Astro rendering changes:
 
 1. Run `npm run build` in `astro/`.
 2. Verify pages that use the changed dynamic-zone component.
-3. Confirm metadata and image URLs still render correctly.
+3. Confirm metadata, canonical URLs, structured data, and image URLs still render correctly.
 
 ## Docs Refresh Rule
 
