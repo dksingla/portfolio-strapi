@@ -22,7 +22,15 @@ try {
 }
 
 const seo = portfolioPageData?.seo;
-const metadata = generateMetadataObject(seo);
+const metadata = generateMetadataObject(seo, {
+  metaTitle: 'SaaS & AI Platform Portfolio | Deepak',
+  metaDescription:
+    'Explore SaaS, AI, fintech, mobile, and cloud platforms designed and built by Deepak, including production systems for startups and growing product teams.',
+  canonicalURL: 'https://deepak.tech/portfolio',
+  ogTitle: 'SaaS & AI Platform Portfolio | Deepak',
+  ogDescription:
+    'Explore SaaS, AI, fintech, mobile, and cloud platforms designed and built by Deepak, including production systems for startups and growing product teams.',
+});
 
 // Fetch all portfolio items
 let portfolios = [];

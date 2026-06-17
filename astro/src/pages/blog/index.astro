@@ -24,7 +24,15 @@ try {
 }
 
 const seo = blogPage?.seo;
-const metadata = generateMetadataObject(seo);
+const metadata = generateMetadataObject(seo, {
+  metaTitle: 'SaaS Architecture & AI Development Blog | Deepak',
+  metaDescription:
+    'Practical notes on SaaS architecture, AI-enabled products, cloud platforms, performance, and full-stack development from Deepak.',
+  canonicalURL: 'https://deepak.tech/blog',
+  ogTitle: 'SaaS Architecture & AI Development Blog | Deepak',
+  ogDescription:
+    'Practical notes on SaaS architecture, AI-enabled products, cloud platforms, performance, and full-stack development from Deepak.',
+});
 const articlesData = articles?.data || [];
 
 // Helper function

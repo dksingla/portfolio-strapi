@@ -19,30 +19,64 @@ export interface SEOData {
   twitterImage?: string;
 }
 
-export function generateMetadataObject(seo: SEOData | undefined) {
+const placeholderPatterns = [
+  /launchpad/i,
+  /ask chatgpt/i,
+  /resume page highlights/i,
+  /content delivery/i,
+];
+
+function hasPlaceholderSeo(seo: SEOData | undefined) {
+  const content = `${seo?.metaTitle || ''} ${seo?.metaDescription || ''}`;
+  return placeholderPatterns.some((pattern) => pattern.test(content));
+}
+
+function resolveSeo(seo: SEOData | undefined, fallback?: SEOData) {
+  if (!fallback) return seo;
+  if (!seo || hasPlaceholderSeo(seo)) {
+    return {
+      ...seo,
+      ...fallback,
+      metaImage: seo?.metaImage || fallback.metaImage,
+    };
+  }
+  return seo;
+}
+
+export function generateMetadataObject(
+  seo: SEOData | undefined,
+  fallback?: SEOData
+) {
+  const resolvedSeo = resolveSeo(seo, fallback);
+
   return {
-    title: seo?.metaTitle || 'Deepak Kumar | SaaS Architect',
+    title: resolvedSeo?.metaTitle || 'Deepak Kumar | SaaS Architect',
     description:
-      seo?.metaDescription ||
+      resolvedSeo?.metaDescription ||
       'SaaS architect helping startups design, build, and scale production-ready platforms.',
-    keywords: seo?.keywords,
-    metaRobots: seo?.metaRobots,
-    structuredData: seo?.structuredData,
-    metaViewport: seo?.metaViewport,
-    canonicalURL: seo?.canonicalURL,
-    ogTitle: seo?.ogTitle || seo?.metaTitle || 'Deepak Kumar | SaaS Architect',
+    keywords: resolvedSeo?.keywords,
+    metaRobots: resolvedSeo?.metaRobots,
+    structuredData: resolvedSeo?.structuredData,
+    metaViewport: resolvedSeo?.metaViewport,
+    canonicalURL: resolvedSeo?.canonicalURL,
+    ogTitle:
+      resolvedSeo?.ogTitle ||
+      resolvedSeo?.metaTitle ||
+      'Deepak Kumar | SaaS Architect',
     ogDescription:
-      seo?.ogDescription ||
-      seo?.metaDescription ||
+      resolvedSeo?.ogDescription ||
+      resolvedSeo?.metaDescription ||
       'SaaS architect helping startups design, build, and scale production-ready platforms.',
-    ogImage: seo?.metaImage ? strapiImage(seo.metaImage.url) : '',
-    twitterCard: seo?.twitterCard || 'summary_large_image',
+    ogImage: resolvedSeo?.metaImage ? strapiImage(resolvedSeo.metaImage.url) : '',
+    twitterCard: resolvedSeo?.twitterCard || 'summary_large_image',
     twitterTitle:
-      seo?.twitterTitle || seo?.metaTitle || 'Deepak Kumar | SaaS Architect',
+      resolvedSeo?.twitterTitle ||
+      resolvedSeo?.metaTitle ||
+      'Deepak Kumar | SaaS Architect',
     twitterDescription:
-      seo?.twitterDescription ||
-      seo?.metaDescription ||
+      resolvedSeo?.twitterDescription ||
+      resolvedSeo?.metaDescription ||
       'SaaS architect helping startups design, build, and scale production-ready platforms.',
-    twitterImage: seo?.twitterImage || '',
+    twitterImage: resolvedSeo?.twitterImage || '',
   };
 }
