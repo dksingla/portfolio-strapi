@@ -23,6 +23,12 @@ const text = (value, options = {}) => ({
   ...options,
 });
 
+const link = (url, value) => ({
+  type: 'link',
+  url,
+  children: [text(value)],
+});
+
 const paragraph = (...children) => ({
   type: 'paragraph',
   children: children.flat().map((child) =>
@@ -190,6 +196,14 @@ const pages = [
           paragraph(
             'Depending on the stage, I can stay advisory, help your team implement the foundation, or take ownership of core architecture and backend delivery.'
           ),
+          paragraph(
+            'If the next architecture question is about adding AI safely, see ',
+            link(
+              '/services/ai-saas-development-integration-services/',
+              'AI SaaS development and integration services'
+            ),
+            '.'
+          ),
         ],
       },
     ],
@@ -239,6 +253,14 @@ const pages = [
           ),
           paragraph(
             'That usually means clear service boundaries, logging, evaluation sets, retries, caching, provider abstraction when needed, and guardrails around data moving into and out of AI systems.'
+          ),
+          paragraph(
+            'If the broader product foundation is still unclear, start with ',
+            link(
+              '/services/saas-architecture-consultant-for-startups/',
+              'SaaS architecture consulting for startups'
+            ),
+            ' before adding AI workflows.'
           ),
         ],
       },
@@ -291,6 +313,19 @@ const articles = [
       paragraph(
         'For many SaaS startups, the best early architecture is a modular application, a managed relational database, a queue for async work, object storage for files, clear API contracts, and cloud infrastructure that can be reproduced with code.'
       ),
+      paragraph(
+        'For founder-level architecture help, see ',
+        link(
+          '/services/saas-architecture-consultant-for-startups/',
+          'SaaS architecture consulting for startups'
+        ),
+        '. For the AWS-specific version of this topic, read ',
+        link(
+          '/blog/aws-saas-architecture-for-early-stage-products/',
+          'AWS SaaS Architecture for Early-Stage Products'
+        ),
+        '.'
+      ),
     ],
     ctaHeading: 'Need help choosing the right SaaS architecture?',
     ctaDescription:
@@ -332,6 +367,19 @@ const articles = [
       heading(2, 'When to evolve the architecture'),
       paragraph(
         'Do not split systems just because AWS makes it possible. Split when a module has different scaling needs, operational ownership, reliability requirements, or data boundaries. Until then, keep the system understandable.'
+      ),
+      paragraph(
+        'This cloud architecture should support the product architecture, not replace it. For the broader pattern, read ',
+        link(
+          '/blog/saas-architecture-patterns-for-startups/',
+          'SaaS Architecture Patterns for Startups'
+        ),
+        ' or review ',
+        link(
+          '/services/saas-architecture-consultant-for-startups/',
+          'SaaS architecture consulting'
+        ),
+        '.'
       ),
     ],
     ctaHeading: 'Planning an AWS SaaS foundation?',
@@ -378,6 +426,19 @@ const articles = [
         'Do we have enough observability to know where failures come from?',
         'Is the next major growth step blocked by the current architecture?',
       ]),
+      paragraph(
+        'If AI is part of the next growth step, review ',
+        link(
+          '/services/ai-saas-development-integration-services/',
+          'AI SaaS development and integration services'
+        ),
+        '. If the core platform needs a broader architecture review, start with ',
+        link(
+          '/services/saas-architecture-consultant-for-startups/',
+          'SaaS architecture consulting'
+        ),
+        '.'
+      ),
     ],
     ctaHeading: 'Worried your SaaS foundation will not scale?',
     ctaDescription:
