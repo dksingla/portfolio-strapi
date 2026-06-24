@@ -24,9 +24,13 @@ export async function getStaticPaths() {
       pagesArray = [response];
     }
 
-    // Filter out pages without slugs and exclude 'homepage' (handled by index.astro)
+    // Filter out pages without slugs, homepage (handled by index.astro),
+    // and service landing pages (handled by services/[slug].astro).
     const paths = pagesArray
-      .filter((page: any) => page?.slug && page.slug !== 'homepage')
+      .filter(
+        (page: any) =>
+          page?.slug && page.slug !== 'homepage' && !page.slug.startsWith('services-')
+      )
       .map((page: any) => {
         return {
           params: { slug: page.slug },
