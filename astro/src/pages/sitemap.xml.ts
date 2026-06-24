@@ -22,7 +22,9 @@ const normalizeDate = (value: unknown): string | undefined => {
 const getItems = async (
   contentType: string,
   pathPrefix: string,
-  excludeSlugs: string[] = []
+  excludeSlugs: string[] = [],
+  includeSlug: (slug: string) => boolean = () => true,
+  mapSlug: (slug: string) => string = (slug) => slug
 ) => {
   const response = await fetchContentType(
     contentType,
@@ -36,9 +38,12 @@ const getItems = async (
   const data = Array.isArray(response?.data) ? response.data : [];
 
   return data
-    .filter((item: any) => item?.slug && !excludeSlugs.includes(item.slug))
+    .filter(
+      (item: any) =>
+        item?.slug && !excludeSlugs.includes(item.slug) && includeSlug(item.slug)
+    )
     .map((item: any) => ({
-      path: `${pathPrefix}${item.slug}/`,
+      path: `${pathPrefix}${mapSlug(item.slug)}/`,
       lastmod: normalizeDate(item.updatedAt || item.publishedAt),
     }));
 };
@@ -57,8 +62,15 @@ const toUrl = ({ path, lastmod }: { path: string; lastmod?: string }) => {
 };
 
 export const GET: APIRoute = async () => {
-  const [pages, articles, portfolios] = await Promise.all([
-    getItems('pages', '/', ['homepage']),
+  const [pages, servicePages, articles, portfolios] = await Promise.all([
+    getItems('pages', '/', ['homepage'], (slug) => !slug.startsWith('services-')),
+    getItems(
+      'pages',
+      '/services/',
+      ['homepage'],
+      (slug) => slug.startsWith('services-'),
+      (slug) => slug.slice('services-'.length)
+    ),
     getItems('articles', '/blog/'),
     getItems('portfolio-pages', '/portfolio/'),
   ]);
@@ -68,6 +80,7 @@ export const GET: APIRoute = async () => {
     { path: '/blog/' },
     { path: '/portfolio/' },
     ...pages,
+    ...servicePages,
     ...articles,
     ...portfolios,
   ];

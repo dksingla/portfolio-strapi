@@ -1,0 +1,90 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DynamicZoneManager from '@/components/dynamic-zone/DynamicZoneManager.astro';
+import { fetchContentType } from '@/lib/strapi';
+import { generateMetadataObject } from '@/lib/metadata';
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const servicePagePrefix = 'services-';
+
+  try {
+    const response = await fetchContentType('pages', {
+      populate: '*',
+      pagination: { pageSize: 100 },
+    });
+
+    let pagesArray: any[] = [];
+
+    if (Array.isArray(response)) {
+      pagesArray = response;
+    } else if (response?.data) {
+      pagesArray = Array.isArray(response.data) ? response.data : [response.data];
+    } else if (response) {
+      pagesArray = [response];
+    }
+
+    return pagesArray
+      .filter((page: any) => page?.slug?.startsWith(servicePagePrefix))
+      .map((page: any) => ({
+        params: {
+          slug: page.slug.slice(servicePagePrefix.length),
+        },
+        props: {
+          strapiSlug: page.slug,
+        },
+      }));
+  } catch (error) {
+    console.error('❌ Error generating static paths for service pages:', error);
+    return [];
+  }
+}
+
+const { slug } = Astro.params;
+const { strapiSlug } = Astro.props;
+const pageSlug = strapiSlug || `services-${slug}`;
+
+let pageData;
+try {
+  pageData = await fetchContentType(
+    'pages',
+    {
+      filters: {
+        slug: pageSlug,
+      },
+    },
+    true
+  );
+} catch (error) {
+  console.error(`Failed to fetch service page data for slug: ${pageSlug}`, error);
+}
+
+if (!pageData) {
+  return Astro.redirect('/404');
+}
+
+const metadata = generateMetadataObject(pageData?.seo);
+const dynamicZone = pageData?.dynamic_zone;
+---
+
+<BaseLayout
+  title={metadata.title}
+  description={metadata.description}
+  keywords={metadata.keywords}
+  metaRobots={metadata.metaRobots}
+  structuredData={metadata.structuredData}
+  metaViewport={metadata.metaViewport}
+  canonicalURL={metadata.canonicalURL}
+  ogTitle={metadata.ogTitle}
+  ogDescription={metadata.ogDescription}
+  ogImage={metadata.ogImage}
+  twitterCard={metadata.twitterCard}
+  twitterTitle={metadata.twitterTitle}
+  twitterDescription={metadata.twitterDescription}
+  twitterImage={metadata.twitterImage}
+>
+  <div class="relative overflow-hidden w-full bg-customBg pt-20">
+    {dynamicZone && <DynamicZoneManager dynamicZone={dynamicZone} />}
+  </div>
+</BaseLayout>

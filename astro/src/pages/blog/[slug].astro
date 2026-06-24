@@ -75,7 +75,7 @@ if (!article) {
 }
 
 // Generate metadata
-const metadata = generateMetadataObject({
+const metadata = generateMetadataObject(article.seo, {
   metaTitle: `${article.title} - Blog`,
   metaDescription: article.description || `Read ${article.title}`,
 });
