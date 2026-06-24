@@ -2,12 +2,18 @@
 
 const STRAPI_URL = process.env.STRAPI_URL || 'https://api.deepak.tech';
 const STRAPI_WRITE_TOKEN = process.env.STRAPI_WRITE_TOKEN || process.env.STRAPI_API_TOKEN;
+const STRAPI_MCP_URL = process.env.STRAPI_MCP_URL || `${STRAPI_URL}/mcp`;
+const STRAPI_MCP_AUTHORIZATION = process.env.STRAPI_MCP_AUTHORIZATION;
 const SITE_URL = process.env.PUBLIC_SITE_URL || 'https://deepak.tech';
 
-if (!STRAPI_WRITE_TOKEN) {
-  console.error('Missing STRAPI_WRITE_TOKEN or STRAPI_API_TOKEN.');
+if (!STRAPI_WRITE_TOKEN && !STRAPI_MCP_AUTHORIZATION) {
+  console.error(
+    'Missing STRAPI_WRITE_TOKEN/STRAPI_API_TOKEN or STRAPI_MCP_AUTHORIZATION.'
+  );
   process.exit(1);
 }
+
+const useMcp = !STRAPI_WRITE_TOKEN && Boolean(STRAPI_MCP_AUTHORIZATION);
 
 const now = () => new Date().toISOString();
 
@@ -404,7 +410,56 @@ async function request(path, options = {}) {
   return json;
 }
 
+async function mcpRequest(method, params) {
+  const response = await fetch(STRAPI_MCP_URL, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json, text/event-stream',
+      Authorization: STRAPI_MCP_AUTHORIZATION,
+    },
+    body: JSON.stringify({
+      jsonrpc: '2.0',
+      id: Date.now(),
+      method,
+      params,
+    }),
+  });
+
+  const body = await response.text();
+  const dataLine = body.split('\n').find((line) => line.startsWith('data: '));
+  const json = dataLine ? JSON.parse(dataLine.slice(6)) : JSON.parse(body);
+
+  if (!response.ok || json.error) {
+    throw new Error(
+      `${method} failed: ${response.status} ${JSON.stringify(json.error || json)}`
+    );
+  }
+
+  return json.result;
+}
+
+async function mcpTool(name, args) {
+  const result = await mcpRequest('tools/call', {
+    name,
+    arguments: args,
+  });
+
+  const textResult = result?.content?.find((item) => item.type === 'text')?.text;
+  return textResult ? JSON.parse(textResult) : result;
+}
+
 async function findBySlug(contentType, slug) {
+  if (useMcp) {
+    const singular = contentType.replace(/ies$/, 'y').replace(/s$/, '');
+    const response = await mcpTool(`list_${singular}`, {
+      filters: { slug: { $eq: slug } },
+      pageSize: 1,
+      locale: 'en',
+    });
+    return response?.results?.[0] || null;
+  }
+
   const params = new URLSearchParams();
   params.set('filters[slug][$eq]', slug);
   params.set('pagination[pageSize]', '1');
@@ -413,6 +468,14 @@ async function findBySlug(contentType, slug) {
 }
 
 async function findCategoryByName(name) {
+  if (useMcp) {
+    const response = await mcpTool('list_category', {
+      filters: { name: { $eq: name } },
+      pageSize: 1,
+    });
+    return response?.results?.[0] || null;
+  }
+
   const params = new URLSearchParams();
   params.set('filters[name][$eq]', name);
   params.set('pagination[pageSize]', '1');
@@ -423,6 +486,13 @@ async function findCategoryByName(name) {
 async function upsertCategory(name) {
   const existing = await findCategoryByName(name);
   if (existing) return existing.documentId || existing.id;
+
+  if (useMcp) {
+    const created = await mcpTool('create_category', {
+      data: { name },
+    });
+    return created.documentId || created.data?.documentId || created.id || created.data?.id;
+  }
 
   const created = await request('/api/categories', {
     method: 'POST',
@@ -435,6 +505,36 @@ async function upsertCategory(name) {
 async function upsert(contentType, slug, data) {
   const existing = await findBySlug(contentType, slug);
   const body = JSON.stringify({ data });
+
+  if (useMcp) {
+    const singular = contentType.replace(/ies$/, 'y').replace(/s$/, '');
+    const { publishedAt, ...mcpData } = data;
+
+    if (existing) {
+      const documentId = existing.documentId;
+      await mcpTool(`update_${singular}`, {
+        documentId,
+        data: mcpData,
+        locale: 'en',
+      });
+      if (singular === 'page' || singular === 'article') {
+        await mcpTool(`publish_${singular}`, { documentId, locale: 'en' });
+      }
+      console.log(`Updated ${contentType}: ${slug}`);
+      return;
+    }
+
+    const created = await mcpTool(`create_${singular}`, {
+      data: mcpData,
+      locale: 'en',
+    });
+    const documentId = created.documentId || created.data?.documentId;
+    if (documentId && (singular === 'page' || singular === 'article')) {
+      await mcpTool(`publish_${singular}`, { documentId, locale: 'en' });
+    }
+    console.log(`Created ${contentType}: ${slug}`);
+    return;
+  }
 
   if (existing) {
     const id = existing.documentId || existing.id;
@@ -466,7 +566,7 @@ for (const item of articles) {
   const { categoryNames, ...articleData } = item;
   await upsert('articles', item.slug, {
     ...articleData,
-    categories: categoryIds,
+    categories: useMcp ? { set: categoryIds } : categoryIds,
   });
 }
 
