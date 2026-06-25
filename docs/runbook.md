@@ -50,6 +50,18 @@ yarn export
 
 The seed/export commands use the data export configured under `strapi/`.
 
+## SEO Service Content Upsert
+
+The SEO service pages and related blog content are maintained by:
+
+```bash
+node scripts/upsert-deepak-tech-seo-content.mjs
+```
+
+Set `STRAPI_URL` and `PUBLIC_SITE_URL` for the target environment. For writes, provide either `STRAPI_WRITE_TOKEN`/`STRAPI_API_TOKEN` or `STRAPI_MCP_AUTHORIZATION`.
+
+When the script writes fields that were added to Strapi schemas, deploy Strapi first, then run the upsert. Otherwise Strapi may reject or ignore fields that the live schema does not know yet.
+
 ## Build Checks
 
 Astro:
@@ -88,6 +100,13 @@ After Strapi schema or content changes:
 2. Start Astro.
 3. Verify homepage, generic pages, blog listing/detail, portfolio listing/detail, and contact form routes.
 4. Check browser console and server logs for missing fields or population issues.
+
+After service-page image/content updates:
+
+1. Run the SEO service content upsert against the target Strapi instance.
+2. Verify `/services/`, `/services/saas-architecture-consultant-for-startups/`, and `/services/ai-saas-development-integration-services/`.
+3. Confirm the pages include service WebP images, `srcset` variants, expanded content sections, and no escaped rich-text tags.
+4. Confirm local image assets under `/images/services/` return `image/webp` with 200 responses on the deployed frontend.
 
 After Astro rendering changes:
 

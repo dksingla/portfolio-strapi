@@ -35,6 +35,10 @@ Important files:
 
 Dynamic-zone rendering lives under `astro/src/components/dynamic-zone/`, with `DynamicZoneManager.astro` coordinating component selection.
 
+`dynamic-zone.service-page` powers the main services page and service detail pages. Its schema includes text fields plus optional `eyebrow`, `imageUrl`, `imageAlt`, and `imageCaption` fields. `astro/src/components/dynamic-zone/ServicePage.astro` renders those values as a visual service-page hero, then renders repeatable `shared.about-details` sections as numbered content blocks.
+
+Service-page image URLs can point to local Astro public assets under `/images/...` or Strapi-hosted uploads. Local service-page assets live under `astro/public/images/services/` and should be committed as compressed responsive WebP variants (`name-640.webp`, `name-960.webp`, `name.webp`). Strapi upload paths such as `/uploads/...` are resolved through `astro/src/lib/strapiImage.ts`.
+
 `astro/src/lib/strapi.ts` only sends the Strapi bearer token when `STRAPI_API_TOKEN` is configured. Public endpoints can therefore be built without accidentally sending an invalid `Authorization: Bearer undefined` header.
 
 `astro/src/layouts/BaseLayout.astro` owns canonical URLs, Open Graph/Twitter tags, and JSON-LD output. Page templates pass Strapi SEO fields through `astro/src/lib/metadata.ts`, including canonical, robots, keywords, structured data, and viewport fields when present.
@@ -52,6 +56,8 @@ Important files:
 - `strapi/src/index.ts` - Strapi bootstrap entry.
 
 Key content areas include pages, articles, categories, portfolios, portfolio pages, products, product pages, testimonials, FAQs, redirections, logo/global records, and contact form submissions.
+
+`scripts/upsert-deepak-tech-seo-content.mjs` maintains the SEO service pages, related blog posts, and internal links. It supports direct Strapi API writes with `STRAPI_WRITE_TOKEN`/`STRAPI_API_TOKEN` or MCP writes with `STRAPI_MCP_AUTHORIZATION`. When service-page schema fields change, deploy Strapi first, then rerun this script so production content can store the new fields.
 
 ## Data Coupling
 

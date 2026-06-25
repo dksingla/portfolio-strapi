@@ -4,7 +4,7 @@
 
 - GitHub: `dksingla/portfolio-strapi`
 - Default branch: `main`
-- Indexed commit: `129f32eece236f3ffb3cd1ee0437584ee89e48e5`
+- Indexed commit: `99aec524eda217e38ca67e81620cf55c25a56a90`
 - Purpose: CMS-backed portfolio website using Strapi and Astro.
 
 ## Fast Orientation
@@ -22,6 +22,9 @@
 - Public-content builds can omit `STRAPI_API_TOKEN`; `astro/src/lib/strapi.ts` only sends Authorization when the token exists.
 - SEO metadata flows through `astro/src/lib/metadata.ts` into `astro/src/layouts/BaseLayout.astro`, including canonical URLs and Strapi structured data.
 - `sitemap.xml` includes core routes, CMS pages, blog posts, and portfolio case studies.
+- Service pages use `dynamic-zone.service-page`, rendered by `astro/src/components/dynamic-zone/ServicePage.astro`, with optional `eyebrow`, `imageUrl`, `imageAlt`, and `imageCaption` fields.
+- Service-page local images live under `astro/public/images/services/` as responsive WebP variants and are referenced from Strapi content by `/images/services/...` URLs.
+- SEO service content and internal links are maintained by `scripts/upsert-deepak-tech-seo-content.mjs`; deploy Strapi schema changes before running it against production.
 
 ## Docs
 
