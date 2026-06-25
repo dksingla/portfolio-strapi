@@ -5,11 +5,23 @@
   },
   "options": {},
   "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
     "heading": {
       "type": "string"
     },
     "intro": {
       "type": "text"
+    },
+    "imageUrl": {
+      "type": "string"
+    },
+    "imageAlt": {
+      "type": "string"
+    },
+    "imageCaption": {
+      "type": "string"
     },
     "services": {
       "type": "component",
