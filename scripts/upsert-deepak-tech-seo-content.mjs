@@ -23,6 +23,12 @@ const text = (value, options = {}) => ({
   ...options,
 });
 
+const link = (url, value) => ({
+  type: 'link',
+  url,
+  children: [text(value)],
+});
+
 const paragraph = (...children) => ({
   type: 'paragraph',
   children: children.flat().map((child) =>
@@ -144,7 +150,104 @@ const article = ({
   publishedAt: now(),
 });
 
+const servicesOverviewPage = {
+  slug: 'services',
+  seo: {
+    metaTitle:
+      'SaaS, Web & Mobile Development Services | Freelance Full Stack Developer',
+    metaDescription:
+      'SaaS, web, and mobile application development services for startups. Freelance full stack developer specializing in scalable architecture, AI, and AWS.',
+  },
+  dynamic_zone: [
+    {
+      __component: 'dynamic-zone.service-page',
+      heading: 'Services',
+      intro:
+        'I help startups and product teams design, build, and scale SaaS, web, and mobile applications. My focus is on delivering production-ready systems with clean architecture, reliable infrastructure, and long-term maintainability.',
+      services: [
+        {
+          heading: 'SaaS, Web & Mobile Application Development',
+          description: [
+            paragraph(
+              'I work across the full product lifecycle, from early MVPs to mature SaaS platforms, handling frontend, backend, and cloud infrastructure. This includes building fast, user-focused interfaces, designing scalable APIs, and deploying systems that can grow with real usage.'
+            ),
+            paragraph(
+              'Typical work here includes product MVPs, internal tools, customer-facing dashboards, and mobile applications, with a strong emphasis on performance, clarity, and stability.'
+            ),
+            paragraph(
+              'Learn more about ',
+              link(
+                '/services/saas-architecture-consultant-for-startups/',
+                'SaaS architecture consulting for startups'
+              ),
+              '.'
+            ),
+          ],
+        },
+        {
+          heading: 'AI Integrations & Data-Driven Features',
+          description: [
+            paragraph(
+              'I help teams integrate AI-powered features into existing products or new builds. This includes working with AI APIs, building data pipelines, and designing systems that turn data into practical insights rather than experimental features.'
+            ),
+            paragraph(
+              'The goal is always measurable impact: improving workflows, decision-making, or user experience without adding unnecessary complexity.'
+            ),
+            paragraph(
+              'Learn more about ',
+              link(
+                '/services/ai-saas-development-integration-services/',
+                'AI SaaS development and integration services'
+              ),
+              '.'
+            ),
+          ],
+        },
+        {
+          heading: 'Cloud Architecture & DevOps',
+          description: [
+            paragraph(
+              'I design and deploy cloud-native systems on AWS, using infrastructure as code and CI/CD pipelines to keep deployments predictable and maintainable. This includes serverless architectures, containerized services, and performance-optimized deployments.'
+            ),
+            paragraph(
+              'I focus on building systems that are easy to operate as traffic, data, and team size grow, while keeping cloud costs and operational overhead under control.'
+            ),
+            paragraph(
+              'Learn more about ',
+              link(
+                '/blog/aws-saas-architecture-for-early-stage-products/',
+                'AWS SaaS architecture for early-stage products'
+              ),
+              '.'
+            ),
+          ],
+        },
+        {
+          heading: 'How Engagements Usually Work',
+          description: [
+            paragraph(
+              'Most engagements start with a short discovery phase to understand the product, constraints, and goals. From there, I work closely with founders or product teams, delivering in small, focused iterations with regular check-ins and clear communication.'
+            ),
+            paragraph(
+              'I am comfortable taking full ownership of a system or integrating into an existing team, depending on what the project needs.'
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      __component: 'dynamic-zone.cta',
+      heading: 'Need Help Building or Scaling Your Product?',
+      description:
+        'Whether you need to build an MVP, scale an existing product, or make the right technical decisions early on, let us talk through your requirements and define a clear execution plan.',
+      buttonText: null,
+    },
+  ],
+  publishedAt: now(),
+};
+
 const pages = [
+  servicesOverviewPage,
   servicePage({
     slug: 'services-saas-architecture-consultant-for-startups',
     title: 'SaaS Architecture Consultant for Startups | Deepak',
@@ -189,6 +292,14 @@ const pages = [
           ),
           paragraph(
             'Depending on the stage, I can stay advisory, help your team implement the foundation, or take ownership of core architecture and backend delivery.'
+          ),
+          paragraph(
+            'If the next architecture question is about adding AI safely, see ',
+            link(
+              '/services/ai-saas-development-integration-services/',
+              'AI SaaS development and integration services'
+            ),
+            '.'
           ),
         ],
       },
@@ -239,6 +350,14 @@ const pages = [
           ),
           paragraph(
             'That usually means clear service boundaries, logging, evaluation sets, retries, caching, provider abstraction when needed, and guardrails around data moving into and out of AI systems.'
+          ),
+          paragraph(
+            'If the broader product foundation is still unclear, start with ',
+            link(
+              '/services/saas-architecture-consultant-for-startups/',
+              'SaaS architecture consulting for startups'
+            ),
+            ' before adding AI workflows.'
           ),
         ],
       },
@@ -291,6 +410,19 @@ const articles = [
       paragraph(
         'For many SaaS startups, the best early architecture is a modular application, a managed relational database, a queue for async work, object storage for files, clear API contracts, and cloud infrastructure that can be reproduced with code.'
       ),
+      paragraph(
+        'For founder-level architecture help, see ',
+        link(
+          '/services/saas-architecture-consultant-for-startups/',
+          'SaaS architecture consulting for startups'
+        ),
+        '. For the AWS-specific version of this topic, read ',
+        link(
+          '/blog/aws-saas-architecture-for-early-stage-products/',
+          'AWS SaaS Architecture for Early-Stage Products'
+        ),
+        '.'
+      ),
     ],
     ctaHeading: 'Need help choosing the right SaaS architecture?',
     ctaDescription:
@@ -332,6 +464,19 @@ const articles = [
       heading(2, 'When to evolve the architecture'),
       paragraph(
         'Do not split systems just because AWS makes it possible. Split when a module has different scaling needs, operational ownership, reliability requirements, or data boundaries. Until then, keep the system understandable.'
+      ),
+      paragraph(
+        'This cloud architecture should support the product architecture, not replace it. For the broader pattern, read ',
+        link(
+          '/blog/saas-architecture-patterns-for-startups/',
+          'SaaS Architecture Patterns for Startups'
+        ),
+        ' or review ',
+        link(
+          '/services/saas-architecture-consultant-for-startups/',
+          'SaaS architecture consulting'
+        ),
+        '.'
       ),
     ],
     ctaHeading: 'Planning an AWS SaaS foundation?',
@@ -378,6 +523,19 @@ const articles = [
         'Do we have enough observability to know where failures come from?',
         'Is the next major growth step blocked by the current architecture?',
       ]),
+      paragraph(
+        'If AI is part of the next growth step, review ',
+        link(
+          '/services/ai-saas-development-integration-services/',
+          'AI SaaS development and integration services'
+        ),
+        '. If the core platform needs a broader architecture review, start with ',
+        link(
+          '/services/saas-architecture-consultant-for-startups/',
+          'SaaS architecture consulting'
+        ),
+        '.'
+      ),
     ],
     ctaHeading: 'Worried your SaaS foundation will not scale?',
     ctaDescription:
