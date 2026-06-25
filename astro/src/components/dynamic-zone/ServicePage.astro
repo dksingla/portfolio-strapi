@@ -1,5 +1,6 @@
 ---
 import { richTextToHtml } from '@/lib/richTextToHtml';
+import { strapiImage } from '@/lib/strapiImage';
 
 interface Service {
   id: number;
@@ -9,56 +10,120 @@ interface Service {
 
 interface Props {
   id?: number;
+  eyebrow?: string;
   heading?: string;
   intro?: any; // Rich text from Strapi
+  imageUrl?: string;
+  imageAlt?: string;
+  imageCaption?: string;
   services?: Service[];
   cta?: any; // Rich text from Strapi
   [key: string]: any;
 }
 
 const {
+  eyebrow = '',
   heading = '',
   intro = '',
+  imageUrl = '',
+  imageAlt = '',
+  imageCaption = '',
   services = [],
   cta = '',
 } = Astro.props;
 
 const introHtml = richTextToHtml(intro);
 const ctaHtml = richTextToHtml(cta);
+const isLocalImageAsset = (value: string): boolean => value.startsWith('/images/');
+const resolvedImageUrl = imageUrl
+  ? isLocalImageAsset(imageUrl)
+    ? imageUrl
+    : strapiImage(imageUrl)
+  : '';
+const imageSrcSet =
+  resolvedImageUrl && isLocalImageAsset(imageUrl) && imageUrl.endsWith('.webp')
+    ? [
+        `${imageUrl.replace(/\.webp$/, '-640.webp')} 640w`,
+        `${imageUrl.replace(/\.webp$/, '-960.webp')} 960w`,
+        `${imageUrl} 1280w`,
+      ].join(', ')
+    : '';
 ---
 
-<section class="container mx-auto px-5 sm:px-10 md:px-[60px] py-[60px] md:pt-40 md:py-0">
+<section class="container mx-auto px-5 sm:px-10 md:px-[60px] py-[60px] md:pt-36">
   <div class="w-full">
-    {/* Main Heading */}
-    {heading && (
-      <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-customText mb-6 md:mb-8 text-center">
-        {heading}
-      </h1>
-    )}
-    
-    {/* Intro Description */}
-    {introHtml && (
-      <div class="rich-text text-customText text-base sm:text-lg md:text-xl leading-relaxed mb-10 md:mb-16">
-        <div set:html={introHtml} />
+    <div class="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center mb-14 md:mb-20">
+      <div>
+        {eyebrow && (
+          <p class="text-customRed text-sm font-semibold uppercase tracking-[0.16em] mb-4">
+            {eyebrow}
+          </p>
+        )}
+
+        {heading && (
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-customText mb-6 md:mb-8 leading-tight">
+            {heading}
+          </h1>
+        )}
+
+        {introHtml && (
+          <div class="rich-text text-customText text-base sm:text-lg md:text-xl leading-relaxed max-w-3xl">
+            <div set:html={introHtml} />
+          </div>
+        )}
       </div>
-    )}
+
+      {resolvedImageUrl && (
+        <figure class="relative overflow-hidden rounded-lg border border-white/[0.08] bg-white/[0.03] shadow-[0_24px_80px_rgba(0,0,0,0.28)]">
+          <img
+            src={resolvedImageUrl}
+            srcset={imageSrcSet || undefined}
+            sizes="(min-width: 1024px) 52vw, 100vw"
+            alt={imageAlt || heading || 'Service illustration'}
+            width="1280"
+            height="720"
+            loading="eager"
+            decoding="async"
+            class="aspect-video h-full w-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-customBg/55 via-transparent to-transparent"></div>
+          {imageCaption && (
+            <figcaption class="absolute bottom-0 left-0 right-0 p-4 text-sm text-white/80">
+              {imageCaption}
+            </figcaption>
+          )}
+        </figure>
+      )}
+    </div>
 
     {/* Services Sections */}
-    {services.map((service) => {
-      const serviceHtml = richTextToHtml(service.description);
-      return (
-        <div key={service.id} class="mb-10 md:mb-12">
-          <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-customRed mb-5 md:mb-6">
-            {service.heading}
-          </h2>
-          {serviceHtml && (
-            <div class="rich-text text-customText text-base sm:text-lg leading-relaxed">
-              <div set:html={serviceHtml} />
-            </div>
-          )}
-        </div>
-      );
-    })}
+    {services.length > 0 && (
+      <div class="grid gap-6 md:gap-7">
+        {services.map((service, index) => {
+          const serviceHtml = richTextToHtml(service.description);
+          return (
+            <section
+              key={service.id}
+              class="grid gap-5 rounded-lg border border-white/[0.08] bg-white/[0.03] p-6 md:grid-cols-[72px_1fr] md:p-8"
+            >
+              <div class="flex h-12 w-12 items-center justify-center rounded-md border border-customRed/35 bg-customRed/10 text-sm font-bold text-customRed">
+                {String(index + 1).padStart(2, '0')}
+              </div>
+              <div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-customText mb-4 leading-tight">
+                  {service.heading}
+                </h2>
+                {serviceHtml && (
+                  <div class="rich-text text-customText text-base sm:text-lg leading-relaxed mb-0">
+                    <div set:html={serviceHtml} />
+                  </div>
+                )}
+              </div>
+            </section>
+          );
+        })}
+      </div>
+    )}
 
     {/* CTA Section */}
     {ctaHtml && (
@@ -70,4 +135,3 @@ const ctaHtml = richTextToHtml(cta);
     )}
   </div>
 </section>
-

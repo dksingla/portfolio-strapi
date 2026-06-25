@@ -56,8 +56,12 @@ const servicePage = ({
   title,
   description,
   keywords,
+  eyebrow,
   headingText,
   intro,
+  imageUrl,
+  imageAlt,
+  imageCaption,
   sections,
   ctaHeading,
   ctaDescription,
@@ -87,8 +91,12 @@ const servicePage = ({
   dynamic_zone: [
     {
       __component: 'dynamic-zone.service-page',
+      eyebrow,
       heading: headingText,
       intro,
+      imageUrl,
+      imageAlt,
+      imageCaption,
       services: sections.map((section) => ({
         heading: section.heading,
         description: section.body,
@@ -161,18 +169,24 @@ const servicesOverviewPage = {
   dynamic_zone: [
     {
       __component: 'dynamic-zone.service-page',
+      eyebrow: 'Services',
       heading: 'Services',
       intro:
-        'I help startups and product teams design, build, and scale SaaS, web, and mobile applications. My focus is on delivering production-ready systems with clean architecture, reliable infrastructure, and long-term maintainability.',
+        'I help startups and product teams design, build, and scale SaaS, web, mobile, AI, and cloud systems. The work is practical: clarify the product goal, choose the right architecture, ship useful features, and keep the platform maintainable as real users arrive.',
+      imageUrl: '/images/services/services-overview.webp',
+      imageAlt:
+        'Laptop, mobile wireframes, and architecture notes for SaaS product development',
+      imageCaption:
+        'Product strategy, architecture, application delivery, and cloud operations in one execution loop.',
       services: [
         {
           heading: 'SaaS, Web & Mobile Application Development',
           description: [
             paragraph(
-              'I work across the full product lifecycle, from early MVPs to mature SaaS platforms, handling frontend, backend, and cloud infrastructure. This includes building fast, user-focused interfaces, designing scalable APIs, and deploying systems that can grow with real usage.'
+              'I work across the full product lifecycle, from early MVPs to mature SaaS platforms, handling frontend, backend, APIs, data models, mobile flows, and cloud infrastructure. The focus is not just getting screens online; it is building a product foundation that can be understood, changed, and operated by a real team.'
             ),
             paragraph(
-              'Typical work here includes product MVPs, internal tools, customer-facing dashboards, and mobile applications, with a strong emphasis on performance, clarity, and stability.'
+              'Typical work includes MVP builds, customer dashboards, internal tools, mobile app backends, admin workflows, integrations, and performance improvements. I usually help where product decisions and technical decisions overlap.'
             ),
             paragraph(
               'Learn more about ',
@@ -188,10 +202,10 @@ const servicesOverviewPage = {
           heading: 'AI Integrations & Data-Driven Features',
           description: [
             paragraph(
-              'I help teams integrate AI-powered features into existing products or new builds. This includes working with AI APIs, building data pipelines, and designing systems that turn data into practical insights rather than experimental features.'
+              'I help teams add AI-powered workflows that are useful in production: copilots, document processing, scoring, classification, recommendations, and automation around existing product data.'
             ),
             paragraph(
-              'The goal is always measurable impact: improving workflows, decision-making, or user experience without adding unnecessary complexity.'
+              'The important work is around product fit, data access, evaluation, cost control, fallback behavior, and observability. The goal is measurable impact, not a demo that becomes hard to maintain.'
             ),
             paragraph(
               'Learn more about ',
@@ -207,10 +221,10 @@ const servicesOverviewPage = {
           heading: 'Cloud Architecture & DevOps',
           description: [
             paragraph(
-              'I design and deploy cloud-native systems on AWS, using infrastructure as code and CI/CD pipelines to keep deployments predictable and maintainable. This includes serverless architectures, containerized services, and performance-optimized deployments.'
+              'I design and deploy cloud-native systems on AWS with infrastructure, CI/CD, storage, queues, logs, and monitoring shaped around the product. This can be serverless, containerized, or a simpler managed stack depending on the workload.'
             ),
             paragraph(
-              'I focus on building systems that are easy to operate as traffic, data, and team size grow, while keeping cloud costs and operational overhead under control.'
+              'The goal is a system that is easy to operate as traffic, data, and team size grow, while keeping costs and operational overhead visible.'
             ),
             paragraph(
               'Learn more about ',
@@ -226,10 +240,10 @@ const servicesOverviewPage = {
           heading: 'How Engagements Usually Work',
           description: [
             paragraph(
-              'Most engagements start with a short discovery phase to understand the product, constraints, and goals. From there, I work closely with founders or product teams, delivering in small, focused iterations with regular check-ins and clear communication.'
+              'Most engagements start with a short discovery phase to understand the product, constraints, risks, and current system. From there, I turn the work into small, concrete milestones so decisions and implementation move together.'
             ),
             paragraph(
-              'I am comfortable taking full ownership of a system or integrating into an existing team, depending on what the project needs.'
+              'I can take ownership of a focused system, work alongside an existing team, or stay advisory for architecture and technical planning. The shape depends on what will unblock the product fastest.'
             ),
           ],
         },
@@ -255,32 +269,54 @@ const pages = [
       'SaaS architecture consulting for startup founders who need scalable product foundations, clear technical decisions, and fewer costly rewrites.',
     keywords:
       'SaaS architecture consultant, SaaS architect for startups, software architecture consultant, startup technical architecture',
+    eyebrow: 'SaaS architecture consulting',
     headingText: 'SaaS Architecture Consultant for Startups',
     intro:
-      'I help startup founders turn product direction into a practical technical architecture that can support real users, future growth, and AI-enabled features without creating unnecessary complexity early.',
+      'I help startup founders and product teams turn uncertain technical direction into a practical SaaS architecture. The goal is a foundation that supports real users, near-term delivery, future growth, and AI-enabled features without adding enterprise complexity too early.',
+    imageUrl: '/images/services/saas-architecture-consulting.webp',
+    imageAlt:
+      'Dark monitor showing a SaaS architecture diagram with users, databases, services, and cloud infrastructure',
+    imageCaption:
+      'Architecture work that connects product boundaries, data ownership, infrastructure, and delivery risk.',
     sections: [
       {
         heading: 'Architecture decisions before code gets expensive',
         body: [
           paragraph(
-            'Early SaaS teams often move fast by making local decisions: a quick data model, a convenient API boundary, a simple deployment path. Those choices are fine until growth exposes hidden coupling, performance limits, or security gaps.'
+            'Early SaaS teams move fast by making local decisions: a quick data model, a convenient API boundary, a simple deployment path, or a shortcut around permissions. Those choices can be fine, but only when the team understands which ones are temporary and which ones become expensive later.'
           ),
           paragraph(
-            'My role is to help you make the decisions that matter early: product boundaries, data ownership, tenancy model, integration points, infrastructure shape, and the trade-offs between speed and long-term maintainability.'
+            'I help identify the decisions that matter early: product boundaries, tenant model, data ownership, authorization, integration points, background jobs, infrastructure shape, and the trade-off between speed and long-term maintainability.'
           ),
         ],
       },
       {
-        heading: 'What founders usually need clarity on',
+        heading: 'What we usually clarify',
         body: [
           list([
-            'Whether the MVP architecture can survive the next stage of growth.',
-            'Where to keep the system simple and where to design for scale now.',
-            'How to structure APIs, databases, background jobs, AI workflows, and cloud services.',
-            'What should be built custom versus delegated to managed services.',
+            'Whether the current MVP architecture can survive the next stage of product growth.',
+            'Where the system should stay simple and where design choices need to account for scale now.',
+            'How to structure APIs, databases, background jobs, permissions, AI workflows, and cloud services.',
+            'Which parts should be custom-built and which should use managed services or existing platforms.',
+            'What technical risks could block enterprise customers, integrations, reliability, or future AI features.',
           ]),
           paragraph(
-            'The outcome is a system plan that gives your team direction without turning architecture into a slow, academic exercise.'
+            'The output is a practical system plan your team can execute, not an abstract architecture document that sits apart from delivery.'
+          ),
+        ],
+      },
+      {
+        heading: 'Typical deliverables',
+        body: [
+          list([
+            'Architecture review of the current or planned product.',
+            'Recommended system boundaries, data model direction, and API structure.',
+            'Infrastructure and deployment path for the next stage.',
+            'Risk register covering scale, security, maintainability, and operational gaps.',
+            'Implementation roadmap with the highest-impact decisions first.',
+          ]),
+          paragraph(
+            'For existing systems, I can also help turn the review into implementation: refactoring boundaries, improving backend structure, stabilizing data flows, or setting up the cloud foundation.'
           ),
         ],
       },
@@ -288,10 +324,10 @@ const pages = [
         heading: 'How the engagement works',
         body: [
           paragraph(
-            'We start with the product goals, current constraints, and risk areas. From there I review the existing or planned architecture, identify the few decisions that matter most, and turn them into a clear execution plan.'
+            'We start with the product goals, current constraints, team capacity, and risk areas. From there, I review the existing or planned architecture, identify the few decisions that matter most, and turn them into a clear execution plan.'
           ),
           paragraph(
-            'Depending on the stage, I can stay advisory, help your team implement the foundation, or take ownership of core architecture and backend delivery.'
+            'Depending on the stage, I can stay advisory, pair with your team, or take ownership of core architecture and backend delivery.'
           ),
           paragraph(
             'If the next architecture question is about adding AI safely, see ',
@@ -315,15 +351,21 @@ const pages = [
       'AI SaaS development and integration services for founders adding useful automation, intelligence, and data-driven workflows to SaaS products.',
     keywords:
       'AI SaaS development services, AI integration services for SaaS, AI SaaS product development, SaaS AI consultant',
+    eyebrow: 'AI SaaS integration',
     headingText: 'AI SaaS Development and Integration Services',
     intro:
-      'I help SaaS teams add AI where it creates product value: automation, smarter workflows, data-driven recommendations, internal copilots, and user-facing intelligence that can run reliably in production.',
+      'I help SaaS teams add AI where it creates product value: workflow automation, smarter operations, data-driven recommendations, internal copilots, and user-facing intelligence that can run reliably in production.',
+    imageUrl: '/images/services/ai-saas-integration.webp',
+    imageAlt:
+      'Multiple monitors showing AI workflow automation, data pipelines, and product analytics dashboards',
+    imageCaption:
+      'Production AI needs workflows, evaluation, observability, and cost controls around the model.',
     sections: [
       {
         heading: 'AI features designed around the product, not the demo',
         body: [
           paragraph(
-            'A useful AI feature needs more than an API call. It needs the right workflow, data access, fallbacks, quality checks, privacy boundaries, cost controls, and a way to measure whether it is actually improving the product.'
+            'A useful AI feature needs more than an API call. It needs the right workflow, data access, fallback behavior, quality checks, privacy boundaries, cost controls, and a way to measure whether it is actually improving the product.'
           ),
           paragraph(
             'I focus on AI integrations that fit the SaaS architecture around them, so the feature can be tested, monitored, improved, and operated like the rest of the platform.'
@@ -339,7 +381,19 @@ const pages = [
             'Recommendation, scoring, classification, and matching systems.',
             'Data pipelines that prepare product data for AI features safely.',
             'Human-in-the-loop review flows for sensitive or high-impact decisions.',
+            'Internal tools that help teams search, summarize, route, and act on product data.',
           ]),
+        ],
+      },
+      {
+        heading: 'What has to be designed beyond the model',
+        body: [
+          paragraph(
+            'The model choice matters, but the surrounding system usually matters more. AI features need prompt and context management, permissions, logging, evaluation datasets, retry behavior, usage limits, and a clear path for human review when confidence is low.'
+          ),
+          paragraph(
+            'For SaaS products, the design also has to respect tenant boundaries, private data, product roles, cost per workflow, and the experience users see when the AI is uncertain or unavailable.'
+          ),
         ],
       },
       {
