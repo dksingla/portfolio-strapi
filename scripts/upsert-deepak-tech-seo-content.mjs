@@ -237,6 +237,21 @@ const servicesOverviewPage = {
           ],
         },
         {
+          heading: 'Proof from Real Product Work',
+          description: [
+            paragraph(
+              'This work is backed by shipped products, not only architecture theory. I have worked on financial scoring platforms, AI video automation, document generation, mobile apps, SEO analysis engines, SaaS builders, and Web3 dashboards.'
+            ),
+            list([
+              'PFScores: designed scoring architecture and improved API latency by 50%.',
+              'DocuGen: rebuilt document automation flows and reduced load time from 60 seconds to 3 seconds.',
+              'Sanal Drone: built AI video automation pipelines and reduced generation time by 70%.',
+              'DefiniteSEO Analyzer: improved SEO analysis performance by 60%.',
+              'Flirt: built backend APIs, matching flows, media uploads, and mobile notification services.',
+            ]),
+          ],
+        },
+        {
           heading: 'How Engagements Usually Work',
           description: [
             paragraph(
@@ -321,6 +336,23 @@ const pages = [
         ],
       },
       {
+        heading: 'Relevant product proof',
+        body: [
+          paragraph(
+            'The architecture advice comes from building and improving real SaaS systems, not from generic diagrams. I have helped with scoring engines, AWS-backed mobile platforms, automation products, marketplace apps, and performance-sensitive analysis tools.'
+          ),
+          list([
+            'PFScores: scoring engine, backend architecture, white-label configuration, AWS deployment workflows, and 50% API latency reduction.',
+            'DocuGen: monday.com marketplace document automation app, rebuilt UI and Lambda/DynamoDB generation flow, reducing load time from 60 seconds to 3 seconds.',
+            'SiteOre: MERN SaaS web builder platform with product architecture, CI/CD, and admin systems.',
+            'DefiniteSEO Analyzer: Next.js and AWS analysis engine with 60% faster analysis time.',
+          ]),
+          paragraph(
+            'Those projects shape how I review architecture: I look for the decisions that affect product speed, team confidence, operating cost, and the ability to add new workflows without a rewrite.'
+          ),
+        ],
+      },
+      {
         heading: 'How the engagement works',
         body: [
           paragraph(
@@ -393,6 +425,23 @@ const pages = [
           ),
           paragraph(
             'For SaaS products, the design also has to respect tenant boundaries, private data, product roles, cost per workflow, and the experience users see when the AI is uncertain or unavailable.'
+          ),
+        ],
+      },
+      {
+        heading: 'Relevant AI and automation proof',
+        body: [
+          paragraph(
+            'The AI work is grounded in production automation and data workflows rather than prompt demos. I focus on the surrounding product system: queues, files, permissions, observability, fallbacks, and the parts users actually touch.'
+          ),
+          list([
+            'Sanal Drone: AI video automation platform using FFmpeg, AWS Lambda, SQS, S3, and ML integrations, reducing generation time by 70%.',
+            'PFScores: financial scoring SaaS with a scoring engine, product data workflows, Prisma/PostgreSQL backend, and 50% API latency reduction.',
+            'Flirt: AI dating app backend with matching flows, media upload pipelines, Lambda services, and mobile live-notification support.',
+            'DocuGen: document automation product using AWS Lambda and DynamoDB, reducing load time from 60 seconds to 3 seconds.',
+          ]),
+          paragraph(
+            'That experience helps separate useful AI product work from features that look impressive in a demo but become fragile, expensive, or hard to operate.'
           ),
         ],
       },
