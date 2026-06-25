@@ -173,7 +173,7 @@ const servicesOverviewPage = {
       heading: 'Services',
       intro:
         'I help startups and product teams design, build, and scale SaaS, web, mobile, AI, and cloud systems. The work is practical: clarify the product goal, choose the right architecture, ship useful features, and keep the platform maintainable as real users arrive.',
-      imageUrl: '/images/services/services-overview.png',
+      imageUrl: '/images/services/services-overview.webp',
       imageAlt:
         'Laptop, mobile wireframes, and architecture notes for SaaS product development',
       imageCaption:
@@ -273,7 +273,7 @@ const pages = [
     headingText: 'SaaS Architecture Consultant for Startups',
     intro:
       'I help startup founders and product teams turn uncertain technical direction into a practical SaaS architecture. The goal is a foundation that supports real users, near-term delivery, future growth, and AI-enabled features without adding enterprise complexity too early.',
-    imageUrl: '/images/services/saas-architecture-consulting.png',
+    imageUrl: '/images/services/saas-architecture-consulting.webp',
     imageAlt:
       'Dark monitor showing a SaaS architecture diagram with users, databases, services, and cloud infrastructure',
     imageCaption:
@@ -355,7 +355,7 @@ const pages = [
     headingText: 'AI SaaS Development and Integration Services',
     intro:
       'I help SaaS teams add AI where it creates product value: workflow automation, smarter operations, data-driven recommendations, internal copilots, and user-facing intelligence that can run reliably in production.',
-    imageUrl: '/images/services/ai-saas-integration.png',
+    imageUrl: '/images/services/ai-saas-integration.webp',
     imageAlt:
       'Multiple monitors showing AI workflow automation, data pipelines, and product analytics dashboards',
     imageCaption:

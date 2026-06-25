@@ -34,11 +34,20 @@ const {
 
 const introHtml = richTextToHtml(intro);
 const ctaHtml = richTextToHtml(cta);
+const isLocalImageAsset = (value: string): boolean => value.startsWith('/images/');
 const resolvedImageUrl = imageUrl
-  ? imageUrl.startsWith('/')
+  ? isLocalImageAsset(imageUrl)
     ? imageUrl
     : strapiImage(imageUrl)
   : '';
+const imageSrcSet =
+  resolvedImageUrl && isLocalImageAsset(imageUrl) && imageUrl.endsWith('.webp')
+    ? [
+        `${imageUrl.replace(/\.webp$/, '-640.webp')} 640w`,
+        `${imageUrl.replace(/\.webp$/, '-960.webp')} 960w`,
+        `${imageUrl} 1280w`,
+      ].join(', ')
+    : '';
 ---
 
 <section class="container mx-auto px-5 sm:px-10 md:px-[60px] py-[60px] md:pt-36">
@@ -68,6 +77,8 @@ const resolvedImageUrl = imageUrl
         <figure class="relative overflow-hidden rounded-lg border border-white/[0.08] bg-white/[0.03] shadow-[0_24px_80px_rgba(0,0,0,0.28)]">
           <img
             src={resolvedImageUrl}
+            srcset={imageSrcSet || undefined}
+            sizes="(min-width: 1024px) 52vw, 100vw"
             alt={imageAlt || heading || 'Service illustration'}
             width="1280"
             height="720"
