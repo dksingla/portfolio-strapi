@@ -28,68 +28,13 @@ const normalizeHeadingLevel = (value: unknown): number => {
   return Number.isInteger(level) && level >= 1 && level <= 6 ? level : 2;
 };
 
-const hasHtmlTag = (value: string): boolean => /<\/?[a-z][\s\S]*>/i.test(value);
-
-const sanitizeHtmlString = (value: string): string => {
-  const allowedTags = new Set([
-    'a',
-    'blockquote',
-    'br',
-    'code',
-    'del',
-    'em',
-    'h1',
-    'h2',
-    'h3',
-    'h4',
-    'h5',
-    'h6',
-    'i',
-    'li',
-    'ol',
-    'p',
-    'pre',
-    'strong',
-    'u',
-    'ul',
-  ]);
-
-  return value
-    .split(/(<[^>]+>)/g)
-    .map((part) => {
-      if (!part.startsWith('<')) return escapeHtml(part);
-
-      const tagMatch = part.match(/^<\/?\s*([a-z0-9-]+)/i);
-      const tagName = tagMatch?.[1]?.toLowerCase();
-      if (!tagName || !allowedTags.has(tagName)) return '';
-
-      const isClosingTag = /^<\//.test(part);
-      if (isClosingTag) return `</${tagName}>`;
-
-      if (tagName === 'br') return '<br>';
-
-      if (tagName === 'a') {
-        const hrefMatch = part.match(/\shref\s*=\s*(["'])(.*?)\1/i);
-        return `<a href="${sanitizeHref(hrefMatch?.[2])}" target="_blank" rel="noopener noreferrer">`;
-      }
-
-      return `<${tagName}>`;
-    })
-    .join('');
-};
-
-const sanitizeRichTextString = (value: string): string =>
-  hasHtmlTag(value) ? sanitizeHtmlString(value) : escapeHtml(value);
-
 /**
  * Converts Strapi rich text blocks to sanitized HTML.
  */
 export function richTextToHtml(richText: any): string {
   if (!richText) return '';
 
-  if (typeof richText === 'string') {
-    return sanitizeRichTextString(richText);
-  }
+  if (typeof richText === 'string') return escapeHtml(richText);
 
   // If it's an array (Strapi rich text blocks)
   if (Array.isArray(richText)) {
@@ -103,7 +48,7 @@ export function richTextToHtml(richText: any): string {
           return children
             .map((child: any) => {
               if (child.type === 'text') {
-                let text = sanitizeRichTextString(child.text || '');
+                let text = escapeHtml(child.text || '');
                 if (child.bold) text = `<strong>${text}</strong>`;
                 if (child.italic) text = `<em>${text}</em>`;
                 if (child.underline) text = `<u>${text}</u>`;
@@ -113,12 +58,12 @@ export function richTextToHtml(richText: any): string {
                 const linkText = processChildren(child.children || []);
                 return `<a href="${sanitizeHref(child.url)}" target="_blank" rel="noopener noreferrer">${linkText}</a>`;
               } else if (child.bold || child.italic) {
-                let text = sanitizeRichTextString(child.text || '');
+                let text = escapeHtml(child.text || '');
                 if (child.bold) text = `<strong>${text}</strong>`;
                 if (child.italic) text = `<em>${text}</em>`;
                 return text;
               }
-              return sanitizeRichTextString(child.text || '');
+              return escapeHtml(child.text || '');
             })
             .join('');
         };
@@ -127,9 +72,6 @@ export function richTextToHtml(richText: any): string {
         switch (block.type) {
           case 'paragraph':
             const content = processChildren(block.children || []);
-            const trimmedContent = content.trim().toLowerCase();
-            if (trimmedContent === '<p>' || trimmedContent === '</p>') return '';
-            if (trimmedContent.startsWith('<p>')) return content;
             return content ? `<p>${content}</p>` : '';
           case 'heading':
             const level = normalizeHeadingLevel(block.level);
