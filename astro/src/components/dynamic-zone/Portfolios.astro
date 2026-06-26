@@ -1,5 +1,9 @@
 ---
 import { strapiImage } from '@/lib/strapiImage';
+import {
+  privacySafePortfolioImage,
+  privacySafePortfolioSlug,
+} from '@/lib/privacySafePortfolio';
 
 interface Portfolio {
   id: number;
@@ -109,7 +113,7 @@ const getTechnology = (keywords: any[]): string[] => {
               >
                 <div class="overflow-hidden w-full h-[180px] sm:h-[200px] md:h-[280px]">
                   <img
-                    src={strapiImage(item.image?.url)}
+                    src={privacySafePortfolioImage(strapiImage(item.image?.url))}
                     alt={item.title}
                     class="object-cover w-full h-full transition-transform duration-300 group-hover:scale-110 opacity-90"
                     height="400"
@@ -131,7 +135,7 @@ const getTechnology = (keywords: any[]): string[] => {
                   </p>
                   
                   <a 
-                    href={`/portfolio/${item.slug}`}
+                    href={`/portfolio/${privacySafePortfolioSlug(item.slug)}`}
                     class="inline-flex items-center text-customRed hover:text-customRed/80 font-medium text-sm sm:text-base transition-colors duration-300 mt-auto group/link"
                   >
                     <span>→ View case study</span>
@@ -145,4 +149,3 @@ const getTechnology = (keywords: any[]): string[] => {
     </div>
   )}
 </section>
-
