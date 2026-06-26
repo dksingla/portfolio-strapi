@@ -1,4 +1,6 @@
 ---
+import { sanitizePublicProofText } from '@/lib/publicProofSanitizer';
+
 interface Client {
   id: number;
   name: string;
@@ -45,8 +47,8 @@ clientsData?.forEach((item: any) => {
   reviewItems.forEach((review: any) => {
     transformedClientsData[categoryTitle].push({
       id: review.id,
-      name: review.name,
-      description: review.description,
+      name: sanitizePublicProofText(review.name || ''),
+      description: sanitizePublicProofText(review.description || ''),
     });
   });
 });
@@ -145,4 +147,3 @@ const firstOption = options[0] || '';
     });
   });
 </script>
-
