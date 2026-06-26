@@ -1,4 +1,6 @@
 ---
+import { sanitizePublicProofText } from '@/lib/publicProofSanitizer';
+
 interface Review {
   id: number;
   name: string;
@@ -43,7 +45,7 @@ const {
     {testimonials.map((testimonial) => {
       // Get the first review from each testimonial
       const firstReview = testimonial.reviews?.review?.[0];
-      const category = testimonial.reviews?.title || 'Review';
+      const category = sanitizePublicProofText(testimonial.reviews?.title || 'Review');
       
       // Skip if no review data
       if (!firstReview) return null;
@@ -61,10 +63,10 @@ const {
           <div class="text-[13px] font-bold uppercase tracking-[2px] text-customRed mb-5 inline-block">
             {category}
           </div>
-          <p class="text-base sm:text-lg leading-relaxed text-light-gray italic flex-grow" set:html={firstReview.description} />
+          <p class="text-base sm:text-lg leading-relaxed text-light-gray italic flex-grow" set:html={sanitizePublicProofText(firstReview.description || '')} />
           <div class="flex items-center justify-between mt-6 pt-5 border-t border-border">
             <div class="text-base font-semibold text-white">
-              {firstReview.name}
+              {sanitizePublicProofText(firstReview.name || '')}
             </div>
             <div class="flex gap-1">
               <span class="text-star-yellow text-lg">★</span>
@@ -90,4 +92,3 @@ const {
     }
   }
 </style>
-
