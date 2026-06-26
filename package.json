@@ -14,6 +14,7 @@
     "seed": "cd strapi && yarn strapi import -f ./data/export_20250116105447.tar.gz --force",
     "export": "cd strapi && yarn strapi export --no-encrypt -f ./data/export_20250116105447",
     "content:seo-pages": "node scripts/upsert-deepak-tech-seo-content.mjs",
+    "content:anonymize-proof": "node scripts/anonymize-public-proof-content.mjs",
     "repo:upstream": "git fetch upstream && git merge upstream/main",
     "check:format": "prettier . --check --cache",
     "fix:format": "prettier . --write --cache",

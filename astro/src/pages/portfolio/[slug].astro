@@ -4,6 +4,11 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import { fetchContentType } from '@/lib/strapi';
 import { generateMetadataObject } from '@/lib/metadata';
 import { strapiImage } from '@/lib/strapiImage';
+import {
+  hasSensitivePublicUrl,
+  privacySafePortfolioImage,
+  privacySafePortfolioSlug,
+} from '@/lib/privacySafePortfolio';
 
 export const prerender = true
 
@@ -29,7 +34,7 @@ export async function getStaticPaths() {
     const paths = portfoliosArray
       .filter((portfolio: any) => portfolio?.slug)
       .map((portfolio: any) => ({
-        params: { slug: portfolio.slug },
+        params: { slug: privacySafePortfolioSlug(portfolio.slug) },
         props: { portfolioSlug: portfolio.slug },
       }));
 
@@ -51,7 +56,7 @@ try {
     {
       filters: {
         slug: {
-          $eq: slug || portfolioSlug,
+          $eq: portfolioSlug || slug,
         },
       },
       populate: {
@@ -83,10 +88,10 @@ const transformedPortfolio = {
   projectcategory: portfolio.projectcategory,
   featuredImage: {
     node: {
-      sourceUrl: strapiImage(portfolio.image?.url),
+      sourceUrl: privacySafePortfolioImage(strapiImage(portfolio.image?.url)),
     },
   },
-  link: portfolio.projectUrl || '',
+  link: hasSensitivePublicUrl(portfolio.projectUrl) ? '' : portfolio.projectUrl || '',
   intro: portfolio.intro || '',
   solution: portfolio.solution || '',
   problem: portfolio.problem || '',
