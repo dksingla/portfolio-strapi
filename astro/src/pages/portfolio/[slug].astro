@@ -88,7 +88,7 @@ const transformedPortfolio = {
   projectcategory: portfolio.projectcategory,
   featuredImage: {
     node: {
-      sourceUrl: privacySafePortfolioImage(strapiImage(portfolio.image?.url)),
+      sourceUrl: privacySafePortfolioImage(strapiImage(portfolio.image?.url), portfolio.slug),
     },
   },
   link: hasSensitivePublicUrl(portfolio.projectUrl) ? '' : portfolio.projectUrl || '',
