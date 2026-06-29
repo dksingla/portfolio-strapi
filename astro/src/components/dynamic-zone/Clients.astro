@@ -18,8 +18,15 @@ interface Props {
 
 const { testimonials = [] } = Astro.props;
 
+const genericProofLabels = new Set(['python', 'wordpress']);
+
+const normalizeProofLabel = (value: string): string => {
+  const label = sanitizePublicProofText(value || 'Client feedback');
+  return genericProofLabels.has(label.toLowerCase()) ? 'Client feedback' : label;
+};
+
 const proofItems = testimonials.flatMap((item: any) => {
-  const category = sanitizePublicProofText(item.reviews?.title || 'Client collaboration');
+  const category = normalizeProofLabel(item.reviews?.title || 'Client feedback');
   return (item.reviews?.review || []).map((review: any) => ({
     id: review.id,
     category,
