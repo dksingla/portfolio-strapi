@@ -18,8 +18,14 @@ const {
   note = '',
 } = Astro.props;
 
-const altHtml = richTextToHtml(alt);
-const noteHtml = richTextToHtml(note);
+const publicEmail = 'hi@deepak.tech';
+const normalizePublicEmail = (html: string) =>
+  html
+    .replaceAll('deepak.stoic@gmail.com', publicEmail)
+    .replaceAll('mailto:deepak.stoic@gmail.com', `mailto:${publicEmail}`);
+
+const altHtml = normalizePublicEmail(richTextToHtml(alt));
+const noteHtml = normalizePublicEmail(richTextToHtml(note));
 
 const siteKey = import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY;
 const apiUrl = import.meta.env.STRAPI_URL;
@@ -61,4 +67,3 @@ const apiUrl = import.meta.env.STRAPI_URL;
     </div>
   </div>
 </section>
-
