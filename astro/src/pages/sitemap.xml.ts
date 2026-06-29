@@ -1,7 +1,6 @@
 import type { APIRoute } from "astro";
 import { fetchContentType } from "@/lib/strapi";
 import { privacySafePortfolioSlug } from "@/lib/privacySafePortfolio";
-import { isPublicArticle } from "@/lib/publicContentFilters";
 
 export const prerender = true;
 
@@ -80,7 +79,7 @@ export const GET: APIRoute = async () => {
       (page) => page.slug.startsWith("services-"),
       (slug) => slug.slice("services-".length),
     ),
-    getItems("articles", "/blog/", [], isPublicArticle),
+    getItems("articles", "/blog/"),
     getItems(
       "portfolio-pages",
       "/portfolio/",

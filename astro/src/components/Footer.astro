@@ -1,5 +1,4 @@
 ---
-import Logo from '@/components/Logo.astro';
 import LinkSection from './footer/LinkSection.astro';
 
 interface Props {
@@ -8,25 +7,7 @@ interface Props {
 
 const { data } = Astro.props;
 const currentYear = new Date().getFullYear();
-const placeholderFooterPattern = /launchpad|strapi inc|strapijs|strapi\/launchpad/i;
-const isPlaceholderFooter = placeholderFooterPattern.test(
-  [
-    data?.description,
-    data?.copyright,
-    ...(data?.social_media_links || []).map((link: any) => link?.URL),
-  ]
-    .filter(Boolean)
-    .join(' ')
-);
-const footerData = isPlaceholderFooter
-  ? {
-      ...data,
-      description:
-        'SaaS architecture, full-stack development, and AI-enabled platform delivery for startups and product teams.',
-      copyright: 'Deepak Kumar',
-      social_media_links: [],
-    }
-  : data;
+const footerData = data;
 const hasSocialLinks = footerData?.social_media_links?.length > 0;
 ---
 

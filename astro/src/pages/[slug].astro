@@ -48,7 +48,6 @@ export async function getStaticPaths() {
 // Get the slug from Astro params
 const { slug } = Astro.params;
 const { pageSlug } = Astro.props;
-const pageKey = String(slug || pageSlug || '');
 
 // Fetch page data based on slug
 let pageData;
@@ -74,30 +73,8 @@ if (!pageData) {
 
 // Generate metadata from SEO data
 const seo = pageData?.seo;
-const metadataFallbacks: Record<string, Parameters<typeof generateMetadataObject>[1]> = {
-  client: {
-    metaTitle: 'Client Work & Testimonials | Deepak',
-    metaDescription:
-      'See client feedback and collaboration highlights from SaaS, AI, web, mobile, and cloud platform projects delivered by Deepak.',
-    canonicalURL: 'https://deepak.tech/client',
-    ogTitle: 'Client Work & Testimonials | Deepak',
-    ogDescription:
-      'See client feedback and collaboration highlights from SaaS, AI, web, mobile, and cloud platform projects delivered by Deepak.',
-  },
-  resume: {
-    metaTitle: 'SaaS Architect Resume | Deepak Kumar',
-    metaDescription:
-      'SaaS architect, full-stack and AI developer with 15+ years of experience building React, Node.js, AWS, GraphQL, and AI products.',
-    canonicalURL: 'https://deepak.tech/resume',
-    ogTitle: 'SaaS Architect Resume | Deepak Kumar',
-    ogDescription:
-      'SaaS architect, full-stack and AI developer with 15+ years of experience building React, Node.js, AWS, GraphQL, and AI products.',
-  },
-};
-const forceFallbackMetadata = new Set(['client', 'resume']);
 const metadata = generateMetadataObject(
-  forceFallbackMetadata.has(pageKey) ? undefined : seo,
-  metadataFallbacks[pageKey]
+  seo
 );
 
 const dynamicZone = pageData?.dynamic_zone;

@@ -4,7 +4,6 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import DynamicZoneManager from '@/components/dynamic-zone/DynamicZoneManager.astro';
 import { fetchContentType } from '@/lib/strapi';
 import { generateMetadataObject } from '@/lib/metadata';
-import { isPublicArticle } from '@/lib/publicContentFilters';
 import { strapiImage } from '@/lib/strapiImage';
 import { richTextToHtml } from '@/lib/richTextToHtml';
 
@@ -28,7 +27,7 @@ export async function getStaticPaths() {
     }
 
     const paths = articlesArray
-      .filter(isPublicArticle)
+      .filter((article: any) => article?.slug)
       .map((article: any) => ({
         params: { slug: article.slug },
         props: { articleSlug: article.slug },
@@ -71,7 +70,7 @@ try {
   console.error('❌ Error fetching article:', error);
 }
 
-if (!article || !isPublicArticle(article)) {
+if (!article?.slug) {
   return Astro.redirect('/404');
 }
 

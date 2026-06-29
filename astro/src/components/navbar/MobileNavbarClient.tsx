@@ -42,14 +42,20 @@ export const MobileNavbarClient = ({
               {navItem.text}
             </a>
           ))}
-          <a
-            href="https://appt.link/deepak/30-minute-meeting"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-white text-customBg px-6 py-3 rounded-lg font-semibold text-base hover:bg-gray-100 transition-colors mt-4"
-          >
-            Schedule a Meeting
-          </a>
+          {rightNavbarItems
+            .filter((navItem) => navItem?.text && navItem?.URL)
+            .map((navItem, idx) => (
+              <a
+                key={`right-link-${idx}`}
+                href={navItem.URL}
+                target={navItem.target}
+                rel={navItem.target === '_blank' ? 'noopener noreferrer' : undefined}
+                className="bg-white text-customBg px-6 py-3 rounded-lg font-semibold text-base hover:bg-gray-100 transition-colors mt-4"
+                onClick={() => setIsOpen(false)}
+              >
+                {navItem.text}
+              </a>
+            ))}
         </div>
       )}
     </>

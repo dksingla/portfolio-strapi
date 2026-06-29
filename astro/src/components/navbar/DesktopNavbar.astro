@@ -1,7 +1,5 @@
 ---
-import Logo from '@/components/Logo.astro';
 import NavbarItem from '@/components/NavbarItem.astro';
-import AppointletButton from '@/components/AppointletButton.astro';
 
 interface Props {
   leftNavbarItems: {
@@ -17,7 +15,7 @@ interface Props {
   logo: any;
 }
 
-const { leftNavbarItems, rightNavbarItems, logo } = Astro.props;
+const { leftNavbarItems, rightNavbarItems } = Astro.props;
 ---
 
 <div class="w-full flex relative justify-center px-4 py-3 mx-auto">
@@ -29,10 +27,20 @@ const { leftNavbarItems, rightNavbarItems, logo } = Astro.props;
         </NavbarItem>
       ))}
     </div>
-    <AppointletButton
-      name="Schedule a Meeting"
-      schedulingUrl="https://appt.link/deepak/30-minute-meeting"
-    />
+    {rightNavbarItems
+      .filter((item) => item?.text && item?.URL)
+      .map((item) => (
+        <a
+          href={item.URL}
+          target={item.target || undefined}
+          rel={item.target === '_blank' ? 'noopener noreferrer' : undefined}
+          class="rn-button inline-flex items-center justify-center gap-2 relative z-[2]"
+        >
+          <span>{item.text}</span>
+          <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </a>
+      ))}
   </div>
 </div>
-

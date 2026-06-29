@@ -98,5 +98,5 @@ npm run seed
 
 ## Notes
 
-- The root `package.json` still contains a few legacy `next` naming references from the original LaunchPad template. The active frontend directory is `astro/`.
+- The root `package.json` still contains a few legacy `next` command names from the original template. The active frontend directory is `astro/`.
 - Keep Strapi schema changes and Astro rendering changes documented together; many frontend routes depend directly on Strapi content types and dynamic-zone components.

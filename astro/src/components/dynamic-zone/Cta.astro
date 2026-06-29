@@ -13,14 +13,14 @@ interface Props {
 const {
   heading = "",
   description = '',
-  buttonText = 'Book a Free Consultation Call',
+  buttonText = '',
   schedulingUrl = 'https://appt.link/deepak/30-minute-meeting',
 } = Astro.props;
 
 const ctaButtonText =
   typeof buttonText === 'string' && buttonText.trim().length > 0
     ? buttonText.trim()
-    : 'Book a Free Consultation Call';
+    : undefined;
 ---
 
 <section class="max-w-[1200px] mx-auto px-5 sm:px-10 md:px-[60px] py-16 md:py-16 lg:py-20">
