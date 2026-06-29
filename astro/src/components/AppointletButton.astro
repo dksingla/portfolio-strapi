@@ -1,6 +1,6 @@
 ---
 interface Props {
-  name: string;
+  name?: string;
   schedulingUrl: string;
   class?: string;
 }
@@ -10,22 +10,29 @@ const {
   schedulingUrl,
   class: className = '',
 } = Astro.props;
+
+const fallbackName = 'Book a Free Consultation Call';
+const buttonLabel =
+  typeof name === 'string' && name.trim().length > 0
+    ? name.trim()
+    : fallbackName;
 ---
 
 <a
   href={schedulingUrl}
   target="_blank"
   rel="noopener noreferrer"
-  class={`rn-button inline-block relative z-[2] ${className}`.trim()}
+  class={`rn-button inline-flex items-center justify-center gap-2 relative z-[2] ${className}`.trim()}
 >
   <slot>
-    {name}
+    <span>{buttonLabel}</span>
   </slot>
   <svg
-    class="w-5 h-5 inline-block ml-2"
+    class="h-5 w-5 shrink-0"
     fill="none"
     stroke="currentColor"
     viewBox="0 0 24 24"
+    aria-hidden="true"
   >
     <path
       stroke-linecap="round"
@@ -35,4 +42,3 @@ const {
     />
   </svg>
 </a>
-

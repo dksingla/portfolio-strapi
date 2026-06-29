@@ -150,7 +150,10 @@ body {
 
 /* Button Styles */
 .rn-button {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   padding: 15px 35px;
   list-style: none;
   text-decoration: none;
@@ -162,6 +165,8 @@ body {
   position: relative;
   z-index: 2;
   font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
   border: 0 none;
 }
 
