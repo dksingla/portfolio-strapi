@@ -6,7 +6,15 @@ const sensitiveUrlTerms = [
   "flirt",
 ];
 
-const safePortfolioImage = "/images/services/services-overview.webp";
+const defaultSafePortfolioImage = "/images/services/services-overview.webp";
+
+const safePortfolioImageBySlug: Record<string, string> = {
+  pfscores: "/images/services/services-overview.webp",
+  "sanal-drone": "/images/services/ai-saas-integration.webp",
+  "mobile-dating-app": "/images/services/ai-saas-integration.webp",
+  "financial-scoring-saas": "/images/services/services-overview.webp",
+  "ai-video-commerce-platform": "/images/services/ai-saas-integration.webp",
+};
 
 const slugMap: Record<string, string> = {
   pfscores: "financial-scoring-saas",
@@ -14,12 +22,14 @@ const slugMap: Record<string, string> = {
   "mobile-dating-app": "ai-mobile-matching-platform",
 };
 
-export function privacySafePortfolioImage(url: string | undefined): string {
-  if (!url) return safePortfolioImage;
+export function privacySafePortfolioImage(url: string | undefined, slug?: string): string {
+  const safeImageForSlug = slug ? safePortfolioImageBySlug[slug] : undefined;
+
+  if (!url) return safeImageForSlug || defaultSafePortfolioImage;
 
   const lowerUrl = url.toLowerCase();
   if (sensitiveUrlTerms.some((term) => lowerUrl.includes(term))) {
-    return safePortfolioImage;
+    return safeImageForSlug || defaultSafePortfolioImage;
   }
 
   return url;
