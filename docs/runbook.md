@@ -50,17 +50,11 @@ yarn export
 
 The seed/export commands use the data export configured under `strapi/`.
 
-## SEO Service Content Upsert
+## Content Updates
 
-The SEO service pages and related blog content are maintained by:
+Public page copy, SEO content, navigation, footer links, service CTAs, and blog publication state are maintained in Strapi.
 
-```bash
-node scripts/upsert-deepak-tech-seo-content.mjs
-```
-
-Set `STRAPI_URL` and `PUBLIC_SITE_URL` for the target environment. For writes, provide either `STRAPI_WRITE_TOKEN`/`STRAPI_API_TOKEN` or `STRAPI_MCP_AUTHORIZATION`.
-
-When the script writes fields that were added to Strapi schemas, deploy Strapi first, then run the upsert. Otherwise Strapi may reject or ignore fields that the live schema does not know yet.
+Use Strapi MCP or the Strapi admin for production content updates. Astro should render CMS data and should not hardcode production copy as a fallback for editable content.
 
 ## Build Checks
 

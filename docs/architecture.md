@@ -57,7 +57,7 @@ Important files:
 
 Key content areas include pages, articles, categories, portfolios, portfolio pages, products, product pages, testimonials, FAQs, redirections, logo/global records, and contact form submissions.
 
-`scripts/upsert-deepak-tech-seo-content.mjs` maintains the SEO service pages, related blog posts, and internal links. It supports direct Strapi API writes with `STRAPI_WRITE_TOKEN`/`STRAPI_API_TOKEN` or MCP writes with `STRAPI_MCP_AUTHORIZATION`. When service-page schema fields change, deploy Strapi first, then rerun this script so production content can store the new fields.
+Public page copy, SEO content, navigation, footer links, service CTAs, and blog publication state are maintained in Strapi. Use Strapi MCP or the Strapi admin for content changes; keep Astro focused on rendering CMS data.
 
 ## Data Coupling
 
@@ -70,4 +70,4 @@ Astro route rendering is tightly coupled to Strapi schema names and dynamic-zone
 
 ## Known Legacy Naming
 
-The repository started from the Strapi LaunchPad example. Some root scripts and README language historically referenced Next.js. The current frontend is Astro.
+The repository started from a Strapi template, but the current production frontend is Astro.

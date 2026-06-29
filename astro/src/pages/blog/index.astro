@@ -3,7 +3,6 @@ import { format } from 'date-fns';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { fetchContentType } from '@/lib/strapi';
 import { generateMetadataObject } from '@/lib/metadata';
-import { isPublicArticle } from '@/lib/publicContentFilters';
 import { strapiImage } from '@/lib/strapiImage';
 
 // Prerender this page at build time
@@ -34,7 +33,7 @@ const metadata = generateMetadataObject(seo, {
   ogDescription:
     'Practical notes on SaaS architecture, AI-enabled products, cloud platforms, performance, and full-stack development from Deepak.',
 });
-const articlesData = (articles?.data || []).filter(isPublicArticle);
+const articlesData = articles?.data || [];
 
 // Helper function
 const truncate = (str: string, length: number) => {

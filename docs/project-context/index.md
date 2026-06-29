@@ -24,7 +24,7 @@
 - `sitemap.xml` includes core routes, CMS pages, blog posts, and portfolio case studies.
 - Service pages use `dynamic-zone.service-page`, rendered by `astro/src/components/dynamic-zone/ServicePage.astro`, with optional `eyebrow`, `imageUrl`, `imageAlt`, and `imageCaption` fields.
 - Service-page local images live under `astro/public/images/services/` as responsive WebP variants and are referenced from Strapi content by `/images/services/...` URLs.
-- SEO service content and internal links are maintained by `scripts/upsert-deepak-tech-seo-content.mjs`; deploy Strapi schema changes before running it against production.
+- Public page copy, SEO content, navigation, footer links, service CTAs, and blog publication state are maintained in Strapi. Use Strapi MCP or the Strapi admin for content changes; keep Astro focused on rendering CMS data.
 
 ## Docs
 

@@ -32,7 +32,7 @@ const {
   bio = '',
   cta = [],
   profileImage,
-  buttonText = ' Book a Free Consultation Call',
+  buttonText = '',
   schedulingUrl = 'https://appt.link/deepak/30-minute-meeting',
 } = Astro.props;
 
@@ -104,4 +104,3 @@ const bioBadges = bio ? bio.split('·').map(item => item.trim()).filter(item => 
     </div>
   </div>
 </section>
-

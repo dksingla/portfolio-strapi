@@ -1,117 +1,141 @@
 ---
-const focusAreas = [
-  "SaaS architecture and system design",
-  "React, Next.js, Node.js, and GraphQL delivery",
-  "AWS Lambda, API Gateway, S3, CloudFront, DynamoDB, RDS, ECS, and CI/CD",
-  "AI-enabled product workflows, media pipelines, and automation",
-  "Performance, reliability, and platform modernization",
-];
+interface ResumeCard {
+  title?: string;
+  subTitle?: string;
+  content?: string;
+}
 
-const projectHighlights = [
-  {
-    name: "Financial scoring SaaS",
-    detail:
-      "Designed backend architecture and scoring workflows for a financial scoring SaaS, improving API latency by 50%.",
-  },
-  {
-    name: "AI mobile matching platform",
-    detail:
-      "Built backend APIs, matching flows, media uploads, and mobile notification services for an AI dating app.",
-  },
-  {
-    name: "AI video automation platform",
-    detail:
-      "Delivered AI video automation using FFmpeg, AWS Lambda, SQS, S3, and ML integrations, reducing generation time by 70%.",
-  },
-  {
-    name: "Document automation app",
-    detail:
-      "Rebuilt a document automation app with AWS Lambda and DynamoDB, reducing load time from 60 seconds to 3 seconds.",
-  },
-];
+interface SkillInfo {
+  name?: string;
+}
 
-const skills = [
-  "React",
-  "Next.js",
-  "TypeScript",
-  "Node.js",
-  "NestJS",
-  "GraphQL",
-  "AWS",
-  "PostgreSQL",
-  "MongoDB",
-  "DynamoDB",
-  "Serverless",
-  "AI integrations",
-];
+interface SkillGroup {
+  title?: string;
+  skillInfo?: SkillInfo[];
+}
+
+interface ResumeSection {
+  time?: string;
+  heading?: string;
+  card?: ResumeCard[];
+}
+
+interface Props {
+  top_heading?: string;
+  main_heading?: string;
+  experience?: {
+    education?: ResumeSection;
+    experience?: ResumeSection;
+    skills?: {
+      skill?: SkillGroup[];
+    };
+  };
+}
+
+const {
+  top_heading = '',
+  main_heading = '',
+  experience,
+} = Astro.props;
+
+const focusSection = experience?.education;
+const proofSection = experience?.experience;
+const skillGroups = experience?.skills?.skill || [];
+const primarySkills = skillGroups[0];
+const supportingSkills = skillGroups.slice(1);
 ---
 
 <section class="bg-customBg px-5 py-16 md:px-10 md:py-28">
   <div class="mx-auto max-w-6xl">
     <div class="mb-12 max-w-3xl">
-      <p class="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-customRed">
-        15+ years building production systems
-      </p>
-      <h1 class="mb-6 text-4xl font-extrabold leading-tight text-customText md:text-6xl">
-        SaaS Architect, Full-Stack & AI Developer
-      </h1>
-      <p class="text-lg leading-relaxed text-light-gray md:text-xl">
-        I help founders and product teams design, build, and scale SaaS platforms
-        with practical architecture, reliable delivery, and AI capabilities that
-        support real product workflows.
-      </p>
+      {top_heading && (
+        <p class="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-customRed">
+          {top_heading}
+        </p>
+      )}
+      {main_heading && (
+        <h1 class="mb-6 text-4xl font-extrabold leading-tight text-customText md:text-6xl">
+          {main_heading}
+        </h1>
+      )}
     </div>
 
-    <div class="grid gap-6 md:grid-cols-3">
-      <div class="rounded-xl border border-border bg-bg-overlay p-6">
-        <div class="mb-2 text-4xl font-bold text-customRed">15+</div>
-        <p class="text-sm font-semibold uppercase tracking-wide text-muted">Years experience</p>
-      </div>
-      <div class="rounded-xl border border-border bg-bg-overlay p-6">
-        <div class="mb-2 text-4xl font-bold text-customRed">100%</div>
-        <p class="text-sm font-semibold uppercase tracking-wide text-muted">Job Success on Upwork</p>
-      </div>
-      <div class="rounded-xl border border-border bg-bg-overlay p-6">
-        <div class="mb-2 text-4xl font-bold text-customRed">Top Rated+</div>
-        <p class="text-sm font-semibold uppercase tracking-wide text-muted">Long-term delivery partner</p>
-      </div>
+    <div class="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+      {focusSection?.card?.length ? (
+        <div class="rounded-xl border border-border bg-bg-overlay p-6 md:p-8">
+          <p class="mb-2 text-sm font-semibold uppercase tracking-[0.16em] text-customRed">
+            {focusSection.time}
+          </p>
+          <h2 class="mb-6 text-2xl font-bold text-customText">{focusSection.heading}</h2>
+          <ul class="space-y-4">
+            {focusSection.card.map((item) => (
+              <li class="flex gap-3 text-light-gray">
+                <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-customRed"></span>
+                <span>
+                  <strong class="block text-white">{item.title}</strong>
+                  {item.content && <span class="mt-1 block">{item.content}</span>}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
+      {proofSection?.card?.length ? (
+        <div class="rounded-xl border border-border bg-bg-overlay p-6 md:p-8">
+          <p class="mb-2 text-sm font-semibold uppercase tracking-[0.16em] text-customRed">
+            {proofSection.time}
+          </p>
+          <h2 class="mb-6 text-2xl font-bold text-customText">{proofSection.heading}</h2>
+          <div class="space-y-6">
+            {proofSection.card.map((project) => (
+              <div>
+                {project.title && (
+                  <h3 class="mb-1 text-lg font-semibold text-white">{project.title}</h3>
+                )}
+                {project.subTitle && (
+                  <p class="mb-2 text-sm font-semibold uppercase tracking-wide text-muted">
+                    {project.subTitle}
+                  </p>
+                )}
+                {project.content && <p class="leading-relaxed text-light-gray">{project.content}</p>}
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : null}
     </div>
 
-    <div class="mt-12 grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-      <div class="rounded-xl border border-border bg-bg-overlay p-6 md:p-8">
-        <h2 class="mb-6 text-2xl font-bold text-customText">Core Focus</h2>
-        <ul class="space-y-4">
-          {focusAreas.map((item) => (
-            <li class="flex gap-3 text-light-gray">
-              <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-customRed"></span>
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div class="rounded-xl border border-border bg-bg-overlay p-6 md:p-8">
-        <h2 class="mb-6 text-2xl font-bold text-customText">Selected Proof Points</h2>
-        <div class="space-y-6">
-          {projectHighlights.map((project) => (
-            <div>
-              <h3 class="mb-2 text-lg font-semibold text-white">{project.name}</h3>
-              <p class="leading-relaxed text-light-gray">{project.detail}</p>
-            </div>
+    {primarySkills?.skillInfo?.length ? (
+      <div class="mt-8 rounded-xl border border-border bg-bg-overlay p-6 md:p-8">
+        <h2 class="mb-5 text-2xl font-bold text-customText">{primarySkills.title}</h2>
+        <div class="flex flex-wrap gap-3">
+          {primarySkills.skillInfo.map((skill) => (
+            skill.name && (
+              <span class="rounded-lg border border-border px-3 py-2 text-sm text-light-gray">
+                {skill.name}
+              </span>
+            )
           ))}
         </div>
       </div>
-    </div>
+    ) : null}
 
-    <div class="mt-8 rounded-xl border border-border bg-bg-overlay p-6 md:p-8">
-      <h2 class="mb-5 text-2xl font-bold text-customText">Technical Stack</h2>
-      <div class="flex flex-wrap gap-3">
-        {skills.map((skill) => (
-          <span class="rounded-lg border border-border px-3 py-2 text-sm text-light-gray">
-            {skill}
-          </span>
-        ))}
-      </div>
-    </div>
+    {supportingSkills.map((group) => (
+      group.skillInfo?.length ? (
+        <div class="mt-8 rounded-xl border border-border bg-bg-overlay p-6 md:p-8">
+          <h2 class="mb-5 text-2xl font-bold text-customText">{group.title}</h2>
+          <div class="flex flex-wrap gap-3">
+            {group.skillInfo.map((skill) => (
+              skill.name && (
+                <span class="rounded-lg border border-border px-3 py-2 text-sm text-light-gray">
+                  {skill.name}
+                </span>
+              )
+            ))}
+          </div>
+        </div>
+      ) : null
+    ))}
   </div>
 </section>
