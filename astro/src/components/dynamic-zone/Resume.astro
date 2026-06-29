@@ -1,267 +1,117 @@
 ---
-interface Education {
-  id: number;
-  title: string;
-  college: string;
-  rating: string;
-  description: string;
-}
+const focusAreas = [
+  "SaaS architecture and system design",
+  "React, Next.js, Node.js, and GraphQL delivery",
+  "AWS Lambda, API Gateway, S3, CloudFront, DynamoDB, RDS, ECS, and CI/CD",
+  "AI-enabled product workflows, media pipelines, and automation",
+  "Performance, reliability, and platform modernization",
+];
 
-interface ExperienceItem {
-  id: number;
-  title: string;
-  college: string;
-  rating: string;
-  description: string;
-}
+const projectHighlights = [
+  {
+    name: "Financial scoring SaaS",
+    detail:
+      "Designed backend architecture and scoring workflows for a financial scoring SaaS, improving API latency by 50%.",
+  },
+  {
+    name: "AI mobile matching platform",
+    detail:
+      "Built backend APIs, matching flows, media uploads, and mobile notification services for an AI dating app.",
+  },
+  {
+    name: "AI video automation platform",
+    detail:
+      "Delivered AI video automation using FFmpeg, AWS Lambda, SQS, S3, and ML integrations, reducing generation time by 70%.",
+  },
+  {
+    name: "Document automation app",
+    detail:
+      "Rebuilt a document automation app with AWS Lambda and DynamoDB, reducing load time from 60 seconds to 3 seconds.",
+  },
+];
 
-interface Skill {
-  id: number;
-  name: string;
-  percent: number;
-}
-
-interface Props {
-  top_heading?: string;
-  main_heading?: string;
-  experience?: {
-    education: {
-      time: string;
-      heading: string;
-      card: Array<{
-        id: number;
-        title: string;
-        subTitle: string;
-        content: string;
-        rating: string;
-      }>;
-    };
-    experience: {
-      time: string;
-      heading: string;
-      card: Array<{
-        id: number;
-        title: string;
-        subTitle: string;
-        content: string;
-        rating: string;
-      }>;
-    };
-    skills: {
-      skill: Array<{
-        id: number;
-        title: string;
-        skillInfo: Array<{
-          id: number;
-          name: string;
-          percentage: string;
-        }>;
-      }>;
-    };
-  };
-}
-
-const {
-  top_heading,
-  main_heading,
-  experience,
-} = Astro.props;
-
-// Transform data to match component interfaces
-const educationData: Education[] =
-  experience?.education?.card?.map((item) => ({
-    id: item.id,
-    title: item.title,
-    college: item.subTitle,
-    rating: item.rating,
-    description: item.content,
-  })) || [];
-
-const experienceTop: { time: string; heading: string } = {
-  time: experience?.experience?.time || '',
-  heading: experience?.experience?.heading || '',
-};
-
-const educationTop: { time: string; heading: string } = {
-  time: experience?.education?.time || '',
-  heading: experience?.education?.heading || '',
-};
-
-const experienceData: ExperienceItem[] =
-  experience?.experience?.card?.map((item) => ({
-    id: item.id,
-    title: item.title,
-    college: item.subTitle,
-    rating: item.rating,
-    description: item.content,
-  })) || [];
-
-const skillsData: { [key: string]: Skill[] } = {};
-experience?.skills?.skill?.forEach((skillGroup) => {
-  const categoryName = skillGroup.title.toLowerCase().replace(' skills', '');
-  skillsData[categoryName] = skillGroup.skillInfo.map((skill) => ({
-    id: skill.id,
-    name: skill.name,
-    percent: parseInt(skill.percentage),
-  }));
-});
-
-const formatCategoryTitle = (key: string): string => {
-  return key.charAt(0).toUpperCase() + key.slice(1) + ' Skills';
-};
+const skills = [
+  "React",
+  "Next.js",
+  "TypeScript",
+  "Node.js",
+  "NestJS",
+  "GraphQL",
+  "AWS",
+  "PostgreSQL",
+  "MongoDB",
+  "DynamoDB",
+  "Serverless",
+  "AI integrations",
+];
 ---
 
-<div class="bg-customBg flex flex-col">
-  <div class="container mx-auto md:py-40 py-10">
-    <div class="text-center mb-12">
-      <p class="text-customRed uppercase text-sm font-light text-center">
-        {top_heading}
+<section class="bg-customBg px-5 py-16 md:px-10 md:py-28">
+  <div class="mx-auto max-w-6xl">
+    <div class="mb-12 max-w-3xl">
+      <p class="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-customRed">
+        15+ years building production systems
       </p>
-      <h1 class="text-5xl font-extrabold text-customText my-5">
-        {main_heading}
+      <h1 class="mb-6 text-4xl font-extrabold leading-tight text-customText md:text-6xl">
+        SaaS Architect, Full-Stack & AI Developer
       </h1>
+      <p class="text-lg leading-relaxed text-light-gray md:text-xl">
+        I help founders and product teams design, build, and scale SaaS platforms
+        with practical architecture, reliable delivery, and AI capabilities that
+        support real product workflows.
+      </p>
     </div>
 
-    <!-- Tab Buttons -->
-    <div class="flex flex-col md:flex-row justify-center items-center mb-20 gap-4 md:gap-8 px-4 md:px-5">
-      <button
-        id="experience-tab"
-        class="w-full max-w-80 py-5 bg-customBg text-lg font-semibold shadow-lg rounded-xl shadow-zinc-600 text-customRed"
-      >
-        Experience
-      </button>
-      <button
-        id="skills-tab"
-        class="w-full max-w-80 py-5 bg-customBg text-lg font-semibold shadow-lg rounded-xl text-customText"
-      >
-        Professional Skills
-      </button>
-    </div>
-
-    <!-- Experience Content -->
-    <div id="experience-content" class="tab-content">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 relative ml-2">
-        <!-- Education Column -->
-        <div class="mb:px-0 px-2">
-          <p class="text-customRed text-sm font-light mb-3">
-            {educationTop.time}
-          </p>
-          <h3 class="text-4xl font-bold text-customText mb-10">
-            {educationTop.heading}
-          </h3>
-          <div class="space-y-8 md:ml-6 mx-3">
-            {educationData.map((edu) => (
-              <div class="bg-customBg p-6 rounded-lg shadow-lg border border-gray-800">
-                <div class="flex justify-between items-start mb-4">
-                  <div class="flex-1">
-                    <h4 class="text-xl font-semibold text-white mb-2">{edu.title}</h4>
-                    <p class="text-customRed text-sm font-medium">{edu.college}</p>
-                  </div>
-                  <div class="text-right">
-                    <span class="text-2xl font-bold text-customRed">{edu.rating}</span>
-                    <span class="text-2xl font-bold text-customRed">/5</span>
-                  </div>
-                </div>
-                <p class="text-gray-300 text-sm leading-relaxed">{edu.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <!-- Experience Column -->
-        <div class="mb:px-0 px-2">
-          <p class="text-customRed text-sm font-light mb-3">
-            {experienceTop.time}
-          </p>
-          <h3 class="text-4xl font-bold text-customText mb-10">
-            {experienceTop.heading}
-          </h3>
-          <div class="space-y-8 md:ml-6 mx-3">
-            {experienceData.map((exp) => (
-              <div class="bg-customBg p-6 rounded-lg shadow-lg border border-gray-800">
-                <div class="flex justify-between items-start mb-4">
-                  <div class="flex-1">
-                    <h4 class="text-xl font-semibold text-white mb-2">{exp.title}</h4>
-                    <p class="text-customRed text-sm font-medium">{exp.college}</p>
-                  </div>
-                  <div class="text-right">
-                    <span class="text-2xl font-bold text-customRed">{exp.rating}</span>
-                    <span class="text-2xl font-bold text-customRed">/5</span>
-                  </div>
-                </div>
-                <p class="text-gray-300 text-sm leading-relaxed">{exp.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+    <div class="grid gap-6 md:grid-cols-3">
+      <div class="rounded-xl border border-border bg-bg-overlay p-6">
+        <div class="mb-2 text-4xl font-bold text-customRed">15+</div>
+        <p class="text-sm font-semibold uppercase tracking-wide text-muted">Years experience</p>
+      </div>
+      <div class="rounded-xl border border-border bg-bg-overlay p-6">
+        <div class="mb-2 text-4xl font-bold text-customRed">100%</div>
+        <p class="text-sm font-semibold uppercase tracking-wide text-muted">Job Success on Upwork</p>
+      </div>
+      <div class="rounded-xl border border-border bg-bg-overlay p-6">
+        <div class="mb-2 text-4xl font-bold text-customRed">Top Rated+</div>
+        <p class="text-sm font-semibold uppercase tracking-wide text-muted">Long-term delivery partner</p>
       </div>
     </div>
 
-    <!-- Skills Content -->
-    <div id="skills-content" class="tab-content hidden">
-      <div class="py-10">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {Object.keys(skillsData).map((category) => (
-            <div class="w-full px-4">
-              <h3 class="text-red-500 text-base mb-2 tracking-wide">
-                Features
-              </h3>
-              <h2 class="text-white text-3xl mb-6">
-                {formatCategoryTitle(category)}
-              </h2>
-              {skillsData[category].map((skill) => (
-                <div class="mb-6">
-                  <div class="flex justify-between mb-2">
-                    <p class="text-gray-400 mb-1 capitalize">{skill.name}</p>
-                    <span class="text-white text-sm">{skill.percent}%</span>
-                  </div>
-                  <div class="bg-gray-800 h-2 rounded-xl ml-1">
-                    <div
-                      class="bg-gradient-to-r from-pink-500 to-red-600 h-2 rounded-xl"
-                      style={`width: ${skill.percent}%`}
-                    ></div>
-                  </div>
-                </div>
-              ))}
+    <div class="mt-12 grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+      <div class="rounded-xl border border-border bg-bg-overlay p-6 md:p-8">
+        <h2 class="mb-6 text-2xl font-bold text-customText">Core Focus</h2>
+        <ul class="space-y-4">
+          {focusAreas.map((item) => (
+            <li class="flex gap-3 text-light-gray">
+              <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-customRed"></span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="rounded-xl border border-border bg-bg-overlay p-6 md:p-8">
+        <h2 class="mb-6 text-2xl font-bold text-customText">Selected Proof Points</h2>
+        <div class="space-y-6">
+          {projectHighlights.map((project) => (
+            <div>
+              <h3 class="mb-2 text-lg font-semibold text-white">{project.name}</h3>
+              <p class="leading-relaxed text-light-gray">{project.detail}</p>
             </div>
           ))}
         </div>
       </div>
     </div>
+
+    <div class="mt-8 rounded-xl border border-border bg-bg-overlay p-6 md:p-8">
+      <h2 class="mb-5 text-2xl font-bold text-customText">Technical Stack</h2>
+      <div class="flex flex-wrap gap-3">
+        {skills.map((skill) => (
+          <span class="rounded-lg border border-border px-3 py-2 text-sm text-light-gray">
+            {skill}
+          </span>
+        ))}
+      </div>
+    </div>
   </div>
-</div>
-
-<script>
-  const experienceTab = document.getElementById('experience-tab');
-  const skillsTab = document.getElementById('skills-tab');
-  const experienceContent = document.getElementById('experience-content');
-  const skillsContent = document.getElementById('skills-content');
-
-  function switchTab(tab: 'experience' | 'skills') {
-    if (tab === 'experience') {
-      // Show experience tab
-      experienceContent?.classList.remove('hidden');
-      skillsContent?.classList.add('hidden');
-      
-      // Update button styles
-      experienceTab?.classList.add('shadow-zinc-600', 'text-customRed');
-      experienceTab?.classList.remove('text-customText');
-      skillsTab?.classList.remove('shadow-zinc-600', 'text-customRed');
-      skillsTab?.classList.add('text-customText');
-    } else {
-      // Show skills tab
-      experienceContent?.classList.add('hidden');
-      skillsContent?.classList.remove('hidden');
-      
-      // Update button styles
-      skillsTab?.classList.add('shadow-zinc-600', 'text-customRed');
-      skillsTab?.classList.remove('text-customText');
-      experienceTab?.classList.remove('shadow-zinc-600', 'text-customRed');
-      experienceTab?.classList.add('text-customText');
-    }
-  }
-
-  experienceTab?.addEventListener('click', () => switchTab('experience'));
-  skillsTab?.addEventListener('click', () => switchTab('skills'));
-</script>
-
+</section>
