@@ -1,5 +1,6 @@
 ---
 import { format } from 'date-fns';
+import { isPublicArticle } from '@/lib/publicContentFilters';
 
 interface Article {
   title: string;
@@ -18,48 +19,52 @@ interface Props {
 }
 
 const { heading, sub_heading, articles = [] } = Astro.props;
+const publicArticles = articles.filter(isPublicArticle);
 
 const truncate = (str: string, length: number) => {
   return str.length > length ? str.substring(0, length) + '...' : str;
 };
 ---
 
-<div class="mt-12 pb-20">
-  {heading && <h2 class="text-2xl font-bold text-neutral-200 mb-10">{heading}</h2>}
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-    {articles.map((article) => (
-      <a
-        href={`/blog/${article.slug}`}
-        class="shadow-derek rounded-3xl group border border-transparent hover:border-neutral-800 w-full hover:bg-neutral-900 overflow-hidden hover:scale-[1.02] transition duration-200 p-4 md:p-8"
-      >
-        <div class="flex flex-col justify-between h-full">
-          <div>
-            <div class="flex gap-4 flex-wrap mb-4">
-              {article.categories?.map((category, idx) => (
-                <p
-                  key={`category-${idx}`}
-                  class="text-xs font-bold text-muted px-4 py-2 rounded-full bg-neutral-800 capitalize"
-                >
-                  {category.name}
+{
+  publicArticles.length > 0 && (
+    <div class="mt-12 pb-20">
+      {heading && <h2 class="text-2xl font-bold text-neutral-200 mb-10">{heading}</h2>}
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+        {publicArticles.map((article) => (
+          <a
+            href={`/blog/${article.slug}`}
+            class="shadow-derek rounded-3xl group border border-transparent hover:border-neutral-800 w-full hover:bg-neutral-900 overflow-hidden hover:scale-[1.02] transition duration-200 p-4 md:p-8"
+          >
+            <div class="flex flex-col justify-between h-full">
+              <div>
+                <div class="flex gap-4 flex-wrap mb-4">
+                  {article.categories?.map((category, idx) => (
+                    <p
+                      key={`category-${idx}`}
+                      class="text-xs font-bold text-muted px-4 py-2 rounded-full bg-neutral-800 capitalize"
+                    >
+                      {category.name}
+                    </p>
+                  ))}
+                </div>
+                <p class="text-lg md:text-xl font-bold mb-4 group-hover:text-white transition duration-200">
+                  {article.title}
                 </p>
-              ))}
+                <p class="text-left text-sm md:text-base mt-2 text-muted group-hover:text-neutral-300 transition duration-200">
+                  {truncate(article.description, 200)}
+                </p>
+              </div>
+              <div class="flex space-x-2 items-center mt-6">
+                <div class="h-1 w-1 bg-neutral-300 rounded-full" />
+                <p class="text-neutral-300 text-sm max-w-xl group-hover:text-white transition duration-200">
+                  {format(new Date(article.publishedAt), 'MMMM dd, yyyy')}
+                </p>
+              </div>
             </div>
-            <p class="text-lg md:text-xl font-bold mb-4 group-hover:text-white transition duration-200">
-              {article.title}
-            </p>
-            <p class="text-left text-sm md:text-base mt-2 text-muted group-hover:text-neutral-300 transition duration-200">
-              {truncate(article.description, 200)}
-            </p>
-          </div>
-          <div class="flex space-x-2 items-center mt-6">
-            <div class="h-1 w-1 bg-neutral-300 rounded-full"></div>
-            <p class="text-neutral-300 text-sm max-w-xl group-hover:text-white transition duration-200">
-              {format(new Date(article.publishedAt), 'MMMM dd, yyyy')}
-            </p>
-          </div>
-        </div>
-      </a>
-    ))}
-  </div>
-</div>
-
+          </a>
+        ))}
+      </div>
+    </div>
+  )
+}
