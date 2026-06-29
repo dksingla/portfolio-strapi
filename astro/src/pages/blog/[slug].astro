@@ -4,6 +4,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import DynamicZoneManager from '@/components/dynamic-zone/DynamicZoneManager.astro';
 import { fetchContentType } from '@/lib/strapi';
 import { generateMetadataObject } from '@/lib/metadata';
+import { isPublicArticle } from '@/lib/publicContentFilters';
 import { strapiImage } from '@/lib/strapiImage';
 import { richTextToHtml } from '@/lib/richTextToHtml';
 
@@ -27,7 +28,7 @@ export async function getStaticPaths() {
     }
 
     const paths = articlesArray
-      .filter((article: any) => article?.slug)
+      .filter(isPublicArticle)
       .map((article: any) => ({
         params: { slug: article.slug },
         props: { articleSlug: article.slug },
@@ -70,7 +71,7 @@ try {
   console.error('❌ Error fetching article:', error);
 }
 
-if (!article) {
+if (!article || !isPublicArticle(article)) {
   return Astro.redirect('/404');
 }
 
@@ -111,19 +112,17 @@ const contentHtml = richTextToHtml(article.content);
       </a>
     </div>
     
+    {article?.image && (
     <div style="width: 100%; margin-left: auto; margin-right: auto;">
-      {article?.image ? (
         <img
           src={strapiImage(article.image.url)}
           height="800"
           width="800"
-          style="height: 24rem; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 1.5rem;"
+          style="height: 24rem; width: 100%; object-fit: cover; border-radius: 1.5rem;"
           alt={article.title}
         />
-      ) : (
-        <div style="height: 24rem; width: 100%; border-radius: 1.5rem; background-color: #171717; display: flex; align-items: center; justify-content: center;"></div>
-      )}
     </div>
+    )}
     
     <div style="position: relative;">
       <div style="margin-left: auto; margin-right: auto; max-width: 42rem;">
