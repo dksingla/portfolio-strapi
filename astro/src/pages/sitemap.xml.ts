@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { fetchContentType } from "@/lib/strapi";
 import { privacySafePortfolioSlug } from "@/lib/privacySafePortfolio";
+import { isPublicArticle } from "@/lib/publicContentFilters";
 
 export const prerender = true;
 
@@ -24,7 +25,7 @@ const getItems = async (
   contentType: string,
   pathPrefix: string,
   excludeSlugs: string[] = [],
-  includeSlug: (slug: string) => boolean = () => true,
+  includeItem: (item: any) => boolean = () => true,
   mapSlug: (slug: string) => string = (slug) => slug,
 ) => {
   const response = await fetchContentType(
@@ -43,7 +44,7 @@ const getItems = async (
       (item: any) =>
         item?.slug &&
         !excludeSlugs.includes(item.slug) &&
-        includeSlug(item.slug),
+        includeItem(item),
     )
     .map((item: any) => ({
       path: `${pathPrefix}${mapSlug(item.slug)}/`,
@@ -70,16 +71,16 @@ export const GET: APIRoute = async () => {
       "pages",
       "/",
       ["homepage"],
-      (slug) => !slug.startsWith("services-"),
+      (page) => !page.slug.startsWith("services-"),
     ),
     getItems(
       "pages",
       "/services/",
       ["homepage"],
-      (slug) => slug.startsWith("services-"),
+      (page) => page.slug.startsWith("services-"),
       (slug) => slug.slice("services-".length),
     ),
-    getItems("articles", "/blog/"),
+    getItems("articles", "/blog/", [], isPublicArticle),
     getItems(
       "portfolio-pages",
       "/portfolio/",
