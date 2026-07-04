@@ -66,6 +66,7 @@ try {
         tech: true,
         features: true,
         results: true,
+        seo: true,
       },
     },
     false
@@ -101,10 +102,10 @@ const transformedPortfolio = {
 };
 
 // Generate metadata
-const metadata = generateMetadataObject({
+const metadata = generateMetadataObject(portfolio.seo, {
   metaTitle: `${portfolio.title} - Portfolio`,
-  metaDescription: `Explore the ${portfolio.title} project - a ${portfolio.projectcategory} project showcasing modern web development techniques.`,
-  keywords: `${portfolio.projectcategory}, ${portfolio.title}, web development, portfolio`,
+  metaDescription: `Explore the ${portfolio.title} case study, including product architecture, full-stack development, and platform delivery details.`,
+  keywords: `${portfolio.title}, case study, SaaS development, platform architecture`,
 });
 ---
 

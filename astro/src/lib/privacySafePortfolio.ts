@@ -9,10 +9,10 @@ const sensitiveUrlTerms = [
 const defaultSafePortfolioImage = "/images/services/services-overview.webp";
 
 const safePortfolioImageBySlug: Record<string, string> = {
-  pfscores: "/images/services/services-overview.webp",
+  pfscores: "/images/portfolio/financial-scoring-saas-dashboard.png",
   "sanal-drone": "/images/services/ai-saas-integration.webp",
   "mobile-dating-app": "/images/services/ai-saas-integration.webp",
-  "financial-scoring-saas": "/images/services/services-overview.webp",
+  "financial-scoring-saas": "/images/portfolio/financial-scoring-saas-dashboard.png",
   "ai-video-commerce-platform": "/images/services/ai-saas-integration.webp",
 };
 
