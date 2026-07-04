@@ -4,6 +4,8 @@ const sensitiveUrlTerms = [
   "sanaldrone",
   "sanal-drone",
   "flirt",
+  "mobile_dating_app",
+  "mobile-dating-app",
 ];
 
 const defaultSafePortfolioImage = "/images/services/services-overview.webp";
@@ -11,8 +13,9 @@ const defaultSafePortfolioImage = "/images/services/services-overview.webp";
 const safePortfolioImageBySlug: Record<string, string> = {
   pfscores: "/images/portfolio/financial-scoring-saas-dashboard.png",
   "sanal-drone": "/images/services/ai-saas-integration.webp",
-  "mobile-dating-app": "/images/services/ai-saas-integration.webp",
+  "mobile-dating-app": "/images/portfolio/ai-mobile-matching-app-mockup.png",
   "financial-scoring-saas": "/images/portfolio/financial-scoring-saas-dashboard.png",
+  "ai-mobile-matching-platform": "/images/portfolio/ai-mobile-matching-app-mockup.png",
   "ai-video-commerce-platform": "/images/services/ai-saas-integration.webp",
 };
 
