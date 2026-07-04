@@ -40,6 +40,9 @@ const imageUrl = strapiImage(profileImage?.url);
 
 // Split bio by · separator and trim whitespace
 const bioBadges = bio ? bio.split('·').map(item => item.trim()).filter(item => item.length > 0) : [];
+
+const formatCtaText = (text: string) =>
+  text.trim().toLowerCase() === 'view engineering work' ? 'Explore case studies' : text;
 ---
 
 <section class="md:mt-40 mt-10 flex flex-col items-center justify-center bg-customBg text-customText">
@@ -84,7 +87,7 @@ const bioBadges = bio ? bio.split('·').map(item => item.trim()).filter(item => 
               href={ctaItem.link || '#'}
               class="rn-button-secondary"
             >
-              {ctaItem.text}
+              {formatCtaText(ctaItem.text)}
             </a>
           ))}
         </div>
