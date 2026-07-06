@@ -101,6 +101,32 @@ const transformedPortfolio = {
   features: portfolio.features || {},
 };
 
+const sanalDroneSlugs = new Set(["sanal-drone", "ai-video-commerce-platform"]);
+const isSanalDronePortfolio = [portfolio.slug, portfolioSlug, slug].some((value) =>
+  sanalDroneSlugs.has(value || "")
+);
+
+const sanalDroneScreenshots = [
+  {
+    src: "/images/portfolio/sanaldrone-property-input.png",
+    alt: "SanalDrone property data input flow",
+    title: "Property Input",
+    description: "Location and parcel details collected before video generation.",
+  },
+  {
+    src: "/images/portfolio/sanaldrone-preview-settings.png",
+    alt: "SanalDrone preview and narration settings",
+    title: "Preview & Voice",
+    description: "Generated script, vertical preview, voice selection, and theme controls.",
+  },
+  {
+    src: "/images/portfolio/sanaldrone-checkout.png",
+    alt: "SanalDrone checkout and subscription screen",
+    title: "Checkout Flow",
+    description: "Order review, discount entry, subscription upsell, and approval action.",
+  },
+];
+
 // Generate metadata
 const metadata = generateMetadataObject(portfolio.seo, {
   metaTitle: `${portfolio.title} - Portfolio`,
@@ -167,8 +193,44 @@ const metadata = generateMetadataObject(portfolio.seo, {
             width="1200"
             height="600"
             loading="lazy"
-            class="rounded-xl border border-zinc-800"
+            class="w-full rounded-lg border border-zinc-800 bg-zinc-950 object-cover"
           />
+        </section>
+      )}
+
+      {isSanalDronePortfolio && (
+        <section class="mt-20">
+          <div class="max-w-4xl">
+            <h2 class="text-3xl font-bold text-customText mb-4">
+              Product Workflow
+            </h2>
+            <p class="text-muted text-lg">
+              The platform turns property inputs into ready-to-review vertical real estate video assets with configurable narration, visual labels, and checkout approval.
+            </p>
+          </div>
+
+          <div class="mt-10 grid gap-8">
+            {sanalDroneScreenshots.map((screenshot) => (
+              <figure class="overflow-hidden rounded-lg border border-zinc-800 bg-zinc-950">
+                <img
+                  src={screenshot.src}
+                  alt={screenshot.alt}
+                  width="1920"
+                  height="908"
+                  loading="lazy"
+                  class="w-full bg-white object-contain"
+                />
+                <figcaption class="border-t border-zinc-800 px-5 py-4">
+                  <h3 class="text-lg font-semibold text-customText">
+                    {screenshot.title}
+                  </h3>
+                  <p class="mt-1 text-sm text-muted">
+                    {screenshot.description}
+                  </p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </section>
       )}
 
