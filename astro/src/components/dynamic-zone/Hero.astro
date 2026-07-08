@@ -47,9 +47,9 @@ const formatCtaText = (text: string) => {
 };
 ---
 
-<section class="md:mt-40 mt-10 flex flex-col items-center justify-center bg-customBg text-customText">
-  <div class="container mx-auto px-4 flex flex-col-reverse lg:flex-row item-center justify-between space-y-8 md:space-y-0">
-    <div class="lg:w-[52%] space-y-4 md:mt-14">
+<section class="hero-section md:mt-40 mt-10 flex flex-col items-center justify-center bg-customBg text-customText">
+  <div class="container hero-container mx-auto px-4 flex flex-col-reverse lg:flex-row items-center justify-between space-y-8 md:space-y-0">
+    <div class="hero-copy lg:w-[52%] space-y-4 md:mt-14">
       <p class="text-customRed">
       {intro}
       </p>
@@ -96,24 +96,184 @@ const formatCtaText = (text: string) => {
       </div>
     </div>
 
-    <div class="lg:w-[44%] md:pb-4 pb-6 pt-6 md:pt-0">
-      <div class="flex justify-center lg:justify-end">
-        <img
-          class="profile-image-plain"
-          src={imageUrl}
-          sizes="(min-width: 1024px) 520px, min(100vw - 2rem, 520px)"
-          alt={profileImage?.alternativeText || 'profile image'}
-          width="520"
-        />
+    <div class="hero-visual-column lg:w-[46%] md:pb-4 pb-6 pt-6 md:pt-0">
+      <div class="hero-visual" aria-label="Profile visual">
+        <div class="hero-photo-blend">
+          <img
+            class="hero-profile-image"
+            src={imageUrl}
+            sizes="(min-width: 1024px) 620px, min(100vw - 2rem, 620px)"
+            alt={profileImage?.alternativeText || 'profile image'}
+            width="620"
+            height="620"
+          />
+        </div>
+        <div class="hero-proof-chip chip-architecture">SaaS Architecture</div>
+        <div class="hero-proof-chip chip-ai">AI Products</div>
+        <div class="hero-proof-chip chip-aws">AWS</div>
       </div>
     </div>
   </div>
 </section>
 
 <style>
-  .profile-image-plain {
+  .hero-section {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-section::after {
+    content: "";
+    position: absolute;
+    inset: 16% 0 auto auto;
+    width: min(48vw, 680px);
+    height: min(42vw, 600px);
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 56% 42%, rgba(174, 33, 56, 0.18), transparent 48%),
+      radial-gradient(circle at 70% 18%, rgba(121, 132, 42, 0.16), transparent 42%);
+    filter: blur(28px);
+    opacity: 0.9;
+  }
+
+  .hero-container {
+    position: relative;
+    z-index: 1;
+    align-items: center;
+  }
+
+  .hero-copy {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-visual-column {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-visual {
+    position: relative;
+    width: min(100%, 640px);
+    margin-inline: auto;
+    min-height: clamp(360px, 45vw, 620px);
+  }
+
+  .hero-photo-blend {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-photo-blend::before {
+    content: "";
+    position: absolute;
+    inset: 5% 2% 0 6%;
+    background:
+      radial-gradient(circle at 55% 36%, rgba(141, 154, 53, 0.28), transparent 46%),
+      radial-gradient(circle at 62% 52%, rgba(174, 33, 56, 0.2), transparent 50%),
+      linear-gradient(135deg, rgba(16, 17, 18, 0), rgba(16, 17, 18, 0.72));
+    filter: blur(24px);
+    opacity: 0.95;
+  }
+
+  .hero-profile-image {
+    position: relative;
     display: block;
-    width: min(100%, 520px);
+    width: min(100%, 620px);
     height: auto;
+    max-height: clamp(360px, 45vw, 620px);
+    object-fit: contain;
+    filter: saturate(0.82) contrast(1.04) brightness(0.94);
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, #000 13%, #000 86%, transparent 100%),
+      linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent 0%, #000 13%, #000 86%, transparent 100%),
+      linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
+    mask-composite: intersect;
+  }
+
+  .hero-photo-blend::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, rgb(16 17 18 / 0.95) 0%, rgb(16 17 18 / 0.16) 26%, transparent 56%),
+      linear-gradient(180deg, transparent 58%, rgb(16 17 18 / 0.92) 100%);
+  }
+
+  .hero-proof-chip {
+    position: absolute;
+    z-index: 2;
+    padding: 0.5rem 0.7rem;
+    border: 1px solid rgb(255 255 255 / 0.1);
+    background: rgb(16 17 18 / 0.72);
+    color: rgb(236 237 239 / 0.88);
+    font-size: 0.78rem;
+    line-height: 1;
+    font-weight: 600;
+    border-radius: 6px;
+    box-shadow: 0 16px 32px rgb(0 0 0 / 0.22);
+    backdrop-filter: blur(10px);
+  }
+
+  .chip-architecture {
+    top: 18%;
+    left: 4%;
+  }
+
+  .chip-ai {
+    right: 2%;
+    top: 33%;
+    border-color: rgb(174 33 56 / 0.28);
+  }
+
+  .chip-aws {
+    left: 18%;
+    bottom: 20%;
+    border-color: rgb(141 154 53 / 0.3);
+  }
+
+  @media (max-width: 1023px) {
+    .hero-section::after {
+      inset: 28% auto auto 18%;
+      width: 72vw;
+      height: 52vw;
+    }
+
+    .hero-visual {
+      width: min(100%, 540px);
+      min-height: clamp(320px, 82vw, 520px);
+    }
+
+    .hero-profile-image {
+      width: min(100%, 540px);
+      max-height: clamp(320px, 82vw, 520px);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero-proof-chip {
+      font-size: 0.7rem;
+      padding: 0.45rem 0.56rem;
+    }
+
+    .chip-architecture {
+      left: 2%;
+    }
+
+    .chip-ai {
+      right: 0;
+    }
+
+    .chip-aws {
+      left: 12%;
+      bottom: 15%;
+    }
   }
 </style>
