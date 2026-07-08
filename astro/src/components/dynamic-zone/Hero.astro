@@ -146,21 +146,52 @@ const formatCtaText = (text: string) => {
     position: absolute;
     right: 0;
     bottom: 0;
-    width: min(82%, 560px);
-    aspect-ratio: 1;
+    width: min(92%, 620px);
+    aspect-ratio: 0.94;
     display: flex;
     align-items: flex-end;
-    justify-content: flex-end;
-    overflow: hidden;
-    background: color-mix(in srgb, var(--color-customRed, rgb(249 0 77)) 58%, var(--color-customBg, rgb(33 36 40)));
-    border: 1px solid rgb(249 0 77 / 0.36);
-    border-radius: 50%;
+    justify-content: center;
+    overflow: visible;
+    isolation: isolate;
+  }
+
+  .hero-photo-blend::before,
+  .hero-photo-blend::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .hero-photo-blend::before {
+    inset: 4% 0 0;
+    border-radius: 46% 54% 44% 56% / 42% 42% 58% 58%;
+    background:
+      radial-gradient(circle at 72% 70%, rgb(249 0 77 / 0.18), transparent 36%),
+      linear-gradient(
+        180deg,
+        rgb(249 0 77 / 0) 0%,
+        rgb(249 0 77 / 0.03) 34%,
+        rgb(249 0 77 / 0.14) 62%,
+        rgb(249 0 77 / 0.28) 100%
+      );
+  }
+
+  .hero-photo-blend::after {
+    right: 2%;
+    bottom: -1%;
+    width: 74%;
+    height: 34%;
+    border-radius: 999px;
+    background: radial-gradient(ellipse at center, rgb(249 0 77 / 0.22), transparent 72%);
+    filter: blur(18px);
   }
 
   .hero-profile-image {
     position: relative;
     display: block;
-    width: min(82%, 455px);
+    z-index: 1;
+    width: min(76%, 450px);
     height: auto;
     object-fit: contain;
     filter: saturate(0.96) contrast(1.02);
@@ -175,12 +206,12 @@ const formatCtaText = (text: string) => {
 
     .hero-photo-blend {
       right: 50%;
-      width: min(86%, 430px);
+      width: min(94%, 460px);
       transform: translateX(50%);
     }
 
     .hero-profile-image {
-      width: min(82%, 350px);
+      width: min(76%, 350px);
     }
   }
 </style>
