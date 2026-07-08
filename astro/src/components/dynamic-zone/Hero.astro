@@ -37,9 +37,6 @@ const {
 } = Astro.props;
 
 const imageUrl = strapiImage(profileImage?.url);
-const imageSrcSet = imageUrl === '/images/profile/deepak-kumar.webp'
-  ? '/images/profile/deepak-kumar-520.webp 520w, /images/profile/deepak-kumar.webp 1040w'
-  : undefined;
 
 // Split bio by · separator and trim whitespace
 const bioBadges = bio ? bio.split('·').map(item => item.trim()).filter(item => item.length > 0) : [];
@@ -106,7 +103,6 @@ const formatCtaText = (text: string) => {
         <div class="profile-portrait">
           <img
             src={imageUrl}
-            srcset={imageSrcSet}
             sizes="(min-width: 1024px) 520px, min(100vw - 2rem, 520px)"
             alt={profileImage?.alternativeText || 'profile image'}
             width="520"
