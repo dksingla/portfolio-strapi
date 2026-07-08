@@ -7,6 +7,11 @@ export function strapiImage(url: string | undefined): string {
     return '/placeholder-profile.jpg';
   }
 
+  // Local public assets are already served from the site root.
+  if (url.startsWith('/images/') || url.startsWith('/placeholder-')) {
+    return url;
+  }
+
   // If already absolute URL, return as is
   if (url.startsWith('http://') || url.startsWith('https://')) {
     return url;

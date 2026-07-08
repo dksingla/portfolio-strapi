@@ -67,7 +67,17 @@ STRAPI_API_TOKEN=your_api_token_here
 const seo = pageData?.seo;
 const metadata = generateMetadataObject(seo);
 
-const dynamicZone = pageData?.dynamic_zone;
+const dynamicZone = pageData?.dynamic_zone?.map((component: Record<string, unknown>) =>
+  component.__component === 'dynamic-zone.hero'
+    ? {
+        ...component,
+        profileImage: {
+          url: '/images/profile/deepak-kumar.webp',
+          alternativeText: 'Deepak Kumar',
+        },
+      }
+    : component
+);
 ---
 
 <BaseLayout
