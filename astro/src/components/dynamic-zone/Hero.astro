@@ -38,7 +38,7 @@ const {
 
 const imageUrl = strapiImage(profileImage?.url);
 const imageSrcSet = imageUrl === '/images/profile/deepak-kumar.webp'
-  ? '/images/profile/deepak-kumar-460.webp 460w, /images/profile/deepak-kumar.webp 920w'
+  ? '/images/profile/deepak-kumar-520.webp 520w, /images/profile/deepak-kumar.webp 1040w'
   : undefined;
 
 // Split bio by · separator and trim whitespace
@@ -54,7 +54,7 @@ const formatCtaText = (text: string) => {
 
 <section class="md:mt-40 mt-10 flex flex-col items-center justify-center bg-customBg text-customText">
   <div class="container mx-auto px-4 flex flex-col-reverse lg:flex-row item-center justify-between space-y-8 md:space-y-0">
-    <div class="lg:w-3/5 space-y-4 md:mt-14">
+    <div class="lg:w-[52%] space-y-4 md:mt-14">
       <p class="text-customRed">
       {intro}
       </p>
@@ -101,16 +101,16 @@ const formatCtaText = (text: string) => {
       </div>
     </div>
 
-    <div class="lg:w-2/5 md:pb-4 pb-6 pt-6 md:pt-0">
+    <div class="lg:w-[44%] md:pb-4 pb-6 pt-6 md:pt-0">
       <div class="flex justify-center lg:justify-end">
         <div class="profile-portrait">
           <img
             src={imageUrl}
             srcset={imageSrcSet}
-            sizes="(min-width: 1024px) 460px, min(100vw - 2rem, 460px)"
+            sizes="(min-width: 1024px) 520px, min(100vw - 2rem, 520px)"
             alt={profileImage?.alternativeText || 'profile image'}
-            width="460"
-            height="460"
+            width="520"
+            height="590"
           />
         </div>
       </div>
@@ -121,8 +121,9 @@ const formatCtaText = (text: string) => {
 <style>
   .profile-portrait {
     position: relative;
-    width: min(100%, 460px);
-    aspect-ratio: 1;
+    z-index: 0;
+    width: min(100%, 520px);
+    aspect-ratio: 52 / 59;
     padding: 1px;
     border-radius: 8px;
     background:
@@ -132,31 +133,37 @@ const formatCtaText = (text: string) => {
       16px 16px 30px rgba(18, 20, 23, 0.52),
       -10px -10px 24px rgba(46, 52, 58, 0.38),
       0 22px 60px rgba(87, 105, 48, 0.18);
-    overflow: hidden;
   }
 
-  .profile-portrait::before,
+  .profile-portrait::before {
+    content: "";
+    position: absolute;
+    inset: -28px -34px -24px -18px;
+    z-index: -1;
+    border-radius: 8px;
+    background:
+      linear-gradient(135deg, rgba(255, 1, 79, 0.14), rgba(99, 121, 55, 0.24) 52%, rgba(255, 255, 255, 0.05));
+    clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+    box-shadow: 0 28px 80px rgba(87, 105, 48, 0.16);
+  }
+
   .profile-portrait::after {
     content: "";
     position: absolute;
     inset: 1px;
     border-radius: 7px;
     pointer-events: none;
-    z-index: 1;
-  }
-
-  .profile-portrait::before {
+    z-index: 2;
     background:
-      linear-gradient(180deg, rgba(33, 36, 40, 0) 52%, rgba(33, 36, 40, 0.22) 100%),
-      linear-gradient(135deg, rgba(255, 1, 79, 0.14), rgba(97, 122, 57, 0) 35%);
+      linear-gradient(180deg, rgba(33, 36, 40, 0) 48%, rgba(33, 36, 40, 0.2) 100%),
+      linear-gradient(135deg, rgba(255, 1, 79, 0.12), rgba(97, 122, 57, 0) 38%);
     mix-blend-mode: soft-light;
-  }
-
-  .profile-portrait::after {
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
   }
 
   .profile-portrait img {
+    position: relative;
+    z-index: 1;
     display: block;
     width: 100%;
     height: 100%;
