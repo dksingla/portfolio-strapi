@@ -1,6 +1,4 @@
 ---
-import { Icon } from '@iconify/react';
-import { Image } from 'astro:assets';
 import { strapiImage } from '@/lib/strapiImage';
 import AppointletButton from '@/components/AppointletButton.astro';
 
@@ -49,9 +47,9 @@ const formatCtaText = (text: string) => {
 };
 ---
 
-<section class="md:mt-40 mt-10 flex flex-col items-center justify-center bg-customBg text-customText">
-  <div class="container mx-auto px-4 flex flex-col-reverse lg:flex-row item-center justify-between space-y-8 md:space-y-0">
-    <div class="lg:w-3/5 space-y-4 md:mt-14">
+<section class="hero-section md:mt-40 mt-10 flex flex-col items-center justify-center bg-customBg text-customText">
+  <div class="container hero-container mx-auto px-4 flex flex-col-reverse lg:flex-row items-center justify-between space-y-8 md:space-y-0">
+    <div class="hero-copy lg:w-[52%] space-y-4 md:mt-14">
       <p class="text-customRed">
       {intro}
       </p>
@@ -98,16 +96,107 @@ const formatCtaText = (text: string) => {
       </div>
     </div>
 
-    <div class="lg:w-2/5 md:pb-4 pb-6 pt-6 md:pt-0">
-      <div class="flex justify-center lg:justify-end">
-        <img
-          src={imageUrl}
-          alt={profileImage?.alternativeText || 'profile image'}
-          class="rounded-lg"
-          width="460"
-          height="460"
-        />
+    <div class="hero-visual-column lg:w-[46%] md:pb-4 pb-6 pt-6 md:pt-0">
+      <div class="hero-visual" aria-label="Profile visual">
+        <div class="hero-photo-blend">
+          <img
+            class="hero-profile-image"
+            src={imageUrl}
+            sizes="(min-width: 1024px) 620px, min(100vw - 2rem, 620px)"
+            alt={profileImage?.alternativeText || 'profile image'}
+            width="620"
+            height="620"
+          />
+        </div>
       </div>
     </div>
   </div>
 </section>
+
+<style>
+  .hero-section {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-container {
+    position: relative;
+    z-index: 1;
+    align-items: center;
+  }
+
+  .hero-copy {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-visual-column {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-visual {
+    position: relative;
+    width: min(100%, 680px);
+    margin-inline: auto;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+  }
+
+  .hero-photo-blend {
+    position: relative;
+    width: min(80%, 500px);
+    overflow: visible;
+    isolation: isolate;
+    z-index: 2;
+  }
+
+  .hero-photo-blend::before,
+  .hero-photo-blend::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .hero-photo-blend::before {
+    left: 50%;
+    bottom: 0;
+    width: 100%;
+    height: calc(100% - 130px);
+    transform: translateX(-50%);
+    border-radius: 6px;
+    background: linear-gradient(145deg, #1e2024, #23272b);
+    box-shadow: 10px 10px 19px #1c1e22, -10px -10px 19px #262a2e;
+  }
+
+  .hero-photo-blend::after {
+    display: none;
+  }
+
+  .hero-profile-image {
+    position: relative;
+    display: block;
+    z-index: 1;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    max-width: 100%;
+    border: 0;
+    vertical-align: middle;
+    filter: none;
+    transform: none;
+  }
+
+  @media (max-width: 1023px) {
+    .hero-visual {
+      width: min(100%, 540px);
+      justify-content: center;
+    }
+
+    .hero-photo-blend {
+      width: min(80%, 370px);
+    }
+  }
+</style>
