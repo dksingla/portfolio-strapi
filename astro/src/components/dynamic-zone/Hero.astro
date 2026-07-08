@@ -149,7 +149,7 @@ const formatCtaText = (text: string) => {
     width: min(92%, 620px);
     aspect-ratio: 0.94;
     display: flex;
-    align-items: flex-end;
+    align-items: flex-start;
     justify-content: center;
     overflow: visible;
     isolation: isolate;
@@ -164,22 +164,25 @@ const formatCtaText = (text: string) => {
   }
 
   .hero-photo-blend::before {
-    inset: 4% 0 0;
-    border-radius: 46% 54% 44% 56% / 42% 42% 58% 58%;
+    left: 0;
+    right: 0;
+    bottom: -1%;
+    height: 68%;
+    border-radius: 48% 52% 42% 58% / 28% 30% 70% 72%;
     background:
-      radial-gradient(circle at 72% 70%, rgb(249 0 77 / 0.18), transparent 36%),
+      radial-gradient(circle at 72% 76%, rgb(249 0 77 / 0.16), transparent 38%),
       linear-gradient(
         180deg,
         rgb(249 0 77 / 0) 0%,
-        rgb(249 0 77 / 0.03) 34%,
-        rgb(249 0 77 / 0.14) 62%,
-        rgb(249 0 77 / 0.28) 100%
+        rgb(249 0 77 / 0.04) 28%,
+        rgb(249 0 77 / 0.14) 58%,
+        rgb(249 0 77 / 0.26) 100%
       );
   }
 
   .hero-photo-blend::after {
     right: 2%;
-    bottom: -1%;
+    bottom: -3%;
     width: 74%;
     height: 34%;
     border-radius: 999px;
@@ -195,7 +198,7 @@ const formatCtaText = (text: string) => {
     height: auto;
     object-fit: contain;
     filter: saturate(0.96) contrast(1.02);
-    transform: translateY(7%);
+    transform: translateY(-2%);
   }
 
   @media (max-width: 1023px) {
