@@ -144,20 +144,27 @@ const formatCtaText = (text: string) => {
 
   .hero-photo-blend {
     position: absolute;
-    inset: 0 -3% 0 0;
+    right: 0;
+    bottom: 0;
+    width: min(82%, 560px);
+    aspect-ratio: 1;
     display: flex;
     align-items: flex-end;
     justify-content: flex-end;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-radius: 50%;
+    box-shadow: 0 34px 70px rgb(0 0 0 / 0.32);
   }
 
   .hero-profile-image {
     position: relative;
     display: block;
-    width: min(78%, 510px);
+    width: min(82%, 455px);
     height: auto;
-    max-height: clamp(390px, 43vw, 600px);
     object-fit: contain;
-    filter: drop-shadow(0 34px 46px rgb(0 0 0 / 0.34)) saturate(0.96) contrast(1.02);
+    filter: saturate(0.96) contrast(1.02);
+    transform: translateY(7%);
   }
 
   @media (max-width: 1023px) {
@@ -166,9 +173,14 @@ const formatCtaText = (text: string) => {
       min-height: clamp(340px, 82vw, 520px);
     }
 
+    .hero-photo-blend {
+      right: 50%;
+      width: min(86%, 430px);
+      transform: translateX(50%);
+    }
+
     .hero-profile-image {
-      width: min(78%, 430px);
-      max-height: clamp(330px, 78vw, 500px);
+      width: min(82%, 350px);
     }
   }
 </style>
