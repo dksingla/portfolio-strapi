@@ -139,20 +139,21 @@ const formatCtaText = (text: string) => {
     position: relative;
     width: min(100%, 680px);
     margin-inline: auto;
-    min-height: clamp(410px, 43vw, 610px);
+    min-height: clamp(430px, 45vw, 650px);
   }
 
   .hero-photo-blend {
     position: absolute;
     right: 0;
     bottom: 0;
-    width: min(92%, 620px);
-    aspect-ratio: 0.94;
+    width: min(96%, 650px);
+    aspect-ratio: 1.02;
     display: flex;
     align-items: flex-start;
-    justify-content: center;
+    justify-content: flex-end;
     overflow: visible;
     isolation: isolate;
+    padding-right: clamp(0px, 1.2vw, 18px);
   }
 
   .hero-photo-blend::before,
@@ -164,43 +165,46 @@ const formatCtaText = (text: string) => {
   }
 
   .hero-photo-blend::before {
-    left: 0;
+    left: 6%;
     right: 0;
-    bottom: -2%;
-    height: 72%;
-    border-radius: 48% 52% 42% 58% / 28% 30% 70% 72%;
+    bottom: 0;
+    height: 58%;
+    border-radius: 28px 28px 42px 42px;
     background:
-      radial-gradient(circle at 72% 76%, rgb(249 0 77 / 0.16), transparent 38%),
+      radial-gradient(circle at 76% 86%, rgb(249 0 77 / 0.16), transparent 42%),
       linear-gradient(
-        180deg,
-        rgb(249 0 77 / 0) 0%,
-        rgb(249 0 77 / 0.04) 28%,
-        rgb(249 0 77 / 0.14) 58%,
-        rgb(249 0 77 / 0.26) 100%
+        145deg,
+        rgb(30 32 36 / 0.62) 0%,
+        rgb(35 39 43 / 0.9) 50%,
+        rgb(249 0 77 / 0.14) 100%
       );
+    box-shadow:
+      18px 18px 42px rgb(0 0 0 / 0.34),
+      -12px -12px 28px rgb(255 255 255 / 0.035),
+      inset 0 1px 0 rgb(255 255 255 / 0.045);
   }
 
   .hero-photo-blend::after {
-    right: 2%;
-    bottom: -3%;
-    width: 74%;
-    height: 34%;
+    right: 4%;
+    bottom: 3%;
+    width: 82%;
+    height: 28%;
     border-radius: 999px;
-    background: radial-gradient(ellipse at center, rgb(249 0 77 / 0.22), transparent 72%);
-    filter: blur(18px);
+    background: radial-gradient(ellipse at center, rgb(249 0 77 / 0.2), transparent 70%);
+    filter: blur(22px);
   }
 
   .hero-profile-image {
     position: relative;
     display: block;
     z-index: 1;
-    width: min(76%, 450px);
+    width: min(80%, 500px);
     height: auto;
     object-fit: contain;
     filter: saturate(0.96) contrast(1.02);
-    transform: translateY(-2%);
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 80%, rgb(0 0 0 / 0.72) 89%, transparent 100%);
-    mask-image: linear-gradient(180deg, #000 0%, #000 80%, rgb(0 0 0 / 0.72) 89%, transparent 100%);
+    transform: translateY(-7%);
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 84%, rgb(0 0 0 / 0.82) 91%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 84%, rgb(0 0 0 / 0.82) 91%, transparent 100%);
   }
 
   @media (max-width: 1023px) {
@@ -211,12 +215,14 @@ const formatCtaText = (text: string) => {
 
     .hero-photo-blend {
       right: 50%;
-      width: min(94%, 460px);
+      width: min(96%, 480px);
       transform: translateX(50%);
+      justify-content: center;
+      padding-right: 0;
     }
 
     .hero-profile-image {
-      width: min(76%, 350px);
+      width: min(80%, 370px);
     }
   }
 </style>
