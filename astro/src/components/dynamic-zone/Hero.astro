@@ -139,13 +139,13 @@ const formatCtaText = (text: string) => {
     position: relative;
     width: min(100%, 680px);
     margin-inline: auto;
-    min-height: clamp(430px, 45vw, 650px);
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
   }
 
   .hero-photo-blend {
-    position: absolute;
-    right: 0;
-    bottom: 0;
+    position: relative;
     width: min(80%, 500px);
     overflow: visible;
     isolation: isolate;
@@ -192,13 +192,11 @@ const formatCtaText = (text: string) => {
   @media (max-width: 1023px) {
     .hero-visual {
       width: min(100%, 540px);
-      min-height: clamp(340px, 82vw, 520px);
+      justify-content: center;
     }
 
     .hero-photo-blend {
-      right: 50%;
       width: min(80%, 370px);
-      transform: translateX(50%);
     }
   }
 </style>
