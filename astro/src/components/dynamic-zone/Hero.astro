@@ -146,6 +146,7 @@ const formatCtaText = (text: string) => {
     position: absolute;
     right: 0;
     bottom: 0;
+    --portrait-width: min(80%, 500px);
     width: min(96%, 650px);
     aspect-ratio: 1.02;
     display: flex;
@@ -166,14 +167,12 @@ const formatCtaText = (text: string) => {
   .hero-photo-blend::before {
     left: 50%;
     bottom: 0;
-    width: 100%;
+    width: var(--portrait-width);
     height: calc(100% - 120px);
     transform: translateX(-50%);
     border-radius: 6px;
     background: linear-gradient(145deg, #1e2024, #23272b);
-    box-shadow:
-      10px 10px 19px #1c1e22,
-      -10px -10px 19px #262a2e;
+    box-shadow: -10px -10px 19px #262a2e;
   }
 
   .hero-photo-blend::after {
@@ -184,7 +183,7 @@ const formatCtaText = (text: string) => {
     position: relative;
     display: block;
     z-index: 1;
-    width: min(80%, 500px);
+    width: var(--portrait-width);
     height: auto;
     object-fit: contain;
     filter: saturate(0.96) contrast(1.02);
@@ -201,13 +200,10 @@ const formatCtaText = (text: string) => {
 
     .hero-photo-blend {
       right: 50%;
+      --portrait-width: min(80%, 370px);
       width: min(96%, 480px);
       transform: translateX(50%);
       justify-content: center;
-    }
-
-    .hero-profile-image {
-      width: min(80%, 370px);
     }
   }
 </style>
