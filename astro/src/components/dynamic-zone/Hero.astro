@@ -150,10 +150,9 @@ const formatCtaText = (text: string) => {
     aspect-ratio: 1.02;
     display: flex;
     align-items: flex-start;
-    justify-content: flex-end;
+    justify-content: center;
     overflow: visible;
     isolation: isolate;
-    padding-right: clamp(0px, 1.2vw, 18px);
   }
 
   .hero-photo-blend::before,
@@ -165,33 +164,20 @@ const formatCtaText = (text: string) => {
   }
 
   .hero-photo-blend::before {
-    left: 6%;
-    right: 0;
+    left: 50%;
     bottom: 0;
-    height: 58%;
-    border-radius: 28px 28px 42px 42px;
-    background:
-      radial-gradient(circle at 76% 86%, rgb(249 0 77 / 0.16), transparent 42%),
-      linear-gradient(
-        145deg,
-        rgb(30 32 36 / 0.62) 0%,
-        rgb(35 39 43 / 0.9) 50%,
-        rgb(249 0 77 / 0.14) 100%
-      );
+    width: 100%;
+    height: calc(100% - 130px);
+    transform: translateX(-50%);
+    border-radius: 6px;
+    background: linear-gradient(145deg, #1e2024, #23272b);
     box-shadow:
-      18px 18px 42px rgb(0 0 0 / 0.34),
-      -12px -12px 28px rgb(255 255 255 / 0.035),
-      inset 0 1px 0 rgb(255 255 255 / 0.045);
+      10px 10px 19px #1c1e22,
+      -10px -10px 19px #262a2e;
   }
 
   .hero-photo-blend::after {
-    right: 4%;
-    bottom: 3%;
-    width: 82%;
-    height: 28%;
-    border-radius: 999px;
-    background: radial-gradient(ellipse at center, rgb(249 0 77 / 0.2), transparent 70%);
-    filter: blur(22px);
+    display: none;
   }
 
   .hero-profile-image {
@@ -218,7 +204,6 @@ const formatCtaText = (text: string) => {
       width: min(96%, 480px);
       transform: translateX(50%);
       justify-content: center;
-      padding-right: 0;
     }
 
     .hero-profile-image {
